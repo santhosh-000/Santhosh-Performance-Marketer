@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Google Ads: Paid Search Advertising &amp; Campaign Management — Santhosh Kumar</title>
+  <meta name="description" content="Comprehensive technical framework for Google Ads Paid Search Advertising, Account Structure, Keyword Research, Bidding Strategies, Responsive Search Ads, Performance Metrics, and Campaign Optimisation." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#111111;
+      --blue-brand:#1a73e8;
+      --blue-node:#0b395c;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button{font-family:inherit;}
+    img, svg{max-width:100%; height:auto; display:block;}
+
+    /* Header (Index Page Style + Burger Menu) */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+    .nav-pill{
+      color:#e2e8f0; font-size:12.5px; font-weight:600;
+      padding:7px 12px; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.16);
+      background:rgba(255,255,255,0.06);
+      transition:0.2s ease; white-space:nowrap;
+    }
+    .nav-pill:hover{color:#fff; background:rgba(255,255,255,0.14);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Burger Drawer (Exact Index Style) */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:11px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 22px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(20px, 3vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+    .section-head{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+      margin-bottom:20px; padding-bottom:14px;
+      border-bottom:1px solid var(--line);
+    }
+    .section-title{
+      margin:0; font-size:clamp(18px, 2.2vw, 22px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.2px;
+    }
+    .section-sub{margin:4px 0 0; font-size:13.5px; color:var(--muted);}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+      padding:6px 12px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+    .pill-blue{background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;}
+
+    /* Hero Banner + In-Page Menu */
+    .hero-banner{
+      background:linear-gradient(135deg, #0b1120 0%, #111827 65%, #0f2942 100%);
+      color:#f8fafc;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .hero-title{
+      margin:0 0 10px;
+      font-size:clamp(22px, 3vw, 31px);
+      font-weight:800; color:#ffffff; letter-spacing:-0.4px; line-height:1.2;
+    }
+    .hero-desc{
+      margin:0 0 20px;
+      font-size:14.5px; color:#cbd5e1; max-width:78ch;
+    }
+
+    .in-page-menu-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:var(--radius-md);
+      padding:14px 16px;
+    }
+    .in-page-menu-title{
+      font-size:11px; font-weight:800; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:10px;
+    }
+    .in-page-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .in-page-menu a{
+      font-size:12px; font-weight:600; color:#e2e8f0;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.16);
+      padding:7px 12px; border-radius:999px;
+      transition:0.2s ease;
+    }
+    .in-page-menu a:hover{
+      background:#ffffff; color:#0f172a; border-color:#ffffff;
+    }
+
+    /* Grids & Panels */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; align-items:stretch;}
+    .grid-4{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px;}
+
+    .panel{
+      background:var(--surface-soft);
+      border:1px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:20px;
+      display:flex; flex-direction:column;
+    }
+    .panel h3{margin:0 0 10px; font-size:15.5px; font-weight:700; color:var(--ink);}
+    .panel p{margin:0 0 10px; font-size:13.5px; color:var(--muted);}
+    .panel p:last-child{margin-bottom:0;}
+
+    .sub-heading{
+      margin:0 0 10px; font-size:16px; font-weight:700; color:var(--ink);
+    }
+
+    .clean-list{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .clean-list li{margin-bottom:8px;}
+    .clean-list li:last-child{margin-bottom:0;}
+    .clean-list strong{color:var(--ink);}
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto;
+      border:1px solid var(--line-strong);
+      border-radius:var(--radius-md);
+      background:#fff;
+    }
+    table{
+      width:100%; border-collapse:collapse;
+      font-size:13.5px; text-align:left;
+    }
+    thead th{
+      background:#0f172a; color:#ffffff;
+      font-weight:700; font-size:12.5px; letter-spacing:0.2px;
+      padding:12px 14px; white-space:nowrap;
+    }
+    tbody td{
+      padding:11px 14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      vertical-align:top;
+    }
+    tbody tr:nth-child(even){background:var(--surface-soft);}
+    tbody td strong{color:var(--ink);}
+    .formula-code{
+      display:inline-block;
+      background:#f1f5f9; border:1px solid var(--line-strong);
+      color:var(--ink); font-weight:600; font-size:12.5px;
+      padding:3px 8px; border-radius:6px;
+    }
+
+    /* Reference Interface Mockups */
+    .mockup-grid{
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px; margin-top:20px; align-items:stretch;
+    }
+    .mockup-card{
+      background:#ffffff; border:1px solid var(--line-strong);
+      border-radius:var(--radius-md); overflow:hidden;
+      display:flex; flex-direction:column;
+      box-shadow:var(--shadow-sm);
+    }
+    .mockup-bar{
+      background:#f1f5f9; border-bottom:1px solid var(--line);
+      padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:11.5px; font-weight:700; color:var(--ink);
+    }
+    .dots{display:flex; gap:4px; flex-shrink:0;}
+    .dots span{width:8px; height:8px; border-radius:50%; background:#cbd5e1;}
+    .mockup-body{padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; flex:1; font-size:12px;}
+
+    /* Google Ads Dashboard Mini UI */
+    .gads-kpi-strip{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;}
+    .gads-kpi{
+      background:#f8fafc; border:1px solid var(--line); border-radius:7px; padding:7px 8px;
+    }
+    .gads-kpi.blue{background:#1a73e8; color:#fff; border-color:#1a73e8;}
+    .gads-kpi.red{background:#d93025; color:#fff; border-color:#d93025;}
+    .gads-kpi small{display:block; font-size:10px; opacity:0.85;}
+    .gads-kpi strong{display:block; font-size:12px; font-weight:800; margin-top:2px; white-space:nowrap;}
+    .gads-row{
+      display:flex; justify-content:space-between; align-items:center; gap:8px;
+      padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:#fff;
+      font-size:11px;
+    }
+    .badge-warn{background:#fef3c7; color:#92400e; padding:3px 7px; border-radius:4px; font-weight:700; font-size:10px; white-space:nowrap; flex-shrink:0;}
+
+    /* SERP Paid Ads Mockup */
+    .serp-ad{
+      border:1.5px solid #a78bfa; background:#faf5ff;
+      border-radius:8px; padding:8px 10px;
+    }
+    .serp-tag{
+      display:flex; justify-content:space-between; align-items:center; gap:6px;
+      font-size:10px; font-weight:800; color:#111827; margin-bottom:2px;
+    }
+    .paid-pill{background:#7c3aed; color:#fff; padding:1px 6px; border-radius:4px; font-size:9.5px; flex-shrink:0;}
+    .serp-link{color:#1a0dab; font-weight:700; font-size:12px; margin:2px 0;}
+    .serp-copy{font-size:10.5px; color:#475569; line-height:1.35;}
+
+    /* Keyword Planner Mockup */
+    .kp-header{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+    .kp-btn{
+      background:#1a73e8; color:#fff; border-radius:6px; padding:7px 8px;
+      font-size:11px; font-weight:700; text-align:center;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .kp-btn.outline{background:#fff; color:#1a73e8; border:1px solid #bfdbfe;}
+    .kp-table{width:100%; border-collapse:collapse; font-size:10.5px;}
+    .kp-table th{background:#f1f5f9; color:#334155; padding:6px 6px; font-weight:700; white-space:nowrap;}
+    .kp-table td{padding:6px 6px; border-top:1px solid var(--line); color:#1e293b;}
+    .comp-high{color:#dc2626; font-weight:700;}
+    .comp-med{color:#d97706; font-weight:700;}
+    .comp-low{color:#16a34a; font-weight:700;}
+
+    /* Dark Architectural Diagram Containers */
+    .diagram-stage{
+      background:#05080f;
+      border:1px solid #1e293b;
+      border-radius:var(--radius-md);
+      padding:clamp(16px, 2.5vw, 24px);
+      overflow-x:auto;
+    }
+    .diagram-caption{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:14px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    }
+
+    /* Dark KPI Scorecards & Calculation Grid */
+    .dark-kpi-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px; margin-bottom:14px;
+    }
+    .dark-kpi-card{
+      background:#090d16; border:1px solid #1e293b;
+      border-radius:var(--radius-md); padding:16px;
+      color:#f8fafc;
+    }
+    .dark-kpi-card span{display:block; font-size:12px; color:#94a3b8; margin-bottom:6px;}
+    .dark-kpi-card strong{display:block; font-size:clamp(20px, 2.5vw, 26px); font-weight:800; color:#ffffff;}
+
+    .calc-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px;
+    }
+    .calc-card{
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      border-radius:var(--radius-md); padding:15px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .calc-card .metric-label{font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--subtle);}
+    .calc-card .metric-eq{font-size:12.5px; color:var(--muted); margin:6px 0;}
+    .calc-card .metric-val{font-size:20px; font-weight:800; color:var(--ink);}
+
+    /* Page End Next Bar */
+    .page-next-bar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:18px clamp(18px, 3vw, 28px);
+      box-shadow:var(--shadow-sm);
+    }
+    .next-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0;
+      padding:11px 18px; border-radius:10px;
+      background:#000000; color:#ffffff;
+      font-size:13.5px; font-weight:700;
+      border:1px solid #000000;
+      transition:0.2s ease; white-space:nowrap;
+    }
+    .next-btn:hover{background:#1e293b;}
+
+    /* Footer */
+    footer{
+      text-align:center; padding:8px 16px 32px; color:var(--subtle); font-size:13px;
+    }
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    @media (max-width:1024px){
+      .mockup-grid{grid-template-columns:1fr;}
+      .grid-4, .dark-kpi-grid, .calc-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .grid-2{grid-template-columns:1fr;}
+      .gads-kpi-strip{grid-template-columns:repeat(2, 1fr);}
+    }
+    @media (max-width:480px){
+      .grid-4, .dark-kpi-grid, .calc-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html#home">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="index.html#knowledge-frameworks">&larr; Back to Portfolio</a>
+        <a class="nav-pill" href="frameworks-ga4.html">Next: GA4 &rarr;</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="index.html#home">Home / Hero</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#competencies">Core Competencies</a>
+    <a href="index.html#case-studies">Featured Case Studies</a>
+    <a href="index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="index.html#knowledge-frameworks">Digital Marketing Knowledge &amp; Technical Frameworks</a>
+    <a href="index.html#tools">Tools &amp; Technologies</a>
+    <a href="index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Module Header + In-Page Menu -->
+    <section id="sec-top" class="section-box hero-banner">
+      <h1 class="hero-title">1. Google Ads: Paid Search Advertising &amp; Campaign Management</h1>
+      <p class="hero-desc">
+        Complete framework covering Google Ads introduction and objectives, campaign hierarchy and account components, keyword research and search intent, campaign planning and bidding strategies, Responsive Search Ads, performance metric formulas and calculations, and campaign optimisation.
+      </p>
+
+      <div class="in-page-menu-box">
+        <div class="in-page-menu-title">Module Menu</div>
+        <nav class="in-page-menu" aria-label="In-page sections">
+          <a href="#sec-intro">Introduction &amp; Objectives</a>
+          <a href="#sec-structure">Campaign Structure</a>
+          <a href="#sec-keywords">Keyword Research &amp; Intent</a>
+          <a href="#sec-planning">Planning &amp; Bidding</a>
+          <a href="#sec-rsa">Responsive Search Ads</a>
+          <a href="#sec-metrics">Performance Metrics</a>
+          <a href="#sec-optimisation">Optimisation Framework</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Section 1 & 2: Introduction, Objectives & Platform Reference Views -->
+    <section id="sec-intro" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Introduction to Google Ads &amp; Primary Advertising Objectives</h2>
+          <p class="section-sub">Connecting businesses with users actively searching across Google's advertising network.</p>
+        </div>
+        <span class="pill pill-blue">Paid Search Framework</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>1. Introduction to Google Ads</h3>
+          <p>
+            Google Ads is an online advertising platform that allows businesses to reach potential customers across Google's advertising network.
+          </p>
+          <p>
+            Search advertising is particularly valuable because it connects businesses with users actively searching for products, services or solutions.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>2. Primary Advertising Objectives</h3>
+          <ul class="clean-list">
+            <li><strong>Brand awareness</strong> — increase visibility among relevant audiences.</li>
+            <li><strong>Website traffic</strong> — attract users to relevant landing pages.</li>
+            <li><strong>Lead generation</strong> — generate enquiries and qualified prospects.</li>
+            <li><strong>Sales and conversions</strong> — encourage purchases and other valuable actions.</li>
+            <li><strong>App promotion</strong> — drive app installs and engagement.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Visual Reference Views (Google Ads Manager, Paid Search SERP, Keyword Planner) -->
+      <div class="mockup-grid" aria-label="Google Ads platform reference views">
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <span>Google Ads Campaign Overview</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mockup-body">
+            <div class="gads-kpi-strip">
+              <div class="gads-kpi blue">
+                <small>Impr.</small>
+                <strong>900,810</strong>
+              </div>
+              <div class="gads-kpi red">
+                <small>Cost</small>
+                <strong>₹1,062,200</strong>
+              </div>
+              <div class="gads-kpi">
+                <small>Conversions</small>
+                <strong>1,225.00</strong>
+              </div>
+              <div class="gads-kpi">
+                <small>Avg. CPA</small>
+                <strong>₹200.00</strong>
+              </div>
+            </div>
+            <div class="gads-row">
+              <div>
+                <strong>Search Campaign — Registration</strong><br>
+                <span style="color:#64748b;">Budget: ₹3,000/day &bull; Search Network</span>
+              </div>
+              <span class="badge-warn">Eligible (Limited)</span>
+            </div>
+            <div class="gads-row">
+              <div>
+                <strong>Search Campaign — B2B Services</strong><br>
+                <span style="color:#64748b;">Budget: ₹5,000/day &bull; Search Network</span>
+              </div>
+              <span class="badge-warn">Bid Strategy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <span>Google Search SERP — Paid Ads</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mockup-body">
+            <div class="serp-ad">
+              <div class="serp-tag"><span>Sponsored &bull; on.com/running-shoes</span><span class="paid-pill">Paid Ad</span></div>
+              <div class="serp-link">On. Run On Clouds.</div>
+              <div class="serp-copy">Utilizing Cloudtec® Technology — Engineered For High Performance And Complete Comfort.</div>
+            </div>
+            <div class="serp-ad">
+              <div class="serp-tag"><span>Sponsored &bull; nike.com</span><span class="paid-pill">Paid Ad</span></div>
+              <div class="serp-link">Nike® Official Site | Everyone Is An Athlete</div>
+              <div class="serp-copy">Latest innovations to help get more from your run however far you go. Free 60-day returns.</div>
+            </div>
+            <div class="serp-ad">
+              <div class="serp-tag"><span>Sponsored &bull; asics.com/runningshoes</span><span class="paid-pill">Paid Ad</span></div>
+              <div class="serp-link">Shop ASICS® Today | Best Running Shoes</div>
+              <div class="serp-copy">Superior Performance &amp; Durability For All Runners. Feel The Difference Today!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <span>Google Keyword Planner</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mockup-body">
+            <div class="kp-header">
+              <div class="kp-btn">Discover new keywords</div>
+              <div class="kp-btn outline">Search volume &amp; forecasts</div>
+            </div>
+            <table class="kp-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Avg. Searches</th>
+                  <th>Comp.</th>
+                  <th>Top Bid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>keyword research</strong></td>
+                  <td>10K–100K (+15%)</td>
+                  <td><span class="comp-high">High</span></td>
+                  <td>$2.40–$4.80</td>
+                </tr>
+                <tr>
+                  <td>free keyword research tools</td>
+                  <td>1K–10K</td>
+                  <td><span class="comp-med">Med</span></td>
+                  <td>$0.50–$1.20</td>
+                </tr>
+                <tr>
+                  <td>keyword research for beginners</td>
+                  <td>1K–10K</td>
+                  <td><span class="comp-low">Low</span></td>
+                  <td>$1.00–$2.50</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 & 4: Google Ads Campaign Structure & Account Components -->
+    <section id="sec-structure" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Google Ads Campaign Structure &amp; Account Components</h2>
+          <p class="section-sub">Account &rarr; Campaign &rarr; Ad Groups &rarr; Keywords &amp; Responsive Search Ads &rarr; Landing Page.</p>
+        </div>
+        <span class="pill">Hierarchy Architecture</span>
+      </div>
+
+      <div class="diagram-stage" style="margin-bottom:22px;">
+        <div class="diagram-caption">
+          <span>3. Google Ads Campaign Structure — Account Hierarchy Diagram</span>
+          <span style="color:#64748b; font-weight:600;">Account &rarr; Campaign &rarr; Ad Groups &rarr; Keywords &amp; RSAs &rarr; Landing Page</span>
+        </div>
+        <svg viewBox="0 0 920 390" role="img" aria-label="Google Ads Campaign Structure Hierarchy Diagram" style="min-width:680px; width:100%;">
+          <defs>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+          </defs>
+
+          <line x1="150" y1="54" x2="150" y2="88" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <line x1="130" y1="134" x2="130" y2="174" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <path d="M 150 134 L 150 154 L 445 154 L 445 174" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <path d="M 170 134 L 170 146 L 755 146 L 755 174" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+          <line x1="95" y1="220" x2="75" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <path d="M 135 220 L 135 240 L 210 240 L 210 258" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+          <line x1="415" y1="220" x2="385" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <path d="M 455 220 L 455 240 L 520 240 L 520 258" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+          <line x1="725" y1="220" x2="695" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <path d="M 765 220 L 765 240 L 830 240 L 830 258" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+          <path d="M 75 304 L 75 325 L 385 325 L 385 338" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <line x1="398" y1="304" x2="398" y2="338" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+          <path d="M 695 304 L 695 325 L 412 325 L 412 338" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+          <rect x="65" y="12" width="170" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="150" y="37" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Google Ads Account</text>
+
+          <rect x="92" y="92" width="116" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="150" y="117" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Campaign</text>
+
+          <rect x="72" y="178" width="116" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="130" y="203" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Ad Group 1</text>
+
+          <rect x="387" y="178" width="116" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="445" y="203" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Ad Group 2</text>
+
+          <rect x="697" y="178" width="116" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="755" y="203" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Ad Group 3</text>
+
+          <rect x="24" y="262" width="102" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="75" y="287" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Keywords</text>
+
+          <rect x="138" y="262" width="166" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="221" y="287" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Responsive Search Ads</text>
+
+          <rect x="334" y="262" width="102" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="385" y="287" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Keywords</text>
+
+          <rect x="448" y="262" width="166" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="531" y="287" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Responsive Search Ads</text>
+
+          <rect x="644" y="262" width="102" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="695" y="287" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Keywords</text>
+
+          <rect x="758" y="262" width="150" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="833" y="287" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="Inter, sans-serif">Responsive Search Ads</text>
+
+          <rect x="334" y="342" width="144" height="40" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+          <text x="406" y="366" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Landing Page</text>
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">4. Account Structure Components</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:26%;">Component</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Account</strong></td>
+                <td>Central management of advertising activity</td>
+              </tr>
+              <tr>
+                <td><strong>Campaign</strong></td>
+                <td>Defines objective, budget, location and bidding</td>
+              </tr>
+              <tr>
+                <td><strong>Ad Group</strong></td>
+                <td>Organises closely related keywords and ads</td>
+              </tr>
+              <tr>
+                <td><strong>Keywords</strong></td>
+                <td>Determine relevant search opportunities</td>
+              </tr>
+              <tr>
+                <td><strong>Ads</strong></td>
+                <td>Communicate the offer and encourage action</td>
+              </tr>
+              <tr>
+                <td><strong>Landing Page</strong></td>
+                <td>Provides the destination and conversion experience</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Keyword Research & Search Intent -->
+    <section id="sec-keywords" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Keyword Research &amp; Search Intent</h2>
+          <p class="section-sub">Keyword research identifies the terms users enter into search engines and helps align advertising with their needs.</p>
+        </div>
+        <span class="pill">Intent &amp; Match Types</span>
+      </div>
+
+      <h3 class="sub-heading">Search Intent Classification</h3>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Intent</th>
+              <th>User Behaviour</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Informational</strong></td>
+              <td>Looking for information</td>
+              <td>How to decorate a bedroom wall</td>
+            </tr>
+            <tr>
+              <td><strong>Navigational</strong></td>
+              <td>Searching for a specific brand or site</td>
+              <td>Poster Paradise</td>
+            </tr>
+            <tr>
+              <td><strong>Commercial</strong></td>
+              <td>Comparing available options</td>
+              <td>Best wall posters online</td>
+            </tr>
+            <tr>
+              <td><strong>Transactional</strong></td>
+              <td>Ready to take action / purchase</td>
+              <td>Buy customised wall posters</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="panel">
+          <h3>Keyword Match Types</h3>
+          <ul class="clean-list">
+            <li><strong>Broad Match</strong> — reaches searches related to the keyword's meaning.</li>
+            <li><strong>Phrase Match</strong> — reaches searches that include the meaning of the keyword phrase.</li>
+            <li><strong>Exact Match</strong> — reaches searches with the same meaning or intent as the keyword.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Keyword Grouping Strategy</h3>
+          <p>
+            Keywords should be organised by <strong>product category</strong>, <strong>user intent</strong> and <strong>advertising relevance</strong>.
+          </p>
+          <p>
+            This improves ad group organisation and supports more relevant ad messaging.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Keyword Research Evaluation Metrics</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32%;">Metric</th>
+              <th>What It Indicates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Average monthly searches</strong></td>
+              <td>Estimated monthly search demand</td>
+            </tr>
+            <tr>
+              <td><strong>Competition</strong></td>
+              <td>Advertiser competition in Keyword Planner</td>
+            </tr>
+            <tr>
+              <td><strong>Top of page bid - low range</strong></td>
+              <td>Lower-range estimate for top-of-page bids</td>
+            </tr>
+            <tr>
+              <td><strong>Top of page bid - high range</strong></td>
+              <td>Higher-range estimate for top-of-page bids</td>
+            </tr>
+            <tr>
+              <td><strong>Search intent</strong></td>
+              <td>Likely purpose behind the query</td>
+            </tr>
+            <tr>
+              <td><strong>Relevance</strong></td>
+              <td>Alignment with the product or service</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6: Campaign Planning & Targeting -->
+    <section id="sec-planning" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Campaign Planning, Targeting &amp; Bidding Strategies</h2>
+          <p class="section-sub">A Search campaign requires clear planning before launch across targeting, budgets, scheduling, and conversion tracking.</p>
+        </div>
+        <span class="pill">Pre-Launch Blueprint</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Campaign Planning Elements</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:38%;">Planning Element</th>
+                  <th>Strategic Consideration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Campaign objective</strong></td>
+                  <td>Leads, sales or website traffic</td>
+                </tr>
+                <tr>
+                  <td><strong>Location targeting</strong></td>
+                  <td>Areas where the business can serve customers</td>
+                </tr>
+                <tr>
+                  <td><strong>Language</strong></td>
+                  <td>Languages relevant to the target audience</td>
+                </tr>
+                <tr>
+                  <td><strong>Budget</strong></td>
+                  <td>Daily spending allocation</td>
+                </tr>
+                <tr>
+                  <td><strong>Bidding</strong></td>
+                  <td>Strategy aligned with the campaign objective</td>
+                </tr>
+                <tr>
+                  <td><strong>Ad schedule</strong></td>
+                  <td>Times when target customers are likely to search</td>
+                </tr>
+                <tr>
+                  <td><strong>Landing page</strong></td>
+                  <td>Relevant page matching the search query</td>
+                </tr>
+                <tr>
+                  <td><strong>Conversion tracking</strong></td>
+                  <td>Measurement of meaningful customer actions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Bidding Strategy Overview</h3>
+          <ul class="clean-list">
+            <li>
+              <strong>Maximise Clicks</strong> — aims to generate clicks within the available budget.
+            </li>
+            <li>
+              <strong>Maximise Conversions</strong> — aims to generate as many conversions as possible.
+            </li>
+            <li>
+              <strong>Target CPA</strong> — aims to achieve conversions at a specified average cost.
+            </li>
+            <li>
+              <strong>Maximise Conversion Value</strong> — aims to maximise the total conversion value.
+            </li>
+            <li>
+              <strong>Target ROAS</strong> — aims to achieve a specified return on advertising spend.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Responsive Search Ads & Ad Copy Framework -->
+    <section id="sec-rsa" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Responsive Search Ads &amp; Ad Copy Framework</h2>
+          <p class="section-sub">Responsive Search Ads combine multiple headlines and descriptions to serve combinations that may be more relevant to a user's search.</p>
+        </div>
+        <span class="pill">Creative Copywriting</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="panel">
+          <h3>Ad Copy Development Framework</h3>
+          <ol class="clean-list">
+            <li>Identify the user's search requirement.</li>
+            <li>Communicate the product or service clearly.</li>
+            <li>Highlight the primary value proposition.</li>
+            <li>Introduce relevant differentiators.</li>
+            <li>Add a clear call to action.</li>
+          </ol>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Example Ad Copy — Illustrative</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:30%;">Asset</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Headline 1</strong></td>
+                  <td>Customised Wall Posters</td>
+                </tr>
+                <tr>
+                  <td><strong>Headline 2</strong></td>
+                  <td>Personalise Your Space</td>
+                </tr>
+                <tr>
+                  <td><strong>Headline 3</strong></td>
+                  <td>Explore Poster Collections</td>
+                </tr>
+                <tr>
+                  <td><strong>Description</strong></td>
+                  <td>Discover posters across different styles and categories. Find designs that match your space and interests.</td>
+                </tr>
+                <tr>
+                  <td><strong>CTA</strong></td>
+                  <td>Explore Designs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Google Ads Performance Metrics -->
+    <section id="sec-metrics" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Google Ads Performance Metrics &amp; Illustrative Calculation</h2>
+          <p class="section-sub">Core formulas and benchmark calculations used by performance marketers to evaluate search campaign efficiency.</p>
+        </div>
+        <span class="pill pill-dark">KPI Formulas</span>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Metric</th>
+              <th style="width:42%;">Formula</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Impressions</strong></td>
+              <td>Total ad appearances</td>
+              <td>Measures exposure</td>
+            </tr>
+            <tr>
+              <td><strong>Clicks</strong></td>
+              <td>Total ad clicks</td>
+              <td>Measures response</td>
+            </tr>
+            <tr>
+              <td><strong>CTR</strong></td>
+              <td><span class="formula-code">(Clicks &divide; Impressions) &times; 100</span></td>
+              <td>Measures click engagement</td>
+            </tr>
+            <tr>
+              <td><strong>Avg. CPC</strong></td>
+              <td><span class="formula-code">Cost &divide; Clicks</span></td>
+              <td>Measures average click cost</td>
+            </tr>
+            <tr>
+              <td><strong>Conversions</strong></td>
+              <td>Count of defined conversion actions</td>
+              <td>Measures desired outcomes</td>
+            </tr>
+            <tr>
+              <td><strong>Conversion Rate</strong></td>
+              <td><span class="formula-code">(Conversions &divide; Interactions) &times; 100</span></td>
+              <td>Measures conversion efficiency</td>
+            </tr>
+            <tr>
+              <td><strong>CPA</strong></td>
+              <td><span class="formula-code">Cost &divide; Conversions</span></td>
+              <td>Measures cost per conversion</td>
+            </tr>
+            <tr>
+              <td><strong>Conversion Value</strong></td>
+              <td>Sum of assigned conversion values</td>
+              <td>Measures attributed value</td>
+            </tr>
+            <tr>
+              <td><strong>ROAS</strong></td>
+              <td><span class="formula-code">Conversion Value &divide; Ad Spend</span></td>
+              <td>Measures attributed advertising return</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Illustrative Metric Calculation</h3>
+
+      <div class="dark-kpi-grid">
+        <div class="dark-kpi-card">
+          <span>Impressions</span>
+          <strong>20,000</strong>
+        </div>
+        <div class="dark-kpi-card">
+          <span>Clicks</span>
+          <strong>600</strong>
+        </div>
+        <div class="dark-kpi-card">
+          <span>Ad Spend</span>
+          <strong>₹3,000</strong>
+        </div>
+        <div class="dark-kpi-card">
+          <span>Conversions</span>
+          <strong>30</strong>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-card">
+          <div class="metric-label">Click-Through Rate (CTR)</div>
+          <div class="metric-eq">600 &divide; 20,000 &times; 100</div>
+          <div class="metric-val">3%</div>
+        </div>
+        <div class="calc-card">
+          <div class="metric-label">Average CPC</div>
+          <div class="metric-eq">Rs. 3,000 &divide; 600</div>
+          <div class="metric-val">Rs. 5</div>
+        </div>
+        <div class="calc-card">
+          <div class="metric-label">Conversion Rate</div>
+          <div class="metric-eq">30 &divide; 600 &times; 100</div>
+          <div class="metric-val">5%</div>
+        </div>
+        <div class="calc-card">
+          <div class="metric-label">Cost Per Acquisition (CPA)</div>
+          <div class="metric-eq">Rs. 3,000 &divide; 30</div>
+          <div class="metric-val">Rs. 100</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Campaign Optimisation Framework -->
+    <section id="sec-optimisation" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Campaign Optimisation Framework</h2>
+          <p class="section-sub">Campaign optimisation is a continuous process of identifying performance gaps and improving campaign efficiency.</p>
+        </div>
+        <span class="pill">Continuous Improvement Loop</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>Campaign Optimisation Loop</span>
+          </div>
+          <svg viewBox="0 0 540 530" role="img" aria-label="Campaign Optimisation Loop Flowchart" style="width:100%; max-width:520px; margin:0 auto;">
+            <defs>
+              <marker id="arrowLoop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <path d="M 320 486 L 36 486 L 36 30 L 245 30" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+
+            <line x1="365" y1="50" x2="365" y2="76" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+            <line x1="365" y1="120" x2="365" y2="146" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+            <line x1="365" y1="190" x2="365" y2="216" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+            <line x1="365" y1="260" x2="365" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+            <line x1="365" y1="330" x2="365" y2="356" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+            <line x1="365" y1="400" x2="365" y2="426" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+
+            <path d="M 155 190 L 155 206 L 315 206 L 315 216" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLoop)"/>
+
+            <rect x="250" y="10" width="230" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Identify Performance Gaps</text>
+
+            <rect x="262" y="80" width="206" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="104" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Optimisation Decisions</text>
+
+            <rect x="55" y="150" width="206" height="40" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.3"/>
+            <text x="158" y="174" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Define Campaign Objective</text>
+
+            <rect x="282" y="150" width="166" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="174" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Measure Changes</text>
+
+            <rect x="268" y="220" width="194" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="244" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Monitor Performance</text>
+
+            <rect x="268" y="290" width="194" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="314" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Analyse Search Terms</text>
+
+            <rect x="260" y="360" width="210" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="384" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Evaluate Keywords &amp; Ads</text>
+
+            <rect x="268" y="430" width="194" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="454" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Review Landing Page</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3>Optimisation Areas</h3>
+          <p>Key levers reviewed during ongoing Google Search campaign management:</p>
+          <ul class="clean-list">
+            <li><strong>Search term relevance</strong> and negative keywords.</li>
+            <li><strong>Keyword performance</strong> and match type selection.</li>
+            <li><strong>Ad relevance</strong>, messaging and assets.</li>
+            <li><strong>Budget distribution</strong> and bidding strategy.</li>
+            <li><strong>Geographic and scheduling</strong> performance.</li>
+            <li><strong>Landing page relevance</strong> and user experience.</li>
+            <li><strong>Conversion tracking</strong> accuracy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page End Next Button -->
+    <div class="page-next-bar">
+      <div>
+        <div style="font-weight:700; color:var(--ink); font-size:14px;">Next Framework: Google Analytics 4 (GA4) — Data Analytics &amp; Measurement</div>
+      </div>
+      <a class="next-btn" href="frameworks-ga4.html">Next: GA4 &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Digital Marketing Knowledge &amp; Technical Frameworks</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

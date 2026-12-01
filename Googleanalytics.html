@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Google Analytics 4: Data Analytics &amp; Measurement — Santhosh Kumar</title>
+  <meta name="description" content="Comprehensive technical framework for Google Analytics 4 (GA4), Measurement Architecture, Acquisition Analysis, Engagement Measurement, Event Tracking, Conversion Funnels, Marketing Performance Metrics, UTM Tracking, and Data Interpretation." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#111111;
+      --blue-brand:#1a73e8;
+      --blue-node:#0b395c;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button{font-family:inherit;}
+    img, svg{max-width:100%; height:auto; display:block;}
+
+    /* Header (Index Page Style + Burger Menu) */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+    .nav-pill{
+      color:#e2e8f0; font-size:12.5px; font-weight:600;
+      padding:7px 12px; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.16);
+      background:rgba(255,255,255,0.06);
+      transition:0.2s ease; white-space:nowrap;
+    }
+    .nav-pill:hover{color:#fff; background:rgba(255,255,255,0.14);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Burger Drawer (Exact Index Style) */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:11px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 22px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(20px, 3vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+    .section-head{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+      margin-bottom:20px; padding-bottom:14px;
+      border-bottom:1px solid var(--line);
+    }
+    .section-title{
+      margin:0; font-size:clamp(18px, 2.2vw, 22px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.2px;
+    }
+    .section-sub{margin:4px 0 0; font-size:13.5px; color:var(--muted);}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+      padding:6px 12px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+    .pill-blue{background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;}
+
+    /* Hero Banner + In-Page Menu */
+    .hero-banner{
+      background:linear-gradient(135deg, #0b1120 0%, #111827 65%, #0f2942 100%);
+      color:#f8fafc;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .hero-title{
+      margin:0 0 10px;
+      font-size:clamp(22px, 3vw, 31px);
+      font-weight:800; color:#ffffff; letter-spacing:-0.4px; line-height:1.2;
+    }
+    .hero-desc{
+      margin:0 0 20px;
+      font-size:14.5px; color:#cbd5e1; max-width:78ch;
+    }
+
+    .in-page-menu-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:var(--radius-md);
+      padding:14px 16px;
+    }
+    .in-page-menu-title{
+      font-size:11px; font-weight:800; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:10px;
+    }
+    .in-page-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .in-page-menu a{
+      font-size:12px; font-weight:600; color:#e2e8f0;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.16);
+      padding:7px 12px; border-radius:999px;
+      transition:0.2s ease;
+    }
+    .in-page-menu a:hover{
+      background:#ffffff; color:#0f172a; border-color:#ffffff;
+    }
+
+    /* Grids & Panels */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; align-items:stretch;}
+
+    .panel{
+      background:var(--surface-soft);
+      border:1px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:20px;
+      display:flex; flex-direction:column;
+    }
+    .panel h3{margin:0 0 10px; font-size:15.5px; font-weight:700; color:var(--ink);}
+    .panel p{margin:0 0 10px; font-size:13.5px; color:var(--muted);}
+    .panel p:last-child{margin-bottom:0;}
+
+    .sub-heading{
+      margin:0 0 10px; font-size:16px; font-weight:700; color:var(--ink);
+    }
+
+    .clean-list{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .clean-list li{margin-bottom:8px;}
+    .clean-list li:last-child{margin-bottom:0;}
+    .clean-list strong{color:var(--ink);}
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto;
+      border:1px solid var(--line-strong);
+      border-radius:var(--radius-md);
+      background:#fff;
+    }
+    table{
+      width:100%; border-collapse:collapse;
+      font-size:13.5px; text-align:left;
+    }
+    thead th{
+      background:#0f172a; color:#ffffff;
+      font-weight:700; font-size:12.5px; letter-spacing:0.2px;
+      padding:12px 14px; white-space:nowrap;
+    }
+    tbody td{
+      padding:11px 14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      vertical-align:top;
+    }
+    tbody tr:nth-child(even){background:var(--surface-soft);}
+    tbody td strong{color:var(--ink);}
+    .formula-code{
+      display:inline-block;
+      background:#f1f5f9; border:1px solid var(--line-strong);
+      color:var(--ink); font-weight:600; font-size:12.5px;
+      padding:3px 8px; border-radius:6px;
+    }
+
+    /* GA4 Interface Reference Mockups */
+    .mockup-grid{
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px; margin-top:20px; align-items:stretch;
+    }
+    .mockup-card{
+      background:#ffffff; border:1px solid var(--line-strong);
+      border-radius:var(--radius-md); overflow:hidden;
+      display:flex; flex-direction:column;
+      box-shadow:var(--shadow-sm);
+    }
+    .mockup-bar{
+      background:#f1f5f9; border-bottom:1px solid var(--line);
+      padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:11.5px; font-weight:700; color:var(--ink);
+    }
+    .dots{display:flex; gap:4px; flex-shrink:0;}
+    .dots span{width:8px; height:8px; border-radius:50%; background:#cbd5e1;}
+    .mockup-body{padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; flex:1; font-size:12px;}
+
+    .ga4-kpi-row{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;}
+    .ga4-kpi{
+      background:#f8fafc; border:1px solid var(--line); border-radius:7px; padding:7px 8px;
+    }
+    .ga4-kpi small{display:block; font-size:10px; color:#64748b;}
+    .ga4-kpi strong{display:block; font-size:12.5px; font-weight:800; color:#0f172a; margin-top:2px;}
+
+    .ga4-mini-table{width:100%; border-collapse:collapse; font-size:10.5px;}
+    .ga4-mini-table th{background:#f1f5f9; color:#334155; padding:5px 6px; font-weight:700; white-space:nowrap;}
+    .ga4-mini-table td{padding:5px 6px; border-top:1px solid var(--line); color:#1e293b;}
+
+    /* Dark Architectural Diagram Containers */
+    .diagram-stage{
+      background:#05080f;
+      border:1px solid #1e293b;
+      border-radius:var(--radius-md);
+      padding:clamp(16px, 2.5vw, 24px);
+      overflow-x:auto;
+    }
+    .diagram-caption{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:14px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    }
+
+    /* Formula Cards (Engagement Rate & Bounce Rate) */
+    .formula-grid{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:14px; margin-top:18px;
+    }
+    .formula-box{
+      background:#090d16; border:1px solid #1e293b;
+      border-radius:var(--radius-md); padding:18px;
+      color:#f8fafc;
+    }
+    .formula-box-label{font-size:12px; font-weight:700; color:#93c5fd; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px;}
+    .formula-box-expr{font-size:15px; font-weight:700; color:#ffffff; line-height:1.5;}
+
+    /* UTM Example Card */
+    .utm-box{
+      background:#090d16; border:1px solid #1e293b;
+      border-radius:var(--radius-md); padding:16px 18px;
+      margin-top:16px; color:#e2e8f0;
+    }
+    .utm-label{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#93c5fd; margin-bottom:6px;}
+    .utm-code{
+      display:block; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size:12.5px; color:#f8fafc; word-break:break-all;
+    }
+
+    /* Page End Next Bar */
+    .page-next-bar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:18px clamp(18px, 3vw, 28px);
+      box-shadow:var(--shadow-sm);
+    }
+    .next-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0;
+      padding:11px 18px; border-radius:10px;
+      background:#000000; color:#ffffff;
+      font-size:13.5px; font-weight:700;
+      border:1px solid #000000;
+      transition:0.2s ease; white-space:nowrap;
+    }
+    .next-btn:hover{background:#1e293b;}
+
+    /* Footer */
+    footer{
+      text-align:center; padding:8px 16px 32px; color:var(--subtle); font-size:13px;
+    }
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    @media (max-width:1024px){
+      .mockup-grid{grid-template-columns:1fr;}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .grid-2, .formula-grid{grid-template-columns:1fr;}
+      .ga4-kpi-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html#home">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="index.html#knowledge-frameworks">&larr; Back to Portfolio</a>
+        <a class="nav-pill" href="frameworks-seo.html">Next: SEO &rarr;</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="index.html#home">Home / Hero</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#competencies">Core Competencies</a>
+    <a href="index.html#case-studies">Featured Case Studies</a>
+    <a href="index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="index.html#knowledge-frameworks">Digital Marketing Knowledge &amp; Technical Frameworks</a>
+    <a href="index.html#tools">Tools &amp; Technologies</a>
+    <a href="index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Module Header + In-Page Menu -->
+    <section id="sec-top" class="section-box hero-banner">
+      <h1 class="hero-title">2. Google Analytics 4: Data Analytics &amp; Measurement</h1>
+      <p class="hero-desc">
+        Event-based analytics framework covering GA4 core purposes, measurement architecture and concepts, acquisition channels and dimensions, engagement and bounce rate formulas, event tracking and conversion funnels, marketing performance metrics, UTM tracking, and analytical reporting.
+      </p>
+
+      <div class="in-page-menu-box">
+        <div class="in-page-menu-title">Module Menu</div>
+        <nav class="in-page-menu" aria-label="In-page sections">
+          <a href="#sec-intro">Introduction &amp; Core Purposes</a>
+          <a href="#sec-architecture">GA4 Measurement Architecture</a>
+          <a href="#sec-acquisition">Acquisition Analysis</a>
+          <a href="#sec-engagement">Engagement Measurement</a>
+          <a href="#sec-events">Event Tracking &amp; Funnels</a>
+          <a href="#sec-metrics">Performance Metrics &amp; UTM</a>
+          <a href="#sec-reporting">Data Interpretation &amp; Reporting</a>
+        </nav>  
+      </div>
+    </section>
+
+    <!-- Section 1: Introduction to GA4 & Core Purposes + GA4 UI Views -->
+    <section id="sec-intro" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Introduction to GA4 &amp; Core Purposes</h2>
+          <p class="section-sub">Event-based analytics platform used to understand how users interact with websites and applications.</p>
+        </div>
+        <span class="pill pill-blue">Analytics Framework</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Overview</h3>
+          <p>
+            Google Analytics 4 is an event-based analytics platform used to understand how users interact with websites and applications.
+          </p>
+          <p>
+            It provides insights into acquisition, engagement and conversion activity.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Core Purposes</h3>
+          <ul class="clean-list">
+            <li>Understand where website visitors originate.</li>
+            <li>Analyse user engagement and interactions.</li>
+            <li>Measure important website events.</li>
+            <li>Evaluate marketing channel performance.</li>
+            <li>Understand conversion journeys.</li>
+            <li>Support data-driven marketing decisions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GA4 Reference UI Views (Reports Snapshot, Traffic Acquisition, Key Events) -->
+      <div class="mockup-grid" aria-label="GA4 interface reference views">
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <span>GA4 — Reports Snapshot</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mockup-body">
+            <div class="ga4-kpi-row">
+              <div class="ga4-kpi">
+                <small>Users</small>
+                <strong>4.4K</strong>
+              </div>
+              <div class="ga4-kpi">
+                <small>New users</small>
+                <strong>4.3K</strong>
+              </div>
+              <div class="ga4-kpi">
+                <small>Avg. engagement</small>
+                <strong>51s</strong>
+              </div>
+            </div>
+            <table class="ga4-mini-table">
+              <thead>
+                <tr>
+                  <th>Top Countries</th>
+                  <th>Users</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>United Kingdom</td><td>19</td></tr>
+                <tr><td>Germany</td><td>17</td></tr>
+                <tr><td>India / Netherlands / Thailand</td><td>8 each</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <span>GA4 — Traffic Acquisition</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mockup-body">
+            <table class="ga4-mini-table">
+              <thead>
+                <tr>
+                  <th>Channel Group</th>
+                  <th>Sessions</th>
+                  <th>Eng. Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Direct</strong></td><td>40,387 (57.5%)</td><td>52.73%</td></tr>
+                <tr><td><strong>Organic Search</strong></td><td>20,130 (28.66%)</td><td>59.22%</td></tr>
+                <tr><td><strong>Paid Search</strong></td><td>4,334 (6.17%)</td><td>69.38%</td></tr>
+                <tr><td><strong>Referral</strong></td><td>1,287 (1.83%)</td><td>72.42%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <span>GA4 — Key Events</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mockup-body">
+            <table class="ga4-mini-table">
+              <thead>
+                <tr>
+                  <th>Event Name</th>
+                  <th>Key Events</th>
+                  <th>Users</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>form_submit</strong></td><td>36.00</td><td>7</td></tr>
+                <tr><td><strong>scroll</strong></td><td>17.00</td><td>12</td></tr>
+                <tr><td><strong>generate_lead</strong></td><td>15.00</td><td>6</td></tr>
+                <tr><td><strong>form_start</strong></td><td>1.00</td><td>7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: GA4 Measurement Architecture & Important Concepts -->
+    <section id="sec-architecture" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">GA4 Measurement Architecture &amp; Important Concepts</h2>
+          <p class="section-sub">How interactions flow from Website / App through GA4 Data Collection, Events, Parameters, Processing, Reports &amp; Explorations into Optimisation Decisions.</p>
+        </div>
+        <span class="pill">Architecture &amp; Concepts</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <!-- SVG Measurement Architecture Flowchart -->
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>GA4 Measurement Architecture Flow</span>
+          </div>
+          <svg viewBox="0 0 420 690" role="img" aria-label="GA4 Measurement Architecture Flowchart" style="width:100%; max-width:390px; margin:0 auto;">
+            <defs>
+              <marker id="arrowGA4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <!-- Vertical flow arrows -->
+            <line x1="210" y1="54" x2="210" y2="86" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+            <line x1="210" y1="132" x2="210" y2="164" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+            <line x1="210" y1="210" x2="210" y2="242" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+            <line x1="210" y1="288" x2="210" y2="320" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+
+            <!-- GA4 Processing -> Reports & Explorations -->
+            <path d="M 185 366 L 185 386 L 105 386 L 105 402" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+            <path d="M 235 366 L 235 386 L 315 386 L 315 402" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+
+            <!-- Reports & Explorations -> Marketing Insights -->
+            <path d="M 105 448 L 105 470 L 185 470 L 185 484" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+            <path d="M 315 448 L 315 470 L 235 470 L 235 484" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+
+            <!-- Marketing Insights -> Optimisation Decisions -->
+            <line x1="210" y1="530" x2="210" y2="564" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGA4)"/>
+
+            <!-- Nodes -->
+            <rect x="115" y="10" width="190" height="44" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="37" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Website / App</text>
+
+            <rect x="85" y="90" width="250" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="115" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">GA4 Data Collection</text>
+
+            <rect x="145" y="168" width="130" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="193" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Events</text>
+
+            <rect x="105" y="246" width="210" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="271" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Event Parameters</text>
+
+            <rect x="105" y="324" width="210" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="349" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">GA4 Processing</text>
+
+            <rect x="40" y="406" width="130" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="105" y="431" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Reports</text>
+
+            <rect x="250" y="406" width="130" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="315" y="431" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Explorations</text>
+
+            <rect x="95" y="488" width="230" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="513" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Marketing Insights</text>
+
+            <rect x="90" y="568" width="240" height="44" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="210" y="595" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Optimisation Decisions</text>
+          </svg>
+        </div>
+
+        <!-- Important Concepts Table -->
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Important Concepts</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32%;">Concept</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Property</strong></td>
+                  <td>Analytics container for a website or app</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Stream</strong></td>
+                  <td>Source from which data is collected</td>
+                </tr>
+                <tr>
+                  <td><strong>Event</strong></td>
+                  <td>Recorded user interaction</td>
+                </tr>
+                <tr>
+                  <td><strong>Event Parameter</strong></td>
+                  <td>Additional information describing an event</td>
+                </tr>
+                <tr>
+                  <td><strong>User</strong></td>
+                  <td>Individual user recognised by Analytics</td>
+                </tr>
+                <tr>
+                  <td><strong>Session</strong></td>
+                  <td>Group of interactions within a session</td>
+                </tr>
+                <tr>
+                  <td><strong>Dimension</strong></td>
+                  <td>Descriptive attribute used for analysis</td>
+                </tr>
+                <tr>
+                  <td><strong>Metric</strong></td>
+                  <td>Quantitative measurement</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Event</strong></td>
+                  <td>An event identified as important to the business</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Acquisition Analysis -->
+    <section id="sec-acquisition" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Acquisition Analysis</h2>
+          <p class="section-sub">Acquisition reports help identify how users arrive at a website.</p>
+        </div>
+        <span class="pill">Traffic Sources &amp; Channels</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="panel">
+          <h3>Major Acquisition Dimensions</h3>
+          <ul class="clean-list">
+            <li><strong>Source</strong> — origin of traffic, such as Google or Facebook.</li>
+            <li><strong>Medium</strong> — channel type, such as organic, paid or referral.</li>
+            <li><strong>Campaign</strong> — marketing campaign identifier.</li>
+            <li><strong>Default Channel Group</strong> — classification of traffic sources into channel categories.</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Common Traffic Channels</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:34%;">Channel</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Organic Search</strong></td>
+                  <td>Unpaid search engine traffic</td>
+                </tr>
+                <tr>
+                  <td><strong>Paid Search</strong></td>
+                  <td>Paid search advertising traffic</td>
+                </tr>
+                <tr>
+                  <td><strong>Direct</strong></td>
+                  <td>Traffic without a clearly identified referring source</td>
+                </tr>
+                <tr>
+                  <td><strong>Organic Social</strong></td>
+                  <td>Unpaid social media traffic</td>
+                </tr>
+                <tr>
+                  <td><strong>Paid Social</strong></td>
+                  <td>Paid social media traffic</td>
+                </tr>
+                <tr>
+                  <td><strong>Referral</strong></td>
+                  <td>Traffic from external websites</td>
+                </tr>
+                <tr>
+                  <td><strong>Email</strong></td>
+                  <td>Traffic from email campaigns</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Engagement Measurement -->
+    <section id="sec-engagement" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Engagement Measurement</h2>
+          <p class="section-sub">Engagement metrics help evaluate the quality of user interaction.</p>
+        </div>
+        <span class="pill">Interaction Quality</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32%;">Metric</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Views</strong></td>
+              <td>Number of page and screen views</td>
+            </tr>
+            <tr>
+              <td><strong>Active Users</strong></td>
+              <td>Users who meet GA4's active-user criteria</td>
+            </tr>
+            <tr>
+              <td><strong>Engaged Sessions</strong></td>
+              <td>Sessions meeting GA4 engagement criteria</td>
+            </tr>
+            <tr>
+              <td><strong>Engagement Rate</strong></td>
+              <td>Percentage of engaged sessions</td>
+            </tr>
+            <tr>
+              <td><strong>Average Engagement Time</strong></td>
+              <td>Average time the site or app was actively engaged</td>
+            </tr>
+            <tr>
+              <td><strong>Event Count</strong></td>
+              <td>Number of recorded events</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <div class="formula-box-label">Engagement Rate Formula</div>
+          <div class="formula-box-expr">Engagement Rate = (Engaged Sessions &divide; Total Sessions) &times; 100</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-box-label">Bounce Rate</div>
+          <div class="formula-box-expr">Bounce Rate = 100% &minus; Engagement Rate</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Event Tracking Framework & Conversion Funnel Analysis -->
+    <section id="sec-events" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Event Tracking Framework &amp; Conversion Funnel Analysis</h2>
+          <p class="section-sub">GA4 uses an event-based measurement model to track user actions across funnel stages.</p>
+        </div>
+        <span class="pill">Events &amp; Funnels</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Event Categories</h3>
+          <div class="table-wrap" style="flex:1; margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:38%;">Event Type</th>
+                  <th>Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Automatically Collected</strong></td>
+                  <td>first_visit, session_start</td>
+                </tr>
+                <tr>
+                  <td><strong>Enhanced Measurement</strong></td>
+                  <td>page_view, scroll, outbound click</td>
+                </tr>
+                <tr>
+                  <td><strong>Recommended Events</strong></td>
+                  <td>purchase, generate_lead, sign_up</td>
+                </tr>
+                <tr>
+                  <td><strong>Custom Events</strong></td>
+                  <td>Business-specific interactions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h3>Ecommerce &amp; Key Action Progression</h3>
+            <p style="margin-bottom:0;">
+              <strong>view_item</strong> &rarr; <strong>add_to_cart</strong> &rarr; <strong>begin_checkout</strong> &rarr; <strong>add_payment_info</strong> &rarr; <strong>purchase</strong>
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Conversion &amp; Funnel Analysis</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0 0 10px;">
+            A conversion funnel helps identify the stages between initial user interest and a business outcome.
+          </p>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32%;">Funnel Stage</th>
+                  <th>Example Measurement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Awareness</strong></td>
+                  <td>Landing page views</td>
+                </tr>
+                <tr>
+                  <td><strong>Interest</strong></td>
+                  <td>Product views</td>
+                </tr>
+                <tr>
+                  <td><strong>Consideration</strong></td>
+                  <td>Add to cart / enquiry initiation</td>
+                </tr>
+                <tr>
+                  <td><strong>Intent</strong></td>
+                  <td>Checkout / form submission</td>
+                </tr>
+                <tr>
+                  <td><strong>Conversion</strong></td>
+                  <td>Purchase / qualified lead</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: GA4 Marketing Performance Metrics & UTM Campaign Tracking -->
+    <section id="sec-metrics" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">GA4 Marketing Performance Metrics &amp; UTM Campaign Tracking</h2>
+          <p class="section-sub">Key GA4 metrics and campaign tagging parameters used to measure marketing performance accurately.</p>
+        </div>
+        <span class="pill pill-dark">Metrics &amp; UTM</span>
+      </div>
+
+      <h3 class="sub-heading">GA4 Marketing Performance Metrics</h3>
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Metric</th>
+              <th>Formula / Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Users</strong></td>
+              <td>Number of users identified by GA4</td>
+            </tr>
+            <tr>
+              <td><strong>Sessions</strong></td>
+              <td>Number of sessions</td>
+            </tr>
+            <tr>
+              <td><strong>Views per Session</strong></td>
+              <td>Views &divide; Sessions</td>
+            </tr>
+            <tr>
+              <td><strong>Engagement Rate</strong></td>
+              <td>(Engaged Sessions &divide; Sessions) &times; 100</td>
+            </tr>
+            <tr>
+              <td><strong>Bounce Rate</strong></td>
+              <td>(Non-engaged Sessions &divide; Sessions) &times; 100</td>
+            </tr>
+            <tr>
+              <td><strong>Event Count</strong></td>
+              <td>Total recorded event occurrences</td>
+            </tr>
+            <tr>
+              <td><strong>Key Event Rate</strong></td>
+              <td>Key-event users or events relative to the selected reporting denominator</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue</strong></td>
+              <td>Revenue recorded by configured ecommerce measurement</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">UTM Campaign Tracking</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">
+        UTM parameters help identify campaign traffic within analytics reporting.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Parameter</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>utm_source</strong></td>
+              <td>Traffic source</td>
+            </tr>
+            <tr>
+              <td><strong>utm_medium</strong></td>
+              <td>Marketing medium</td>
+            </tr>
+            <tr>
+              <td><strong>utm_campaign</strong></td>
+              <td>Campaign name</td>
+            </tr>
+            <tr>
+              <td><strong>utm_content</strong></td>
+              <td>Differentiate creative or link versions</td>
+            </tr>
+            <tr>
+              <td><strong>utm_term</strong></td>
+              <td>Identify paid search keywords where applicable</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="utm-box">
+        <div class="utm-label">Example UTM URL</div>
+        <code class="utm-code">?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=poster_launch</code>
+      </div>
+    </section>
+
+    <!-- Section 7: Data Interpretation & Reporting -->
+    <section id="sec-reporting" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Data Interpretation &amp; Reporting</h2>
+          <p class="section-sub">A good analytics report should move beyond numbers and explain what they mean.</p>
+        </div>
+        <span class="pill">Analytical Framework</span>
+      </div>
+
+      <div class="panel">
+        <h3>Analytical Reporting Framework</h3>
+        <ul class="clean-list">
+          <li><strong>Observation</strong> — identify what changed.</li>
+          <li><strong>Comparison</strong> — compare channels, campaigns or time periods.</li>
+          <li><strong>Interpretation</strong> — understand possible reasons.</li>
+          <li><strong>Insight</strong> — identify what the data suggests.</li>
+          <li><strong>Action</strong> — recommend what should be investigated or improved.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Page End Next Button -->
+    <div class="page-next-bar">
+      <div>
+        <div style="font-weight:700; color:var(--ink); font-size:14px;">Next Framework: SEO — Search Engine Optimisation &amp; Organic Growth Strategy</div>
+      </div>
+      <a class="next-btn" href="frameworks-seo.html">Next: SEO &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Digital Marketing Knowledge &amp; Technical Frameworks</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

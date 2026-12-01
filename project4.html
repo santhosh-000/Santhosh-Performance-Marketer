@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Brothers Code Menswear — Case Study | Santhosh Kumar</title>
+  <meta name="description" content="Brothers Code Menswear Performance Marketing & E-Commerce Case Study by Santhosh Kumar — Research, Strategy, Meta Ads Execution, Funnel & Recommendations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#18181b;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button,select{font-family:inherit;}
+    img{max-width:100%; height:auto; display:block;}
+
+    /* Scroll Reveal Animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger > *{
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal-stagger.is-visible > *{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.04s;}
+    .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.10s;}
+    .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.16s;}
+    .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.22s;}
+    .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.28s;}
+    .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.34s;}
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal-stagger > *{
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* Header */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+    nav.desktop-nav a{
+      color:#e2e8f0; font-size:12px; font-weight:600;
+      padding:6px 8px; border-radius:8px; transition:0.2s ease; white-space:nowrap;
+    }
+    nav.desktop-nav a:hover{color:#fff; background:rgba(255,255,255,0.12);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:10px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 20px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(18px, 3.2vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .top-breadcrumb{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    .minimal-back{
+      font-size:12.5px; font-weight:600; color:var(--subtle);
+      padding:4px 2px; transition:color 0.18s ease;
+    }
+    .minimal-back:hover{color:var(--ink);}
+
+    /* In-Page Dropdown Menu */
+    .page-dropdown-wrap{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      padding:10px 14px; margin-bottom:18px;
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md);
+    }
+    .page-dropdown-label{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.6px; color:var(--ink);
+    }
+    .page-dropdown-select{
+      padding:7px 12px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:#fff;
+      color:var(--ink); font-size:12.5px; font-weight:600; cursor:pointer;
+      min-width:220px;
+    }
+
+    /* Inside-Section Quick Jump */
+    .inside-section-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .inside-section-select{
+      padding:6px 10px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:var(--surface-soft);
+      color:var(--ink); font-size:12px; font-weight:600; cursor:pointer;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 11px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:9px 14px; border-radius:var(--radius-sm);
+      font-size:12.5px; font-weight:600; cursor:pointer;
+      border:1px solid transparent; transition:0.2s ease; text-align:center;
+    }
+    .btn-primary{background:var(--accent); color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--line-strong);}
+    .btn-secondary:hover{background:var(--surface-soft);}
+    .btn-sm{padding:7px 12px; font-size:12px;}
+
+    /* Hero Banner */
+    .cs-hero{
+      display:grid;
+      grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap:22px; align-items:center;
+    }
+    .eyebrow{
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; color:var(--subtle); margin-bottom:6px;
+    }
+    .cs-h1{
+      margin:0 0 8px; font-size:clamp(24px, 3.2vw, 32px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.4px;
+    }
+    .cs-lead{margin:0 0 16px; font-size:14.5px; color:var(--muted);}
+    .meta-grid{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .meta-item{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px;
+    }
+    .meta-item strong{display:block; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;}
+
+    .cs-hero-media{
+      border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid var(--line); background:var(--surface-soft);
+      display:flex; flex-direction:column;
+    }
+    .cs-hero-caption{padding:16px 14px; font-size:12.5px; color:var(--muted);}
+    .cs-hero-caption strong{display:block; color:var(--ink); margin-bottom:4px; font-size:14px;}
+
+    /* KPI Strip */
+    .kpi-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px; margin-top:18px;
+    }
+    .kpi-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:14px 16px;
+    }
+    .kpi-card strong{display:block; font-size:clamp(16px, 2vw, 20px); font-weight:800; color:var(--ink);}
+    .kpi-card span{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+
+    /* Flow Index Pills */
+    .flow-nav{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .flow-chip{
+      font-size:12px; font-weight:600; color:var(--ink);
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      padding:6px 11px; border-radius:999px; transition:0.18s ease;
+    }
+    .flow-chip:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    /* Section Headings */
+    .sec-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:18px; padding-bottom:12px;
+      border-bottom:1px solid var(--line);
+    }
+    .sec-title{margin:0; font-size:clamp(18px, 2.2vw, 22px); font-weight:800; color:var(--ink);}
+    .sec-sub{margin:4px 0 0; font-size:13px; color:var(--muted);}
+
+    /* Content Grids & Cards */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .sub-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:18px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .sub-card h3{margin:0; font-size:15px; font-weight:700; color:var(--ink);}
+    .sub-card p{margin:0; font-size:13.5px; color:var(--muted);}
+    .sub-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .sub-card li{margin-bottom:5px;}
+    .sub-card li:last-child{margin-bottom:0;}
+
+    .creative-badge{
+      display:inline-flex; align-items:center; align-self:flex-start;
+      font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;
+      padding:4px 9px; border-radius:999px; background:#fff; color:var(--ink);
+      border:1px solid var(--line-strong);
+    }
+
+    /* Compact Creative Placeholders (9:16 Reel & 4:5 Insta) */
+    .slot-row{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-top:4px;
+    }
+    .slot-item{
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .slot-reel{
+      width:96px; aspect-ratio:9 / 16;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-insta{
+      width:128px; aspect-ratio:4 / 5;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-caption{
+      font-size:11px; font-weight:600; color:var(--subtle); max-width:128px;
+    }
+
+    .callout{
+      margin-top:14px; padding:14px 16px; border-radius:var(--radius-md);
+      background:#f8fafc; border-left:4px solid var(--accent); border-top:1px solid var(--line);
+      border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+      font-size:13.5px; color:var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto; border:1px solid var(--line);
+      border-radius:var(--radius-md); background:#fff;
+    }
+    table{width:100%; border-collapse:collapse; font-size:13px; text-align:left;}
+    th, td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+    th{background:var(--surface-soft); color:var(--ink); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.4px;}
+    tr:last-child td{border-bottom:none;}
+    tr.total-row td{background:var(--surface-soft); font-weight:800; color:var(--ink);}
+
+    /* Funnel Steps */
+    .funnel-list{
+      display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px;
+    }
+    .funnel-step{
+      background:#fff; border:1px solid var(--line-strong); color:var(--ink);
+      border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700;
+    }
+    .funnel-arrow{font-size:13px; font-weight:800; color:var(--subtle);}
+
+    /* Footer */
+    footer{text-align:center; padding:12px 16px 36px; color:var(--subtle); font-size:13px;}
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    @media (max-width:1024px){
+      nav.desktop-nav a{padding:6px 6px; font-size:11.5px;}
+      .kpi-grid, .grid-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .cs-hero, .grid-2, .grid-3, .kpi-grid, .meta-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#overview">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/index.html#home">Home</a>
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#competencies">Competencies</a>
+        <a href="/index.html#case-studies">Case Studies</a>
+        <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+        <a href="/index.html#performance-analytics">Analytics</a>
+        <a href="/index.html#practice-projects">Practice</a>
+        <a href="/index.html#tools">Tools</a>
+        <a href="/index.html#resume-contact">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/index.html#home">Home / Hero</a>
+    <a href="/index.html#about">About</a>
+    <a href="/index.html#competencies">Core Competencies</a>
+    <a href="/index.html#case-studies">Featured Case Studies</a>
+    <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="/index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="/index.html#practice-projects">Practice Projects</a>
+    <a href="/index.html#tools">Tools &amp; Technologies</a>
+    <a href="/index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero & Overview -->
+    <section id="overview" class="section-box reveal">
+      <div class="top-breadcrumb">
+        <a class="minimal-back" href="/index.html#case-studies">&larr; Portfolio</a>
+        <span class="pill pill-dark">Digital Marketing &amp; E-Commerce</span>
+      </div>
+
+      <div class="page-dropdown-wrap" aria-label="Page section dropdown menu">
+        <label for="pageSectionDropdown" class="page-dropdown-label">Case Study Flow:</label>
+        <select id="pageSectionDropdown" class="page-dropdown-select" onchange="if(this.value){ location.hash = this.value; }">
+          <option value="">Browse project flow...</option>
+          <option value="#overview">Overview</option>
+          <option value="#market-research">Market Research</option>
+          <option value="#competitor-analysis">Competitor Analysis</option>
+          <option value="#business-challenge">Business Challenge</option>
+          <option value="#objectives-strategy">Objectives &amp; Marketing Strategy</option>
+          <option value="#execution-creatives">Campaign Execution &amp; Creatives</option>
+          <option value="#performance-results">Performance Results</option>
+          <option value="#business-impact">Business Impact</option>
+          <option value="#insights">Insights &amp; Recommendations</option>
+        </select>
+      </div>
+
+      <div class="cs-hero">
+        <div>
+          <div class="eyebrow">Featured Case Study &bull; Complete Project Flow</div>
+          <h1 class="cs-h1">Brothers Code Menswear</h1>
+          <p class="cs-lead">
+            Product-focused Meta Ads campaigns, hyper-local and college radius targeting, WhatsApp enquiry funnels, and sales-conversion gap analysis for a men&rsquo;s fashion retail store in Salem.
+          </p>
+
+          <div class="meta-grid reveal-stagger">
+            <div class="meta-item">
+              <strong>Brand &amp; Industry</strong>
+              Brothers Code Menswear &bull; Fashion &amp; Apparel — Men&rsquo;s Clothing
+            </div>
+            <div class="meta-item">
+              <strong>Business Model &amp; Location</strong>
+              Retail — Men&rsquo;s Fashion Store &bull; Salem, Tamil Nadu
+            </div>
+            <div class="meta-item">
+              <strong>Campaign Period</strong>
+              July – November 2026 (documented campaigns)
+            </div>
+            <div class="meta-item">
+              <strong>Channels &amp; Role</strong>
+              Instagram, Facebook &amp; WhatsApp (Meta Ads) &bull; Performance Marketing &amp; Business Growth Strategist
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-hero-media">
+          <div class="cs-hero-caption">
+            <strong>Key Proof &amp; Positioning</strong>
+            &ldquo;Trending Men&rsquo;s Fashion. Right Here in Salem.&rdquo; Six product/promotional campaign configurations, WhatsApp enquiry flows, lead-to-sales bottleneck analysis, and website/SEO growth roadmap.
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal-stagger">
+        <div class="kpi-card">
+          <strong>6 Campaigns</strong>
+          <span>Documented Campaign Configurations</span>
+        </div>
+        <div class="kpi-card">
+          <strong>₹100 – ₹200</strong>
+          <span>Configured Daily Budget per Campaign</span>
+        </div>
+        <div class="kpi-card">
+          <strong>6 Categories</strong>
+          <span>Product &amp; Seasonal Promotions</span>
+        </div>
+        <div class="kpi-card">
+          <strong>3 Stages</strong>
+          <span>Discovery, Enquiry &amp; Sales Focus</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>My Role — Performance Marketing &amp; Business Growth Strategist</h3>
+        <ul>
+          <li>Developed product-focused advertising strategies</li>
+          <li>Planned promotional campaigns around individual clothing categories</li>
+          <li>Set up and managed Meta Ads campaigns</li>
+          <li>Created WhatsApp-based customer enquiry funnels</li>
+          <li>Analysed campaign performance and customer enquiries</li>
+          <li>Identified gaps between lead generation and sales conversion</li>
+          <li>Explored website development, traffic generation, and SEO as future growth opportunities</li>
+        </ul>
+      </div>
+
+      <div class="flow-nav" aria-label="Jump to project flow sections">
+        <a class="flow-chip" href="#market-research">Market Research</a>
+        <a class="flow-chip" href="#competitor-analysis">Competitor Analysis</a>
+        <a class="flow-chip" href="#business-challenge">Business Challenge</a>
+        <a class="flow-chip" href="#objectives-strategy">Campaign Objectives</a>
+        <a class="flow-chip" href="#objectives-strategy">Marketing Strategy</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Execution</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Creatives (Static &amp; Dynamic)</a>
+        <a class="flow-chip" href="#performance-results">Performance Results</a>
+        <a class="flow-chip" href="#business-impact">Business Impact</a>
+        <a class="flow-chip" href="#insights">Insights &amp; Recommendations</a>
+      </div>
+    </section>
+
+    <!-- Market Research -->
+    <section id="market-research" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 02 &bull; Market Research</div>
+          <h2 class="sec-title">Men&rsquo;s Fashion Retail Context, Audiences &amp; Buying Behaviour</h2>
+          <p class="sec-sub">Local apparel demand, customer segments, social discovery habits, and growth opportunities.</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Industry Context</h3>
+          <p>Men&rsquo;s fashion retail is competitive, with shoppers frequently discovering products via social media, comparing prices, checking product quality, and messaging stores before buying. Digital marketing helps a local store reach buyers beyond walk-in footfall.</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Target Audience Segments</h3>
+          <ul>
+            <li><strong>Young Men (18–30):</strong> Trending fashion and casual wear</li>
+            <li><strong>College Students:</strong> Affordable and fashionable clothing</li>
+            <li><strong>Football Fans:</strong> Football jerseys and sportswear</li>
+            <li><strong>Working Professionals &amp; Fashion-Conscious Buyers:</strong> Casual/everyday wear, new collections, and styling options</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Customer Buying Behaviour</h3>
+          <ul>
+            <li>Discovering clothing products on Instagram and Facebook</li>
+            <li>Checking product photos and videos, then comparing styles, sizes, and prices</li>
+            <li>Enquiring over WhatsApp before visiting the store or confirming an order</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Market Opportunities</h3>
+          <ul>
+            <li>Run dedicated campaigns per clothing category using product demo videos over static-only posts</li>
+            <li>Highlight pricing, available sizes, and product variations for college and young buyers</li>
+            <li>Build a website for product discovery/traffic and put a follow-up system in place to close enquiries</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Analysis -->
+    <section id="competitor-analysis" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 03 &bull; Competitor Analysis</div>
+          <h2 class="sec-title">Typical Local Menswear Competition vs. Brothers Code Opportunity</h2>
+          <p class="sec-sub">Strategic positioning comparison (note: supplied campaign document does not include named competitor ads, verified competitor pricing, or competitor sales data).</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison Area</th>
+              <th>Typical Local Menswear Competition</th>
+              <th>Brothers Code Opportunity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Positioning</strong></td>
+              <td>General men&rsquo;s clothing store</td>
+              <td>Trend-focused menswear</td>
+            </tr>
+            <tr>
+              <td><strong>Product Promotion</strong></td>
+              <td>Multiple products in one post</td>
+              <td>Individual product campaigns</td>
+            </tr>
+            <tr>
+              <td><strong>Pricing</strong></td>
+              <td>Product-specific pricing</td>
+              <td>Clear price-led advertising</td>
+            </tr>
+            <tr>
+              <td><strong>Content</strong></td>
+              <td>Product photos and offers</td>
+              <td>Product demonstration videos</td>
+            </tr>
+            <tr>
+              <td><strong>Ad Messaging</strong></td>
+              <td>Visit our store</td>
+              <td>Discover products and enquire on WhatsApp</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Experience</strong></td>
+              <td>Walk-in and direct enquiries</td>
+              <td>Digital discovery followed by WhatsApp and store visit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout reveal">
+        <strong>Competitive Opportunity &amp; Positioning Direction:</strong> Position Brothers Code as a convenient destination for fashionable men&rsquo;s clothing supported by product-specific ads and direct chat — &ldquo;Trending Men&rsquo;s Fashion. Right Here in Salem.&rdquo;
+      </div>
+    </section>
+
+    <!-- Business Challenge -->
+    <section id="business-challenge" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 04 &bull; Business Challenge</div>
+          <h2 class="sec-title">Enquiry-to-Sales Conversion Gap</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Starting Baseline</h3>
+          <ul>
+            <li>Approximately 1,000 Instagram followers with existing social media attention</li>
+            <li>Multiple Meta Ads campaigns generated an encouraging volume of customer enquiries</li>
+            <li>Core challenge: converting enough of those enquiries into completed sales</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Key Problems Identified</h3>
+          <ul>
+            <li>Product interest was not consistently turning into sales, and shoppers needed clearer product details before buying</li>
+            <li>Enquiry follow-up and sales closing needed improvement</li>
+            <li>Performance had to be judged by business outcomes rather than lead volume alone, supported by a digital presence beyond Instagram</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Objectives & Marketing Strategy -->
+    <section id="objectives-strategy" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 05 &amp; 06 &bull; Campaign Objectives &amp; Marketing Strategy</div>
+          <h2 class="sec-title">Funnel Objectives, Product Segmentation, Targeting &amp; Channels</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <h3>Primary &amp; Secondary Objectives</h3>
+          <ul>
+            <li><strong>Primary:</strong> Generate qualified WhatsApp enquiries, promote individual menswear categories, increase local product visibility, drive store visits, and improve enquiry-to-purchase conversion</li>
+            <li><strong>Secondary:</strong> Test product categories and messages, spot high-interest items, gauge video ad response, and build a base for website marketing and SEO</li>
+            <li><strong>Funnel Structure:</strong> Awareness (Product Discovery) &rarr; Consideration (Product Interest: designs, pricing, sizes, details via video) &rarr; Conversion (WhatsApp Enquiries &amp; Sales)</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Audience &amp; Channel Strategy</h3>
+          <ul>
+            <li><strong>Local &amp; College Radiuses:</strong> Salem and surrounding areas; Fairlands, Salem (5 km for Track Pant); Salem (25 km for Linen Shirt); Government Arts College area (7 km for first Diwali campaign); Sona College of Technology area (7 km for second Diwali campaign)</li>
+            <li><strong>Age Ranges:</strong> Varied across 18–30, 18–35, and 18–40 depending on the campaign</li>
+            <li><strong>Channels:</strong> Instagram (product discovery/promo), Facebook (local reach), Meta Ads (paid promotion), WhatsApp (enquiries/purchase chat), plus planned Website (catalogue/traffic) and SEO (organic discovery)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Product Category</th>
+              <th>Campaign Approach / Angle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Baggy pants</strong></td>
+              <td>Trend-focused product promotion</td>
+            </tr>
+            <tr>
+              <td><strong>Football jerseys</strong></td>
+              <td>Football and sportswear audience</td>
+            </tr>
+            <tr>
+              <td><strong>Track pants</strong></td>
+              <td>Casual and everyday fashion</td>
+            </tr>
+            <tr>
+              <td><strong>Linen shirts</strong></td>
+              <td>Summer and casual wear</td>
+            </tr>
+            <tr>
+              <td><strong>Diwali collection</strong></td>
+              <td>Seasonal promotional campaign</td>
+            </tr>
+            <tr>
+              <td><strong>Diwali offers</strong></td>
+              <td>Festival-led customer acquisition</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Execution & Creatives (Static & Dynamic Video Creatives) -->
+    <section id="execution-creatives" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 07 &amp; 08 &bull; Campaign Execution &amp; Campaign Creatives</div>
+          <h2 class="sec-title">Six Campaign Configurations, Static Creatives &amp; Dynamic (Video) Creatives</h2>
+          <p class="sec-sub">Product-specific Meta ad setups, direct-response copy, and static &amp; dynamic creative formats.</p>
+        </div>
+
+        <div class="inside-section-menu">
+          <select id="creativesSubMenu" class="inside-section-select" aria-label="Creative and execution sub-parts" onchange="if(this.value){ location.hash = this.value; }">
+            <option value="">Sub-parts...</option>
+            <option value="#bc-execution-timeline">Campaign Timeline &amp; Budgets</option>
+            <option value="#bc-static-creatives">Static Creatives</option>
+            <option value="#bc-dynamic-creatives">Dynamic (Video) Creatives</option>
+            <option value="#bc-sales-follow-up">Sales Conversion &amp; Growth Plan</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bc-execution-timeline" class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Documented Campaign Timeline (₹100 – ₹200 Daily Budgets)</h3>
+        <ul>
+          <li><strong>5 Jul 2026 — Baggy Pant Tailored Messages:</strong> Engagement &rarr; WhatsApp, ₹100/day, Baggy pant + back print shirt at Rs. 1,399 (configured 5–8 Jul)</li>
+          <li><strong>12 Jul 2026 — Messi Sales:</strong> Sales &rarr; WhatsApp, ₹100/day, age suggestion 18–30, Football full-sleeve jersey T-shirt (sizes M–XL)</li>
+          <li><strong>2 Aug 2026 — Track Pant Sales:</strong> Sales &rarr; WhatsApp, ₹100/day, Fairlands, Salem (5 km), age 18–30, 4-pocket &amp; 6-pocket track pants (sizes S–3XL)</li>
+          <li><strong>20 Sep 2026 — Linen Shirt Sales:</strong> Sales &rarr; WhatsApp, ₹100/day, Salem (25 km), age suggestion 18–65+, Linen shirts, single-video ad</li>
+          <li><strong>5 Nov 2026 — Diwali 2026:</strong> Leads &rarr; WhatsApp messaging optimisation, ₹100/day, Government Arts College, Salem (7 km), age suggestion 18–35, store collection &amp; Diwali offer video</li>
+          <li><strong>6 Nov 2026 — Diwali 2:</strong> Leads &rarr; WhatsApp messaging optimisation, ₹200/day, Sona College of Technology (7 km), age suggestion 18–40, Diwali offer promotional video</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <!-- Static Creatives -->
+        <div id="bc-static-creatives" class="sub-card">
+          <span class="creative-badge">Static Creatives</span>
+          <h3>Price-Led Cards, Size/Offer Visuals &amp; Direct Copy</h3>
+          <p>Static promotional visuals and direct-response copy answering what product is available, price and size ranges, and how to message the store.</p>
+          <ul>
+            <li><strong>Direct-Response Copy Examples:</strong> &ldquo;Baggy Pant + Back Print Shirt - Rs. 1,399&rdquo;, &ldquo;Football Fullsiv Jersey T-Shirt - M to XL&rdquo;, &ldquo;4pkt &amp; 6pkt Track Pants - Sizes Available&rdquo;, &ldquo;Grab Your Diwali Offer Now&rdquo;</li>
+            <li><strong>Category &amp; Offer Visuals:</strong> Highlighted sizes, product variations, and seasonal Diwali offers for WhatsApp enquiries</li>
+          </ul>
+          <div class="slot-row" aria-label="Static creative placeholders">
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 1</div>
+              <span class="slot-caption">Price / Offer Card (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 2</div>
+              <span class="slot-caption">Size / Item Card (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Story/Reel Static</div>
+              <span class="slot-caption">Diwali / Promo (9:16)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic (Video) Creatives -->
+        <div id="bc-dynamic-creatives" class="sub-card">
+          <span class="creative-badge">Dynamic (Video) Creatives</span>
+          <h3>Product Demos, Collection Clips &amp; Diwali Promos</h3>
+          <p>Dynamic video assets showcasing actual garments, collections, and promotional hooks to build product interest before WhatsApp chat.</p>
+          <ul>
+            <li><strong>Product &amp; Collection Videos:</strong> Single-video linen shirt ad, store collection &amp; Diwali offer videos, and product demonstration formats</li>
+            <li><strong>Category Motion Hooks:</strong> Built to show clothing designs and offers beyond static-only posts</li>
+          </ul>
+          <div class="slot-row" aria-label="Dynamic video creative placeholders">
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 1</div>
+              <span class="slot-caption">Product Demo (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 2</div>
+              <span class="slot-caption">Diwali Video (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Video Ad Slot</div>
+              <span class="slot-caption">Linen / Feed Video (4:5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bc-sales-follow-up" class="sub-card reveal">
+        <h3>Sales Conversion Improvement &amp; Future Digital Growth Plan</h3>
+        <p>Advertising alone could not solve sales closing—the next phase pairs WhatsApp enquiry generation with fast replies, product photos/pricing/size info, structured follow-ups, and confirmed order tracking, alongside future expansion into fresh product videos, a product website, SEO, and Google Ads.</p>
+      </div>
+    </section>
+
+    <!-- Performance Results -->
+    <section id="performance-results" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 09 &bull; Performance Results</div>
+          <h2 class="sec-title">Campaign Configuration Status &amp; Verified Activity</h2>
+          <p class="sec-sub">Available documentation verifies campaign configurations, objectives, budgets, and WhatsApp destinations, while complete Meta Ads delivery reports (actual spend, reach, impressions, clicks, or cost per result for all six campaigns) were not provided.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Objective</th>
+              <th>Configured Budget</th>
+              <th>Actual Delivery Results</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Baggy Pant</strong></td>
+              <td>Engagement</td>
+              <td>Rs. 100 / day</td>
+              <td>Not available</td>
+            </tr>
+            <tr>
+              <td><strong>Messi Jersey</strong></td>
+              <td>Sales</td>
+              <td>Rs. 100 / day</td>
+              <td>Not available</td>
+            </tr>
+            <tr>
+              <td><strong>Track Pant</strong></td>
+              <td>Sales</td>
+              <td>Rs. 100 / day</td>
+              <td>Not available</td>
+            </tr>
+            <tr>
+              <td><strong>Linen Shirt</strong></td>
+              <td>Sales</td>
+              <td>Rs. 100 / day</td>
+              <td>Not available</td>
+            </tr>
+            <tr>
+              <td><strong>Diwali 2026</strong></td>
+              <td>Leads</td>
+              <td>Rs. 100 / day</td>
+              <td>Not available</td>
+            </tr>
+            <tr>
+              <td><strong>Diwali 2</strong></td>
+              <td>Leads</td>
+              <td>Rs. 200 / day</td>
+              <td>Not available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Business Impact -->
+    <section id="business-impact" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 10 &bull; Business Impact</div>
+          <h2 class="sec-title">Customer Acquisition, Conversion Bottleneck &amp; Growth Opportunities</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Customer Acquisition &amp; Sales Conversion Gap</h3>
+          <p>Campaigns targeted commercial outcomes—product enquiries, pricing/size clarity, store visits, and seasonal offers—rather than follower counts alone. However, generating enquiries and closing sales are distinct steps, and closing rate from enquiries to sales remained a key bottleneck.</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>Verified Impact &amp; Growth Opportunities</h3>
+          <p>The project set up a product-specific Meta ad structure and pinpointed the sales follow-up bottleneck, though actual campaign revenue cannot be calculated without verified invoices, POS reports, or sales attribution data. Key growth areas span product marketing, lead quality, follow-up systems, a product website, SEO, Google Search Ads, and customer retention.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Recommendations -->
+    <section id="insights" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 11 &bull; Insights &amp; Recommendations</div>
+          <h2 class="sec-title">What Worked, Improvements, Next Tests, Funnel &amp; Conclusion</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <h3>What Worked</h3>
+          <ul>
+            <li>Product-specific campaigns across baggy pants, football jerseys, track pants, and linen shirts</li>
+            <li>WhatsApp enquiry funnel for easy product, price, and size questions</li>
+            <li>Hyper-local targeting around Salem and nearby colleges, seasonal Diwali timing, and commercial focus</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>What Could Improve</h3>
+          <ul>
+            <li>Lead quality, fast WhatsApp response times, and follow-up with non-converting enquiries</li>
+            <li>Clear communication of prices, sizes, colours, and stock plus a product website catalogue</li>
+            <li>Purchase attribution and reporting comparing ad spend against confirmed sales and revenue</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Strategy</th>
+              <th>KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Product demonstration videos</strong></td>
+              <td>Show fabric, fit and styling</td>
+              <td>Cost per enquiry</td>
+            </tr>
+            <tr>
+              <td><strong>Price-led creatives</strong></td>
+              <td>Highlight product prices</td>
+              <td>Qualified enquiries</td>
+            </tr>
+            <tr>
+              <td><strong>College audience campaigns</strong></td>
+              <td>Target nearby colleges</td>
+              <td>Store visits and purchases</td>
+            </tr>
+            <tr>
+              <td><strong>Retargeting campaigns</strong></td>
+              <td>Target previous ad engagers</td>
+              <td>Purchase conversion</td>
+            </tr>
+            <tr>
+              <td><strong>Website traffic</strong></td>
+              <td>Send customers to product</td>
+              <td>Landing-page views</td>
+            </tr>
+            <tr>
+              <td><strong>Google Search Ads</strong></td>
+              <td>Target menswear shopping</td>
+              <td>Cost per qualified lead</td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp follow-up</strong></td>
+              <td>Follow up with interested</td>
+              <td>Enquiry-to-sale rate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Sales Funnel</h3>
+        <div class="funnel-list">
+          <span class="funnel-step">1. Product Discovery (Instagram Reels &amp; Meta Ads)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">2. Product Interest (Website Catalogue &amp; Details)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">3. Customer Enquiry (WhatsApp &amp; Product Info)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">4. Sales Conversion (Follow-Up, Store Visit &amp; Purchase)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">5. Customer Retention (Database &amp; Repeat Campaigns)</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal">
+        <h3>Skills Demonstrated &amp; Final Conclusion</h3>
+        <p><strong>Skills Demonstrated:</strong> Performance Marketing, Meta Ads Management, Product Marketing, Local Audience Targeting, WhatsApp Lead Generation, Campaign Strategy, Sales Funnel Development, Business Growth Strategy, and SEO &amp; Website Growth Planning.</p>
+        <p><strong>Final Conclusion:</strong> Across six documented product and promotional campaign configurations (₹100–₹200 configured daily budgets) from July to November 2026 in Salem, Brothers Code Menswear highlighted that generating enquiries is only step one—turning enquiries into sales requires structured follow-up, clear product communication, customer experience, and future expansion into website, SEO, and Google Ads.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Brothers Code Menswear Case Study</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

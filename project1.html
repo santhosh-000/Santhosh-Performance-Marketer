@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Manjal Virundhu — Case Study | Santhosh Kumar</title>
+  <meta name="description" content="Manjal Virundhu Restaurant Performance Marketing Case Study by Santhosh Kumar — Research, Strategy, Meta Ads Execution, Performance Results, POS Impact & Recommendations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#18181b;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button,select{font-family:inherit;}
+    img{max-width:100%; height:auto; display:block;}
+
+    /* Scroll Reveal Animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger > *{
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal-stagger.is-visible > *{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.04s;}
+    .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.10s;}
+    .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.16s;}
+    .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.22s;}
+    .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.28s;}
+    .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.34s;}
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal-stagger > *{
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* Header */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+    nav.desktop-nav a{
+      color:#e2e8f0; font-size:12px; font-weight:600;
+      padding:6px 8px; border-radius:8px; transition:0.2s ease; white-space:nowrap;
+    }
+    nav.desktop-nav a:hover{color:#fff; background:rgba(255,255,255,0.12);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:10px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 20px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(18px, 3.2vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .top-breadcrumb{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    .minimal-back{
+      font-size:12.5px; font-weight:600; color:var(--subtle);
+      padding:4px 2px; transition:color 0.18s ease;
+    }
+    .minimal-back:hover{color:var(--ink);}
+
+    /* In-Page Dropdown Menu */
+    .page-dropdown-wrap{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      padding:10px 14px; margin-bottom:18px;
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md);
+    }
+    .page-dropdown-label{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.6px; color:var(--ink);
+    }
+    .page-dropdown-select{
+      padding:7px 12px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:#fff;
+      color:var(--ink); font-size:12.5px; font-weight:600; cursor:pointer;
+      min-width:220px;
+    }
+
+    /* Inside-Section Quick Jump */
+    .inside-section-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .inside-section-select{
+      padding:6px 10px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:var(--surface-soft);
+      color:var(--ink); font-size:12px; font-weight:600; cursor:pointer;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 11px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:9px 14px; border-radius:var(--radius-sm);
+      font-size:12.5px; font-weight:600; cursor:pointer;
+      border:1px solid transparent; transition:0.2s ease; text-align:center;
+    }
+    .btn-primary{background:var(--accent); color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--line-strong);}
+    .btn-secondary:hover{background:var(--surface-soft);}
+    .btn-sm{padding:7px 12px; font-size:12px;}
+
+    /* Hero Banner */
+    .cs-hero{
+      display:grid;
+      grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap:22px; align-items:center;
+    }
+    .eyebrow{
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; color:var(--subtle); margin-bottom:6px;
+    }
+    .cs-h1{
+      margin:0 0 8px; font-size:clamp(24px, 3.2vw, 32px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.4px;
+    }
+    .cs-lead{margin:0 0 16px; font-size:14.5px; color:var(--muted);}
+    .meta-grid{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .meta-item{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px;
+    }
+    .meta-item strong{display:block; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;}
+
+    .cs-hero-media{
+      border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid var(--line); background:var(--surface-soft);
+      display:flex; flex-direction:column;
+    }
+    .cs-hero-media img{width:100%; height:210px; object-fit:cover;}
+    .cs-hero-caption{padding:12px 14px; font-size:12.5px; color:var(--muted);}
+    .cs-hero-caption strong{display:block; color:var(--ink); margin-bottom:2px;}
+
+    /* KPI Strip */
+    .kpi-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px; margin-top:18px;
+    }
+    .kpi-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:14px 16px;
+    }
+    .kpi-card strong{display:block; font-size:clamp(16px, 2vw, 20px); font-weight:800; color:var(--ink);}
+    .kpi-card span{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+
+    /* Flow Index Pills */
+    .flow-nav{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .flow-chip{
+      font-size:12px; font-weight:600; color:var(--ink);
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      padding:6px 11px; border-radius:999px; transition:0.18s ease;
+    }
+    .flow-chip:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    /* Section Headings */
+    .sec-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:18px; padding-bottom:12px;
+      border-bottom:1px solid var(--line);
+    }
+    .sec-title{margin:0; font-size:clamp(18px, 2.2vw, 22px); font-weight:800; color:var(--ink);}
+    .sec-sub{margin:4px 0 0; font-size:13px; color:var(--muted);}
+
+    /* Content Grids & Cards */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .sub-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:18px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .sub-card h3{margin:0; font-size:15px; font-weight:700; color:var(--ink);}
+    .sub-card p{margin:0; font-size:13.5px; color:var(--muted);}
+    .sub-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .sub-card li{margin-bottom:5px;}
+    .sub-card li:last-child{margin-bottom:0;}
+
+    .creative-badge{
+      display:inline-flex; align-items:center; align-self:flex-start;
+      font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;
+      padding:4px 9px; border-radius:999px; background:#fff; color:var(--ink);
+      border:1px solid var(--line-strong);
+    }
+
+    /* Compact Creative Placeholders (9:16 Reel & 4:5 Insta) */
+    .slot-row{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-top:4px;
+    }
+    .slot-item{
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .slot-reel{
+      width:96px; aspect-ratio:9 / 16;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-insta{
+      width:128px; aspect-ratio:4 / 5;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-caption{
+      font-size:11px; font-weight:600; color:var(--subtle); max-width:128px;
+    }
+
+    .callout{
+      margin-top:14px; padding:14px 16px; border-radius:var(--radius-md);
+      background:#f8fafc; border-left:4px solid var(--accent); border-top:1px solid var(--line);
+      border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+      font-size:13.5px; color:var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto; border:1px solid var(--line);
+      border-radius:var(--radius-md); background:#fff;
+    }
+    table{width:100%; border-collapse:collapse; font-size:13px; text-align:left;}
+    th, td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+    th{background:var(--surface-soft); color:var(--ink); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.4px;}
+    tr:last-child td{border-bottom:none;}
+    tr.total-row td{background:var(--surface-soft); font-weight:800; color:var(--ink);}
+
+    /* PDF Assets */
+    .pdf-box{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .pdf-box h3{margin:0; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .pdf-path{
+      font-size:12px; color:var(--subtle); background:#fff;
+      border:1px solid var(--line); padding:7px 10px; border-radius:7px; word-break:break-all;
+    }
+    .btn-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;}
+
+    /* Footer */
+    footer{text-align:center; padding:12px 16px 36px; color:var(--subtle); font-size:13px;}
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    /* Modal */
+    .modal-backdrop{
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78);
+      z-index:220; justify-content:center; align-items:center; padding:clamp(8px, 3vw, 20px);
+    }
+    .modal-box{
+      background:#fff; width:100%; max-width:960px; height:min(88dvh, 820px);
+      border-radius:14px; overflow:hidden; display:flex; flex-direction:column;
+      box-shadow:0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-head{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 16px; background:#000000; color:#fff; font-size:13.5px; font-weight:700;
+    }
+
+    @media (max-width:1024px){
+      nav.desktop-nav a{padding:6px 6px; font-size:11.5px;}
+      .kpi-grid, .grid-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .cs-hero, .grid-2, .grid-3, .kpi-grid, .meta-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="/index.html#home">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/index.html#home">Home</a>
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#competencies">Competencies</a>
+        <a href="/index.html#case-studies">Case Studies</a>
+        <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+        <a href="/index.html#performance-analytics">Analytics</a>
+        <a href="/index.html#practice-projects">Practice</a>
+        <a href="/index.html#tools">Tools</a>
+        <a href="/index.html#resume-contact">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/index.html#home">Home / Hero</a>
+    <a href="/index.html#about">About</a>
+    <a href="/index.html#competencies">Core Competencies</a>
+    <a href="/index.html#case-studies">Featured Case Studies</a>
+    <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="/index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="/index.html#practice-projects">Practice Projects</a>
+    <a href="/index.html#tools">Tools &amp; Technologies</a>
+    <a href="/index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero & Overview -->
+    <section id="overview" class="section-box reveal">
+      <div class="top-breadcrumb">
+        <a class="minimal-back" href="/index.html#case-studies">&larr; Portfolio</a>
+        <span class="pill pill-dark">Restaurant Performance Marketing</span>
+      </div>
+
+      <div class="page-dropdown-wrap" aria-label="Page section dropdown menu">
+        <label for="pageSectionDropdown" class="page-dropdown-label">Case Study Flow:</label>
+        <select id="pageSectionDropdown" class="page-dropdown-select" onchange="if(this.value){ location.hash = this.value; }">
+          <option value="">Browse project flow...</option>
+          <option value="#overview">Overview</option>
+          <option value="#market-research">Market Research</option>
+          <option value="#competitor-analysis">Competitor Analysis</option>
+          <option value="#business-challenge">Business Challenge</option>
+          <option value="#objectives-strategy">Objectives &amp; Marketing Strategy</option>
+          <option value="#execution-creatives">Campaign Execution &amp; Creatives</option>
+          <option value="#performance-results">Performance Results</option>
+          <option value="#business-impact">Business Impact (POS)</option>
+          <option value="#insights">Insights &amp; Recommendations</option>
+        </select>
+      </div>
+
+      <div class="cs-hero">
+        <div>
+          <div class="eyebrow">Featured Case Study &bull; Complete Project Flow</div>
+          <h1 class="cs-h1">Manjal Virundhu</h1>
+          <p class="cs-lead">
+            End-to-end Meta Ads campaign planning, local &amp; college audience targeting, static and dynamic (video) promotional creative execution, performance tracking, and POS sales comparison for a non-vegetarian dine-in restaurant in Salem.
+          </p>
+
+          <div class="meta-grid reveal-stagger">
+            <div class="meta-item">
+              <strong>Brand &amp; Industry</strong>
+              Manjal Virundhu &bull; Food &amp; Beverage (Non-Veg Restaurant)
+            </div>
+            <div class="meta-item">
+              <strong>Business Model &amp; Location</strong>
+              Dine-in Restaurant &bull; Shankar Nagar, Salem, Tamil Nadu
+            </div>
+            <div class="meta-item">
+              <strong>Campaign Period</strong>
+              October 2026 onwards (Records spanning Sep–Nov 2026)
+            </div>
+            <div class="meta-item">
+              <strong>Channels &amp; Role</strong>
+              Instagram &amp; Facebook (Meta Ads) &bull; Performance Marketing &amp; Content Execution
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-hero-media">
+          <img src="/stocks/p1.jpg" alt="Manjal Virundhu Case Study Preview">
+          <div class="cs-hero-caption">
+            <strong>Key Proof &amp; Documentation</strong>
+            Winning offer &amp; audience campaigns, static &amp; dynamic video creatives, Meta Ads charts, and restaurant POS report.
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal-stagger">
+        <div class="kpi-card">
+          <strong>₹4,582.52</strong>
+          <span>Total Spend (7 Campaign Records)</span>
+        </div>
+        <div class="kpi-card">
+          <strong>93,134</strong>
+          <span>Total ThruPlays Across Video/Offer Ads</span>
+        </div>
+        <div class="kpi-card">
+          <strong>94 Chats</strong>
+          <span>WhatsApp Conversations (1+1 Offer)</span>
+        </div>
+        <div class="kpi-card">
+          <strong>₹1,19,240</strong>
+          <span>POS Sales (8–13 Oct 2026; 253 Bills)</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>My Role — Performance Marketing &amp; Content Execution</h3>
+        <ul>
+          <li>Developed promotional campaign strategies tailored to local dining and offer hooks</li>
+          <li>Planned and produced food-focused promotional videos</li>
+          <li>Handled video shooting and editing for social media placements</li>
+          <li>Set up and executed Meta Ads campaigns across awareness, engagement, and messaging/lead goals</li>
+          <li>Monitored campaign performance and analysed key advertising metrics</li>
+          <li>Evaluated campaign results to identify improvement opportunities</li>
+        </ul>
+      </div>
+
+      <div class="flow-nav" aria-label="Jump to project flow sections">
+        <a class="flow-chip" href="#market-research">Market Research</a>
+        <a class="flow-chip" href="#competitor-analysis">Competitor Analysis</a>
+        <a class="flow-chip" href="#business-challenge">Business Challenge</a>
+        <a class="flow-chip" href="#objectives-strategy">Campaign Objectives</a>
+        <a class="flow-chip" href="#objectives-strategy">Marketing Strategy</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Execution</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Creatives (Static &amp; Dynamic)</a>
+        <a class="flow-chip" href="#performance-results">Performance Results</a>
+        <a class="flow-chip" href="#business-impact">Business Impact</a>
+        <a class="flow-chip" href="#insights">Insights &amp; Recommendations</a>
+      </div>
+    </section>
+
+    <!-- Market Research -->
+    <section id="market-research" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 02 &bull; Market Research</div>
+          <h2 class="sec-title">Salem Non-Vegetarian Restaurant Market &amp; Dining Behaviour</h2>
+          <p class="sec-sub">Industry context, consumer demand patterns, local segments, and market opportunities.</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Industry Landscape (Salem, Tamil Nadu)</h3>
+          <ul>
+            <li>Third-party restaurant directory lists approximately 2,944 food establishments across 46 Salem areas</li>
+            <li>Listings include 1,413 restaurants, 487 cafés, and 305 quick-bite businesses</li>
+            <li>Biryani is a prominent category with 332 listings</li>
+            <li><strong>Market Implication:</strong> High dining competition means strong food differentiation and hyperlocal brand visibility are important</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Customer Demand &amp; Dining Behaviour (FY2024 Study)</h3>
+          <ul>
+            <li>75% of surveyed consumers cited family, friends, or colleagues' get-togethers/hangouts as a reason for dining out</li>
+            <li>Adults aged 20–39 and children aged 0–10 were highlighted in restaurant decision-making analysis</li>
+            <li>Dining out is strongly tied to social occasions rather than individual meals alone</li>
+            <li><strong>Market Implication:</strong> Group dining, family meals, and social hangouts are key segments for restaurant promotions</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Local Audience Opportunities</h3>
+          <ul>
+            <li><strong>College Students:</strong> Attract students from nearby Government Arts College</li>
+            <li><strong>Local Residents:</strong> Build neighbourhood awareness and repeat dine-in visits</li>
+            <li><strong>Families &amp; Friends:</strong> Position the restaurant as a convenient group dining destination</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Competitive Environment &amp; Market Opportunities</h3>
+          <ul>
+            <li>Key local differentiators: food quality, pricing, menu variety, digital visibility, and customer experience</li>
+            <li><strong>Hyperlocal Targeting:</strong> Reach surrounding areas within practical travel distance</li>
+            <li><strong>Food-Centric Promotion:</strong> Drive interest using appetising food content</li>
+            <li><strong>Acquisition &amp; Retention:</strong> Convert first-time trials into repeat dine-in visits</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Analysis -->
+    <section id="competitor-analysis" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 03 &bull; Competitor Analysis</div>
+          <h2 class="sec-title">Local Positioning, Offers, Content Themes &amp; Customer Experience</h2>
+          <p class="sec-sub">How local non-vegetarian competitors position themselves and where Manjal Virundhu can stand out.</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Competitor Positioning</h3>
+          <ul>
+            <li><strong>New Saravanass Parotta:</strong> Focuses on parotta varieties and South Indian comfort food</li>
+            <li><strong>Barbequeen:</strong> Positions around biryani, barbecue, and family dining</li>
+            <li><strong>Selvi Mess:</strong> Known for traditional South Indian non-veg meals and local appeal</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Pricing &amp; Offers</h3>
+          <p>Competitors operate across varied price tiers using menu variety, meal value, and offers. Manjal Virundhu has an opportunity to communicate its affordable non-vegetarian menu and offers (such as ₹99, ₹399, Meals, Biryani, and 1+1 promotions) more clearly.</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Content Themes &amp; Ad Messaging</h3>
+          <p>Food visuals, signature dishes, biryani content, and family dining themes drive category interest. Engaging food videos paired with location-focused messaging strengthen local visibility.</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Customer Experience</h3>
+          <p>Food quality, menu variety, service, ambience, and value for money influence customer preference and repeat dine-in visits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Challenge -->
+    <section id="business-challenge" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 04 &bull; Business Challenge</div>
+          <h2 class="sec-title">Core Problems &amp; Marketing Opportunity</h2>
+        </div>
+      </div>
+
+      <div class="grid-3 reveal-stagger">
+        <div class="sub-card">
+          <h3>Limited Location Visibility</h3>
+          <p>Located three streets away from the main road, reducing natural pass-by visibility and walk-in footfall.</p>
+        </div>
+        <div class="sub-card">
+          <h3>Customer Acquisition</h3>
+          <p>Off-main-road placement made it harder to reach nearby diners unfamiliar with the restaurant.</p>
+        </div>
+        <div class="sub-card">
+          <h3>First-Time Trial</h3>
+          <p>Encouraging potential customers to visit and experience the food required building familiarity around taste and value.</p>
+        </div>
+      </div>
+
+      <div class="callout reveal">
+        <strong>Marketing Opportunity:</strong> Build local awareness through food-focused promotional content and targeted Meta campaigns to generate interest, encourage first-time visits, and increase dine-in traffic.
+      </div>
+    </section>
+
+    <!-- Objectives & Marketing Strategy -->
+    <section id="objectives-strategy" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 05 &amp; 06 &bull; Campaign Objectives &amp; Marketing Strategy</div>
+          <h2 class="sec-title">Goals, Phased Rollout &amp; Strategic Direction</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Campaign Objectives</h3>
+          <ul>
+            <li><strong>Local Brand Awareness:</strong> Increase visibility among potential customers in the surrounding area</li>
+            <li><strong>Engagement &amp; Video Views:</strong> Promote food-focused content through engagement campaigns for wider visibility</li>
+            <li><strong>Dine-In Customer Acquisition:</strong> Generate interest and encourage first-time visits to experience the food</li>
+            <li><strong>Biryani Pre-Bookings:</strong> Generate enquiries through Meta Lead Forms for advance biryani bookings</li>
+          </ul>
+          <p><strong>Primary Focus:</strong> Improve local visibility, build customer interest, and drive dine-in visits through content-led Meta advertising.</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>Marketing Strategy Pillars</h3>
+          <ul>
+            <li><strong>Audience Approach:</strong> Started with broad local targeting and refined toward segments including nearby college students</li>
+            <li><strong>Creative Direction:</strong> Used both dynamic food/promotional videos and static offer/ad-set creatives to showcase dishes and deals</li>
+            <li><strong>Messaging Strategy:</strong> Combined appetising food visuals with offer-based messaging to encourage visits</li>
+            <li><strong>Channel Strategy:</strong> Leveraged Instagram and Facebook via Meta Ads for local visibility, engagement, and reach</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>Phased Campaign Plan</h3>
+        <ul>
+          <li><strong>Phase 1 — Food Awareness:</strong> Introduced the restaurant through food-focused promotional videos</li>
+          <li><strong>Phase 2 — Offer Promotion:</strong> Highlighted offers to attract potential customers</li>
+          <li><strong>Phase 3 — Audience-Focused Campaign:</strong> Shifted toward nearby Government Arts College students with a targeted promotional campaign</li>
+          <li><strong>Key Strategic Move:</strong> Identifying nearby college students as a key segment became the strongest-performing approach, supporting higher restaurant visits and sales</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Execution & Creatives (Static & Dynamic Video Creatives) -->
+    <section id="execution-creatives" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 07 &amp; 08 &bull; Campaign Execution &amp; Campaign Creatives</div>
+          <h2 class="sec-title">Hands-On Ad Operations, Static Creatives &amp; Dynamic (Video) Creatives</h2>
+          <p class="sec-sub">Campaign setup alongside both static ad previews/offer creatives and dynamic video creatives built for Meta placements.</p>
+        </div>
+
+        <div class="inside-section-menu">
+          <select id="creativesSubMenu" class="inside-section-select" aria-label="Creative and execution sub-parts" onchange="if(this.value){ location.hash = this.value; }">
+            <option value="">Sub-parts...</option>
+            <option value="#mv-execution-tasks">Campaign Execution Tasks</option>
+            <option value="#mv-static-creatives">Static Creatives</option>
+            <option value="#mv-dynamic-creatives">Dynamic (Video) Creatives</option>
+            <option value="#mv-creative-pdfs">Campaign PDFs</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="mv-execution-tasks" class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Campaign Execution Tasks Handled</h3>
+        <ul>
+          <li><strong>Content Production:</strong> Planned, shot, and edited dynamic food promotional videos alongside static ad creatives/previews for Meta placements</li>
+          <li><strong>Ad Setup:</strong> Created and launched campaigns in Meta Ads Manager using Awareness, Engagement, Lead Generation, and WhatsApp messaging objectives</li>
+          <li><strong>Audience Targeting:</strong> Tested broad local reach and refined targeting toward nearby college students and surrounding areas (generally within a 5 km radius around Sankar Nagar &amp; Government Arts College, Salem)</li>
+          <li><strong>Budget &amp; Monitoring:</strong> Allocated budgets by objective and tracked reach, impressions, engagement, ThruPlays, leads, and cost per result</li>
+          <li><strong>Performance Optimisation:</strong> Reviewed campaign performance and adjusted audience and creative approaches based on campaign response</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <!-- Static Creatives -->
+        <div id="mv-static-creatives" class="sub-card">
+          <span class="creative-badge">Static Creatives</span>
+          <h3>Offer Cards, Ad Previews &amp; Static Visuals</h3>
+          <p>Static promotional creatives and ad-set previews designed to communicate clear offer details, pricing hooks, and quick calls to action across feed and story placements.</p>
+          <ul>
+            <li><strong>Offer &amp; Deal Creatives:</strong> Clear static promo angles for ₹99, ₹399, Meals, Biryani, and 1+1 offers</li>
+            <li><strong>Ad Set &amp; Placement Previews:</strong> Visual ad previews across Instagram and Facebook placements to verify copy clarity and CTA visibility</li>
+            <li><strong>Profile &amp; Enquiry Prompts:</strong> Direct prompts guiding local diners to check the profile or start a WhatsApp chat</li>
+          </ul>
+          <div class="slot-row" aria-label="Static creative placeholders">
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 1</div>
+              <span class="slot-caption">Offer Card (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 2</div>
+              <span class="slot-caption">Menu / Promo (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Story/Reel Static</div>
+              <span class="slot-caption">Vertical Card (9:16)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic (Video) Creatives -->
+        <div id="mv-dynamic-creatives" class="sub-card">
+          <span class="creative-badge">Dynamic (Video) Creatives</span>
+          <h3>Short-Form Food Videos, Reels &amp; Motion Hooks</h3>
+          <p>Dynamic video assets shot and edited for motion-first discovery, driving high ThruPlays and food appeal across Reels and video placements.</p>
+          <ul>
+            <li><strong>Food Showcase &amp; Reel Videos:</strong> Appetising dish visuals and high-reach promotional reels (500,000+ promotional reel views reported separately)</li>
+            <li><strong>Offer-Led Video Variations:</strong> Dynamic video hooks pairing menu highlights with ₹99, ₹399, Meals, and Biryani promotions (93,134 total ThruPlays)</li>
+            <li><strong>College &amp; Local Motion Angles:</strong> Targeted video creatives tailored to local residents and nearby college students</li>
+          </ul>
+          <div class="slot-row" aria-label="Dynamic video creative placeholders">
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 1</div>
+              <span class="slot-caption">Food Reel (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 2</div>
+              <span class="slot-caption">Offer Reel (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Video Ad Slot</div>
+              <span class="slot-caption">Feed Video (4:5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mv-creative-pdfs" class="grid-2 reveal-stagger">
+        <div class="pdf-box">
+          <h3>MV Campaign - Ad set - Ad Preview.pdf</h3>
+          <p style="margin:0; font-size:12.5px;">Static &amp; dynamic creative previews, ad set setups, and offer campaign documentation.</p>
+          <div class="pdf-path">/stocks/MV Campaign - Ad set - Ad Preview.pdf</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdf('MV Campaign - Ad set - Ad Preview.pdf', '/stocks/MV Campaign - Ad set - Ad Preview.pdf')">Preview PDF</button>
+            <a class="btn btn-secondary btn-sm" href="/stocks/MV Campaign - Ad set - Ad Preview.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-box">
+          <h3>MV Overall Campaigns Chart.pdf</h3>
+          <p style="margin:0; font-size:12.5px;">Campaign-wise spend, ThruPlays/conversation results, and cost-per-result chart report.</p>
+          <div class="pdf-path">/stocks/MV Overall Campaigns Chart.pdf</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdf('MV Overall Campaigns Chart.pdf', '/stocks/MV Overall Campaigns Chart.pdf')">Preview PDF</button>
+            <a class="btn btn-secondary btn-sm" href="/stocks/MV Overall Campaigns Chart.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Results -->
+    <section id="performance-results" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 09 &bull; Performance Results</div>
+          <h2 class="sec-title">Campaign-Wise Spend, Results &amp; Core Period Metrics</h2>
+          <p class="sec-sub">Records covering September to November 2026 plus the 7–17 October 2026 core campaign summary.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Ad Spend</th>
+              <th>Results</th>
+              <th>Cost per Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MV Profile</strong></td>
+              <td>Rs. 84.74</td>
+              <td>113 profile visits</td>
+              <td>Rs. 0.75</td>
+            </tr>
+            <tr>
+              <td><strong>1+1 Offer</strong></td>
+              <td>Rs. 566.83</td>
+              <td>94 conversations</td>
+              <td>Rs. 6.03</td>
+            </tr>
+            <tr>
+              <td><strong>99 Offer</strong></td>
+              <td>Rs. 619.60</td>
+              <td>22,491 ThruPlays</td>
+              <td>Rs. 0.03</td>
+            </tr>
+            <tr>
+              <td><strong>399 Offer</strong></td>
+              <td>Rs. 1,365.60</td>
+              <td>26,863 ThruPlays</td>
+              <td>Rs. 0.05</td>
+            </tr>
+            <tr>
+              <td><strong>Meals Offer</strong></td>
+              <td>Rs. 1,600.52</td>
+              <td>43,583 ThruPlays</td>
+              <td>Rs. 0.04</td>
+            </tr>
+            <tr>
+              <td><strong>Meals Offer (12 Nov)</strong></td>
+              <td>Rs. 336.98</td>
+              <td>4,477 interactions</td>
+              <td>Rs. 0.08</td>
+            </tr>
+            <tr>
+              <td><strong>Biryani Offer</strong></td>
+              <td>Rs. 8.25</td>
+              <td>197 ThruPlays</td>
+              <td>Rs. 0.04</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total (7 Campaign Records)</td>
+              <td>Rs. 4,582.52</td>
+              <td>93,134 ThruPlays &bull; 94 Chats &bull; 113 Profile Visits &bull; 4,477 Interactions</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-top:16px;">
+        <div class="sub-card">
+          <h3>Core Campaign Performance (7–17 October 2026)</h3>
+          <ul>
+            <li><strong>Advertising Spend:</strong> Rs. 1,043.31</li>
+            <li><strong>Reach &amp; Impressions:</strong> 116,842 reach &bull; 140,869 impressions (Frequency: ~1.21)</li>
+            <li><strong>ThruPlays &amp; Cost:</strong> 36,748 ThruPlays at Rs. 0.03 per ThruPlay</li>
+            <li><strong>Promotional Reel Views:</strong> 500,000+ reported separately (not added to paid ThruPlays without confirming source)</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Key Performance Observations</h3>
+          <ul>
+            <li><strong>Highest ThruPlays:</strong> Meals Offer generated 43,583 ThruPlays</li>
+            <li><strong>Lowest ThruPlay Cost:</strong> Rs. 99 campaign achieved Rs. 0.03 per ThruPlay</li>
+            <li><strong>WhatsApp Conversations:</strong> 1+1 campaign generated 94 conversations</li>
+            <li><strong>Placements &amp; Demographics:</strong> Instagram was a key placement, with strong engagement in the 25–34 age group</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Impact -->
+    <section id="business-impact" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 10 &bull; Business Impact</div>
+          <h2 class="sec-title">Restaurant POS Performance (8–13 October 2026)</h2>
+          <p class="sec-sub">Actual POS figures alongside attribution and operating-cost verification notes.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal-stagger" style="margin-top:0; margin-bottom:16px;">
+        <div class="kpi-card">
+          <strong>Rs. 1,19,240</strong>
+          <span>POS Recorded Sales (8–13 Oct 2026)</span>
+        </div>
+        <div class="kpi-card">
+          <strong>Rs. 1,08,504</strong>
+          <span>POS-Reported Net Profit (91.00% margin)</span>
+        </div>
+        <div class="kpi-card">
+          <strong>253 Bills</strong>
+          <span>Completed Bills (Avg. Bill: Rs. 471.70)</span>
+        </div>
+        <div class="kpi-card">
+          <strong>465 Visits</strong>
+          <span>Customer Visits (Sales/Visit: Rs. 256.43)</span>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Additional POS &amp; Spend Ratios</h3>
+          <ul>
+            <li><strong>Core Campaign Spend:</strong> Rs. 1,043.31</li>
+            <li><strong>Ad Spend as % of POS Sales:</strong> 0.88%</li>
+            <li><strong>Verified Response:</strong> 94 WhatsApp conversations, 253 completed bills, 465 customer visits, and Rs. 1,19,240 recorded sales</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Business Impact Assessment (Attribution Note)</h3>
+          <p>Ads generated measurable local attention and customer enquiries while POS logs confirm restaurant sales and visits. Because available reports do not link individual ad interactions to completed orders, advertising cannot be claimed to have generated all reported sales or profit, and reported profit requires verification against full operating costs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Recommendations -->
+    <section id="insights" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 11 &bull; Insights &amp; Recommendations</div>
+          <h2 class="sec-title">What Worked, Areas to Improve &amp; Next Experiments</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <h3>What Worked</h3>
+          <ul>
+            <li><strong>Value-Driven Offers:</strong> Rs. 99, Rs. 399, Meals, Biryani, and 1+1 promotions gave clear reasons to consider the restaurant</li>
+            <li><strong>Cost-Efficient Video Advertising:</strong> Rs. 99 offer (22,491 ThruPlays @ Rs. 0.03) and Meals offer (43,583 ThruPlays @ Rs. 0.04)</li>
+            <li><strong>Local &amp; College Targeting:</strong> Focused delivery around nearby colleges and the restaurant area</li>
+            <li><strong>WhatsApp Lead Generation:</strong> 94 messaging conversations at Rs. 6.03 via the 1+1 campaign</li>
+            <li><strong>Creative Execution:</strong> Static and dynamic food/offer creatives communicated menu items, pricing, and offers</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>What Could Improve</h3>
+          <ul>
+            <li><strong>Sales Attribution:</strong> Identify which customers came through Meta ads</li>
+            <li><strong>Enquiry Tracking:</strong> Track how many of the 94 conversations became confirmed orders</li>
+            <li><strong>Customer Tracking:</strong> Use coupon codes or campaign-specific offers to measure responses</li>
+            <li><strong>Profit Measurement:</strong> Include ingredients, salaries, rent, and other operating expenses in profitability calculations</li>
+            <li><strong>Audience &amp; Creative Optimisation:</strong> Test age segments and compare static offer cards, food close-ups, testimonials, and experience videos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Objective</th>
+              <th>Measurement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WhatsApp Order Campaign</strong></td>
+              <td>Generate direct orders</td>
+              <td>Cost per confirmed order</td>
+            </tr>
+            <tr>
+              <td><strong>Offer-Based Video Variations</strong></td>
+              <td>Improve engagement</td>
+              <td>Cost per ThruPlay</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Testimonial Reels</strong></td>
+              <td>Build trust</td>
+              <td>Enquiries and engagement</td>
+            </tr>
+            <tr>
+              <td><strong>Retargeting Video Viewers</strong></td>
+              <td>Generate conversions</td>
+              <td>Conversion rate</td>
+            </tr>
+            <tr>
+              <td><strong>Campaign-Specific Coupons</strong></td>
+              <td>Attribute restaurant visits</td>
+              <td>Redeemed coupons</td>
+            </tr>
+            <tr>
+              <td><strong>Repeat-Customer Campaigns</strong></td>
+              <td>Increase retention</td>
+              <td>Repeat orders</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-card reveal">
+        <h3>Overall Project Assessment &amp; Final Conclusion</h3>
+        <p>
+          Across seven campaign records (Rs. 4,582.52 total spend, 93,134 ThruPlays, 94 WhatsApp conversations, and Rs. 1.19 Lakh POS sales in the reported window), Manjal Virundhu demonstrates an end-to-end performance marketing workflow combining local targeting, static and dynamic food/offer creatives, Meta Ads execution, and sales analysis. Connecting ad enquiries with verified restaurant orders remains the highest-leverage next step to measure true attributable sales and ROAS.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Manjal Virundhu Case Study</div>
+  </footer>
+
+  <!-- PDF Preview Modal -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="pdfModalTitle">Document Preview</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="closePdfModal">Close</button>
+      </div>
+      <iframe id="pdfFrame" src="" title="PDF Preview" style="flex:1; width:100%; border:0;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+
+    function openPdf(title, url) {
+      pdfModalTitle.textContent = title;
+      pdfFrame.src = url;
+      pdfModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closePdf() {
+      pdfModal.style.display = 'none';
+      pdfFrame.src = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closePdfModal').addEventListener('click', closePdf);
+    pdfModal.addEventListener('click', e => { if (e.target === pdfModal) closePdf(); });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePdf();
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

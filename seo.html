@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>SEO: Search Engine Optimisation &amp; Organic Growth Strategy — Santhosh Kumar</title>
+  <meta name="description" content="Comprehensive technical framework for SEO, Search Engine Crawling, Indexing & Ranking, Keyword Research & Intent, On-Page & Technical SEO, Core Web Vitals, Off-Page & Local SEO, SEO Audit Framework, and Cross-Platform Marketing Measurement." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#111111;
+      --blue-brand:#1a73e8;
+      --blue-node:#0b395c;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button{font-family:inherit;}
+    img, svg{max-width:100%; height:auto; display:block;}
+
+    /* Header (Index Page Style + Burger Menu) */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+    .nav-pill{
+      color:#e2e8f0; font-size:12.5px; font-weight:600;
+      padding:7px 12px; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.16);
+      background:rgba(255,255,255,0.06);
+      transition:0.2s ease; white-space:nowrap;
+    }
+    .nav-pill:hover{color:#fff; background:rgba(255,255,255,0.14);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Burger Drawer (Exact Index Style) */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:11px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 22px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(20px, 3vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+    .section-head{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+      margin-bottom:20px; padding-bottom:14px;
+      border-bottom:1px solid var(--line);
+    }
+    .section-title{
+      margin:0; font-size:clamp(18px, 2.2vw, 22px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.2px;
+    }
+    .section-sub{margin:4px 0 0; font-size:13.5px; color:var(--muted);}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+      padding:6px 12px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+    .pill-blue{background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;}
+
+    /* Hero Banner + In-Page Menu */
+    .hero-banner{
+      background:linear-gradient(135deg, #0b1120 0%, #111827 65%, #0f2942 100%);
+      color:#f8fafc;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .hero-title{
+      margin:0 0 10px;
+      font-size:clamp(22px, 3vw, 31px);
+      font-weight:800; color:#ffffff; letter-spacing:-0.4px; line-height:1.2;
+    }
+    .hero-desc{
+      margin:0 0 20px;
+      font-size:14.5px; color:#cbd5e1; max-width:82ch;
+    }
+
+    .in-page-menu-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:var(--radius-md);
+      padding:14px 16px;
+    }
+    .in-page-menu-title{
+      font-size:11px; font-weight:800; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:10px;
+    }
+    .in-page-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .in-page-menu a{
+      font-size:12px; font-weight:600; color:#e2e8f0;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.16);
+      padding:7px 12px; border-radius:999px;
+      transition:0.2s ease;
+    }
+    .in-page-menu a:hover{
+      background:#ffffff; color:#0f172a; border-color:#ffffff;
+    }
+
+    /* Grids & Panels */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; align-items:stretch;}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; align-items:stretch;}
+
+    .panel{
+      background:var(--surface-soft);
+      border:1px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:20px;
+      display:flex; flex-direction:column;
+    }
+    .panel h3{margin:0 0 10px; font-size:15.5px; font-weight:700; color:var(--ink);}
+    .panel p{margin:0 0 10px; font-size:13.5px; color:var(--muted);}
+    .panel p:last-child{margin-bottom:0;}
+
+    .sub-heading{
+      margin:0 0 10px; font-size:16px; font-weight:700; color:var(--ink);
+    }
+
+    .clean-list{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .clean-list li{margin-bottom:8px;}
+    .clean-list li:last-child{margin-bottom:0;}
+    .clean-list strong{color:var(--ink);}
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto;
+      border:1px solid var(--line-strong);
+      border-radius:var(--radius-md);
+      background:#fff;
+    }
+    table{
+      width:100%; border-collapse:collapse;
+      font-size:13.5px; text-align:left;
+    }
+    thead th{
+      background:#0f172a; color:#ffffff;
+      font-weight:700; font-size:12.5px; letter-spacing:0.2px;
+      padding:12px 14px; white-space:nowrap;
+    }
+    tbody td{
+      padding:11px 14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      vertical-align:top;
+    }
+    tbody tr:nth-child(even){background:var(--surface-soft);}
+    tbody td strong{color:var(--ink);}
+    .formula-code{
+      display:inline-block;
+      background:#f1f5f9; border:1px solid var(--line-strong);
+      color:var(--ink); font-weight:600; font-size:12.5px;
+      padding:3px 8px; border-radius:6px;
+    }
+
+    /* SEO Dashboard & On-Page Reference Cards */
+    .visual-grid-2{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:16px; margin-top:20px; align-items:stretch;
+    }
+    .visual-card{
+      background:#ffffff; border:1px solid var(--line-strong);
+      border-radius:var(--radius-md); overflow:hidden;
+      display:flex; flex-direction:column;
+      box-shadow:var(--shadow-sm);
+    }
+    .visual-bar{
+      background:#f1f5f9; border-bottom:1px solid var(--line);
+      padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:11.5px; font-weight:700; color:var(--ink);
+    }
+    .dots{display:flex; gap:4px; flex-shrink:0;}
+    .dots span{width:8px; height:8px; border-radius:50%; background:#cbd5e1;}
+    .visual-body{padding:14px; display:flex; flex-direction:column; gap:10px; flex:1; font-size:12px;}
+
+    .gsc-strip{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;}
+    .gsc-box{border:1px solid var(--line); border-radius:7px; padding:7px 8px; background:#f8fafc;}
+    .gsc-box.clicks{background:#4285f4; color:#fff; border-color:#4285f4;}
+    .gsc-box.impr{background:#7e22ce; color:#fff; border-color:#7e22ce;}
+    .gsc-box small{display:block; font-size:10px; opacity:0.9;}
+    .gsc-box strong{display:block; font-size:12.5px; font-weight:800; margin-top:2px;}
+
+    .audit-mini-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;}
+    .audit-mini-item{border:1px solid var(--line); border-radius:7px; padding:8px; background:#f8fafc;}
+    .audit-mini-item strong{display:block; font-size:11px; color:var(--ink); margin-bottom:2px;}
+    .audit-mini-item span{display:block; font-size:10.5px; color:var(--muted);}
+
+    /* Core Web Vitals Cards */
+    .cwv-grid{
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px; margin-top:14px;
+    }
+    .cwv-card{
+      background:#090d16; border:1px solid #1e293b;
+      border-radius:var(--radius-md); padding:18px;
+      color:#f8fafc;
+    }
+    .cwv-code{font-size:12px; font-weight:800; color:#93c5fd; text-transform:uppercase; letter-spacing:0.6px;}
+    .cwv-target{font-size:22px; font-weight:800; color:#ffffff; margin:6px 0 4px;}
+    .cwv-status{font-size:12px; font-weight:700; color:#4ade80; margin-bottom:8px;}
+    .cwv-desc{font-size:12.5px; color:#cbd5e1; margin:0;}
+
+    /* KPI Hierarchy Cards */
+    .hierarchy-grid{
+      display:grid; grid-template-columns:repeat(5, minmax(0, 1fr));
+      gap:10px; margin-top:14px;
+    }
+    .hierarchy-card{
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      border-radius:var(--radius-md); padding:14px;
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .hierarchy-level{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:#1d4ed8;}
+    .hierarchy-metrics{font-size:13px; font-weight:700; color:var(--ink);}
+
+    /* Dark Architectural Diagram Containers */
+    .diagram-stage{
+      background:#05080f;
+      border:1px solid #1e293b;
+      border-radius:var(--radius-md);
+      padding:clamp(16px, 2.5vw, 24px);
+      overflow-x:auto;
+    }
+    .diagram-caption{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:14px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    }
+
+    /* Callout / Takeaway Box */
+    .takeaway-box{
+      background:#090d16; border:1px solid #1e293b;
+      border-radius:var(--radius-md); padding:18px 20px;
+      color:#f8fafc;
+    }
+    .takeaway-title{
+      font-size:12px; font-weight:800; text-transform:uppercase;
+      letter-spacing:0.8px; color:#93c5fd; margin-bottom:6px;
+    }
+    .takeaway-text{
+      margin:0; font-size:14px; color:#e2e8f0; line-height:1.6;
+    }
+
+    /* Page End Next Bar */
+    .page-next-bar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:18px clamp(18px, 3vw, 28px);
+      box-shadow:var(--shadow-sm);
+    }
+    .next-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0;
+      padding:11px 18px; border-radius:10px;
+      background:#000000; color:#ffffff;
+      font-size:13.5px; font-weight:700;
+      border:1px solid #000000;
+      transition:0.2s ease; white-space:nowrap;
+    }
+    .next-btn:hover{background:#1e293b;}
+
+    /* Footer */
+    footer{
+      text-align:center; padding:8px 16px 32px; color:var(--subtle); font-size:13px;
+    }
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    @media (max-width:1080px){
+      .hierarchy-grid{grid-template-columns:repeat(3, minmax(0, 1fr));}
+    }
+    @media (max-width:1024px){
+      .visual-grid-2{grid-template-columns:1fr;}
+      .grid-3, .cwv-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .grid-2, .grid-3, .cwv-grid, .hierarchy-grid{grid-template-columns:1fr;}
+      .gsc-strip, .audit-mini-grid{grid-template-columns:repeat(2, 1fr);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html#home">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="index.html#knowledge-frameworks">&larr; Back to Portfolio</a>
+        <a class="nav-pill" href="frameworks-ga4.html">&larr; Prev: GA4</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="index.html#home">Home / Hero</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#competencies">Core Competencies</a>
+    <a href="index.html#case-studies">Featured Case Studies</a>
+    <a href="index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="index.html#knowledge-frameworks">Digital Marketing Knowledge &amp; Technical Frameworks</a>
+    <a href="index.html#tools">Tools &amp; Technologies</a>
+    <a href="index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Module Header + In-Page Menu -->
+    <section id="sec-top" class="section-box hero-banner">
+      <h1 class="hero-title">3. SEO: Search Engine Optimisation &amp; Organic Growth Strategy</h1>
+      <p class="hero-desc">
+        Complete framework covering SEO objectives and how search engines work, keyword research and page mapping, on-page and technical SEO, Core Web Vitals, off-page and local SEO, SEO performance measurement and audit workflows, plus the Cross-Platform Marketing Measurement Framework.
+      </p>
+
+      <div class="in-page-menu-box">
+        <div class="in-page-menu-title">Module Menu</div>
+        <nav class="in-page-menu" aria-label="In-page sections">
+          <a href="#sec-intro">1. Introduction &amp; Objectives</a>
+          <a href="#sec-how-search-works">2. How Search Engines Work</a>
+          <a href="#sec-keywords">3. Keyword Research &amp; Mapping</a>
+          <a href="#sec-onpage">4. On-Page SEO</a>
+          <a href="#sec-technical">5. Technical SEO &amp; CWV</a>
+          <a href="#sec-offpage-local">6. Off-Page &amp; Local SEO</a>
+          <a href="#sec-measurement">8. SEO Performance Measurement</a>
+          <a href="#sec-audit">9. SEO Audit Framework</a>
+          <a href="#sec-cross-platform">10. Cross-Platform Measurement</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Section 1: Introduction to SEO & SEO Dashboards -->
+    <section id="sec-intro" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">1. Introduction to SEO &amp; Primary SEO Objectives</h2>
+          <p class="section-sub">Improving organic visibility, discoverability, topical relevance, and sustainable customer acquisition in search engine results.</p>
+        </div>
+        <span class="pill pill-blue">Organic Growth Framework</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="panel">
+          <h3>Overview</h3>
+          <p>
+            Search Engine Optimisation is the process of improving a website's organic visibility in search engine results.
+          </p>
+          <p>
+            It involves understanding search behaviour, developing relevant content, improving website structure and ensuring search engines can efficiently discover and understand website pages.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Primary SEO Objectives</h3>
+          <ul class="clean-list">
+            <li>Improve organic search visibility.</li>
+            <li>Attract relevant, non-paid website traffic.</li>
+            <li>Align website content with search intent.</li>
+            <li>Improve website discoverability.</li>
+            <li>Build topical relevance and authority.</li>
+            <li>Support sustainable customer acquisition.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Visual Reference Views: Search Console & SEO Audit Dashboard -->
+      <div class="visual-grid-2" aria-label="SEO monitoring and audit reference views">
+        <div class="visual-card">
+          <div class="visual-bar">
+            <span>Google Search Console — Performance Overview</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="visual-body">
+            <div class="gsc-strip">
+              <div class="gsc-box clicks">
+                <small>Total clicks</small>
+                <strong>74.5K</strong>
+              </div>
+              <div class="gsc-box impr">
+                <small>Total impressions</small>
+                <strong>5.99M</strong>
+              </div>
+              <div class="gsc-box">
+                <small>Average CTR</small>
+                <strong>1.2%</strong>
+              </div>
+              <div class="gsc-box">
+                <small>Average position</small>
+                <strong>44.6</strong>
+              </div>
+            </div>
+            <p style="margin:0; font-size:11.5px; color:var(--muted);">
+              Tracks organic search demand, query/page clicks, impressions, CTR, average position, indexing, sitemaps, and Core Web Vitals.
+            </p>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-bar">
+            <span>SEO Audit Dashboard — Six Checkpoints</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="visual-body">
+            <div class="audit-mini-grid">
+              <div class="audit-mini-item">
+                <strong>1. Crawl</strong>
+                <span>Crawlable pages, valid XML sitemap, robots.txt</span>
+              </div>
+              <div class="audit-mini-item">
+                <strong>2. Metadata</strong>
+                <span>Title tags, meta descriptions, canonicals</span>
+              </div>
+              <div class="audit-mini-item">
+                <strong>3. Content</strong>
+                <span>Relevance, headings, targeted keywords</span>
+              </div>
+              <div class="audit-mini-item">
+                <strong>4. Links</strong>
+                <span>Internal links, no broken links, backlinks</span>
+              </div>
+              <div class="audit-mini-item">
+                <strong>5. Speed</strong>
+                <span>Fast load, Core Web Vitals, image optimisation</span>
+              </div>
+              <div class="audit-mini-item">
+                <strong>6. Measure</strong>
+                <span>Analytics, goals, Search Console, KPIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: How Search Engines Work -->
+    <section id="sec-how-search-works" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">2. How Search Engines Work</h2>
+          <p class="section-sub">From website content creation through crawling, indexing, and ranking to search engine results and organic visits.</p>
+        </div>
+        <span class="pill">Search Pipeline</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>Search Engine Workflow</span>
+          </div>
+          <svg viewBox="0 0 420 620" role="img" aria-label="How Search Engines Work Pipeline Diagram" style="width:100%; max-width:390px; margin:0 auto;">
+            <defs>
+              <marker id="arrowSEO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <line x1="210" y1="52" x2="210" y2="78" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+            <line x1="210" y1="120" x2="210" y2="146" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+            <line x1="210" y1="188" x2="210" y2="214" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+            <line x1="210" y1="256" x2="210" y2="282" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+            <line x1="210" y1="324" x2="210" y2="350" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+            <line x1="210" y1="392" x2="210" y2="418" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+            <line x1="210" y1="460" x2="210" y2="486" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSEO)"/>
+
+            <rect x="105" y="10" width="210" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="35" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Website Content</text>
+
+            <rect x="135" y="82" width="150" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="105" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Crawling</text>
+
+            <rect x="82" y="150" width="256" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="173" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Discovery of Pages &amp; Links</text>
+
+            <rect x="135" y="218" width="150" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="241" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Indexing</text>
+
+            <rect x="82" y="286" width="256" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="309" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Content Processing &amp; Storage</text>
+
+            <rect x="135" y="354" width="150" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="377" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Ranking</text>
+
+            <rect x="78" y="422" width="264" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="445" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Search Engine Results Page</text>
+
+            <rect x="105" y="490" width="210" height="42" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="210" y="515" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Organic Website Visit</text>
+          </svg>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Core Stages</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:28%;">Process</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Crawling</strong></td>
+                  <td>Search engines discover website pages through links and other discovery methods</td>
+                </tr>
+                <tr>
+                  <td><strong>Indexing</strong></td>
+                  <td>Discovered content is processed and considered for inclusion in the search index</td>
+                </tr>
+                <tr>
+                  <td><strong>Ranking</strong></td>
+                  <td>Search systems determine which results are most relevant to a query</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Keyword Research & Search Intent -->
+    <section id="sec-keywords" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">3. Keyword Research &amp; Search Intent</h2>
+          <p class="section-sub">Keyword research identifies the language people use when searching for information, products and services.</p>
+        </div>
+        <span class="pill">Keywords &amp; Page Mapping</span>
+      </div>
+
+      <h3 class="sub-heading">Keyword Classification</h3>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Keyword Type</th>
+              <th>Example</th>
+              <th>Strategic Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Short-tail</strong></td>
+              <td>Posters</td>
+              <td>Broad visibility</td>
+            </tr>
+            <tr>
+              <td><strong>Long-tail</strong></td>
+              <td>Customised photo posters online</td>
+              <td>Specific search intent</td>
+            </tr>
+            <tr>
+              <td><strong>Local</strong></td>
+              <td>Wall posters in Salem</td>
+              <td>Local discovery</td>
+            </tr>
+            <tr>
+              <td><strong>Product-based</strong></td>
+              <td>Anime wall posters</td>
+              <td>Product-category targeting</td>
+            </tr>
+            <tr>
+              <td><strong>Informational</strong></td>
+              <td>How to decorate bedroom walls</td>
+              <td>Informational content</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:20px;">
+        <h3>Keyword Evaluation Factors</h3>
+        <ul class="clean-list">
+          <li>Search volume.</li>
+          <li>Search intent.</li>
+          <li>Keyword difficulty estimates.</li>
+          <li>Competition.</li>
+          <li>Business relevance.</li>
+          <li>Content relevance.</li>
+          <li>Geographic relevance.</li>
+          <li>Conversion potential.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-heading">Keyword-to-Page Mapping</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Page Type</th>
+              <th>Keyword Focus</th>
+              <th>Content Direction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Homepage</strong></td>
+              <td>Main brand and category terms</td>
+              <td>Brand positioning</td>
+            </tr>
+            <tr>
+              <td><strong>Category page</strong></td>
+              <td>Product-category keywords</td>
+              <td>Category-specific information</td>
+            </tr>
+            <tr>
+              <td><strong>Product page</strong></td>
+              <td>Specific product terms</td>
+              <td>Product details</td>
+            </tr>
+            <tr>
+              <td><strong>Blog / Guide</strong></td>
+              <td>Informational queries</td>
+              <td>Helpful educational content</td>
+            </tr>
+            <tr>
+              <td><strong>Contact page</strong></td>
+              <td>Brand and local intent</td>
+              <td>Contact and business details</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: On-Page SEO Optimisation -->
+    <section id="sec-onpage" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">4. On-Page SEO Optimisation</h2>
+          <p class="section-sub">On-page SEO improves the relevance, structure and clarity of individual web pages.</p>
+        </div>
+        <span class="pill">On-Page Structure</span>
+      </div>
+
+      <h3 class="sub-heading">Key Optimisation Elements</h3>
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Element</th>
+              <th>Optimisation Approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Title Tag</strong></td>
+              <td>Clear, relevant and descriptive page title</td>
+            </tr>
+            <tr>
+              <td><strong>Meta Description</strong></td>
+              <td>Concise summary that encourages relevant clicks</td>
+            </tr>
+            <tr>
+              <td><strong>H1 Heading</strong></td>
+              <td>Main subject of the page</td>
+            </tr>
+            <tr>
+              <td><strong>H2/H3 Headings</strong></td>
+              <td>Logical content hierarchy</td>
+            </tr>
+            <tr>
+              <td><strong>URL Structure</strong></td>
+              <td>Readable and descriptive URLs</td>
+            </tr>
+            <tr>
+              <td><strong>Content</strong></td>
+              <td>Helpful, original and relevant information</td>
+            </tr>
+            <tr>
+              <td><strong>Image Alt Text</strong></td>
+              <td>Descriptive text for meaningful images</td>
+            </tr>
+            <tr>
+              <td><strong>Internal Links</strong></td>
+              <td>Connect related pages</td>
+            </tr>
+            <tr>
+              <td><strong>Anchor Text</strong></td>
+              <td>Descriptive link text</td>
+            </tr>
+            <tr>
+              <td><strong>User Experience</strong></td>
+              <td>Readability, navigation and mobile usability</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>On-Page Content Hierarchy</span>
+          </div>
+          <svg viewBox="0 0 420 510" role="img" aria-label="On-Page SEO Content Hierarchy Diagram" style="width:100%; max-width:390px; margin:0 auto;">
+            <defs>
+              <marker id="arrowOnPage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <!-- Page Topic to SEO Title, Meta Description, H1 Main Heading -->
+            <line x1="85" y1="52" x2="85" y2="86" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+            <line x1="210" y1="52" x2="210" y2="86" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+            <path d="M 270 52 L 270 70 L 330 70 L 330 86" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+
+            <!-- Vertical hierarchy under H1 Main Heading -->
+            <line x1="330" y1="128" x2="330" y2="162" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+            <line x1="330" y1="204" x2="330" y2="238" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+            <line x1="330" y1="280" x2="330" y2="314" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+            <line x1="330" y1="356" x2="330" y2="390" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowOnPage)"/>
+
+            <rect x="135" y="10" width="165" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="217" y="35" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Page Topic</text>
+
+            <rect x="20" y="90" width="130" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="85" y="113" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">SEO Title</text>
+
+            <rect x="158" y="90" width="128" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="222" y="113" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Meta Description</text>
+
+            <rect x="255" y="90" width="150" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="330" y="113" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">H1 Main Heading</text>
+
+            <rect x="250" y="166" width="160" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="330" y="189" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">H2 Supporting Sections</text>
+
+            <rect x="260" y="242" width="140" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="330" y="265" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">H3 Subtopics</text>
+
+            <rect x="255" y="318" width="150" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="330" y="341" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Relevant Content</text>
+
+            <rect x="245" y="394" width="170" height="40" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="330" y="418" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Internal Links &amp; CTA</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3>Content Optimisation Principles</h3>
+          <ul class="clean-list">
+            <li>Match the page content with the user's search intent.</li>
+            <li>Provide useful information rather than repeating keywords.</li>
+            <li>Organise information with clear headings.</li>
+            <li>Use descriptive and accurate titles.</li>
+            <li>Link to relevant supporting content.</li>
+            <li>Keep content updated when information changes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Technical SEO & Core Web Vitals -->
+    <section id="sec-technical" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">5. Technical SEO &amp; Core Web Vitals</h2>
+          <p class="section-sub">Technical SEO focuses on improving how search engines access, crawl, understand and index a website.</p>
+        </div>
+        <span class="pill">Technical &amp; UX Signals</span>
+      </div>
+
+      <h3 class="sub-heading">Technical SEO Components</h3>
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Area</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>XML Sitemap</strong></td>
+              <td>Helps search engines discover important URLs</td>
+            </tr>
+            <tr>
+              <td><strong>Robots.txt</strong></td>
+              <td>Provides crawling instructions</td>
+            </tr>
+            <tr>
+              <td><strong>Canonical Tags</strong></td>
+              <td>Signals the preferred version of similar or duplicate pages</td>
+            </tr>
+            <tr>
+              <td><strong>HTTPS</strong></td>
+              <td>Secures communication between browser and website</td>
+            </tr>
+            <tr>
+              <td><strong>Mobile Usability</strong></td>
+              <td>Supports mobile-friendly experiences</td>
+            </tr>
+            <tr>
+              <td><strong>Page Speed</strong></td>
+              <td>Improves page loading experience</td>
+            </tr>
+            <tr>
+              <td><strong>Core Web Vitals</strong></td>
+              <td>Evaluates important user-experience signals</td>
+            </tr>
+            <tr>
+              <td><strong>Structured Data</strong></td>
+              <td>Helps search engines understand specific content</td>
+            </tr>
+            <tr>
+              <td><strong>Redirects</strong></td>
+              <td>Manage URL changes and page relocation</td>
+            </tr>
+            <tr>
+              <td><strong>Broken Links</strong></td>
+              <td>Identify links leading to unavailable pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Core Web Vitals — Key Performance Indicators</h3>
+      <div class="cwv-grid">
+        <div class="cwv-card">
+          <div class="cwv-code">LCP — Largest Contentful Paint</div>
+          <div class="cwv-target">&le; 2.5 s</div>
+          <div class="cwv-status">Good: loading performance</div>
+          <p class="cwv-desc">Measures when the largest visible content element is rendered.</p>
+        </div>
+
+        <div class="cwv-card">
+          <div class="cwv-code">INP — Interaction to Next Paint</div>
+          <div class="cwv-target">&le; 200 ms</div>
+          <div class="cwv-status">Good: responsiveness</div>
+          <p class="cwv-desc">Measures responsiveness to user interactions.</p>
+        </div>
+
+        <div class="cwv-card">
+          <div class="cwv-code">CLS — Cumulative Layout Shift</div>
+          <div class="cwv-target">&le; 0.1</div>
+          <div class="cwv-status">Good: visual stability</div>
+          <p class="cwv-desc">Measures unexpected layout shifts during page use.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Off-Page SEO & Authority Building + Local SEO -->
+    <section id="sec-offpage-local" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">6. Off-Page SEO, Authority Building &amp; Local SEO</h2>
+          <p class="section-sub">Off-page SEO refers to activities outside a website that contribute to search visibility and reputation, alongside local search discovery.</p>
+        </div>
+        <span class="pill">Authority &amp; Local SEO</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch; margin-bottom:22px;">
+        <div class="panel">
+          <h3>Off-Page SEO — Major Components</h3>
+          <ul class="clean-list">
+            <li>Backlink acquisition.</li>
+            <li>Relevant industry mentions.</li>
+            <li>Digital PR.</li>
+            <li>Brand reputation.</li>
+            <li>Content distribution.</li>
+            <li>Local business citations.</li>
+            <li>Relationship-based link opportunities.</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Backlink Quality Considerations</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32%;">Factor</th>
+                  <th>Evaluation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Relevance</strong></td>
+                  <td>Does the referring website relate to the topic?</td>
+                </tr>
+                <tr>
+                  <td><strong>Editorial Context</strong></td>
+                  <td>Is the link naturally included in useful content?</td>
+                </tr>
+                <tr>
+                  <td><strong>Trustworthiness</strong></td>
+                  <td>Is the source credible and legitimate?</td>
+                </tr>
+                <tr>
+                  <td><strong>Link Placement</strong></td>
+                  <td>Is the link contextually useful?</td>
+                </tr>
+                <tr>
+                  <td><strong>Link Diversity</strong></td>
+                  <td>Does the website have a natural backlink profile?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local SEO & Google Business Profile -->
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="panel">
+          <h3>Local SEO &amp; Google Business Profile</h3>
+          <p>Local SEO helps businesses become discoverable for location-related searches.</p>
+          <h4 style="margin:6px 0 8px; font-size:13.5px; font-weight:700; color:var(--ink);">Key Local SEO Elements</h4>
+          <ul class="clean-list">
+            <li>Accurate business name, address and phone details.</li>
+            <li>Relevant business categories.</li>
+            <li>Updated operating hours.</li>
+            <li>Business descriptions and services.</li>
+            <li>Genuine customer reviews.</li>
+            <li>Relevant local landing pages.</li>
+            <li>Consistent business information across directories.</li>
+            <li>Local relevance and prominence.</li>
+          </ul>
+        </div>
+
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>Local Search Optimisation Framework</span>
+          </div>
+          <svg viewBox="0 0 560 320" role="img" aria-label="Local Search Optimisation Framework Diagram" style="width:100%; max-width:540px; margin:0 auto;">
+            <defs>
+              <marker id="arrowLocal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <!-- Top node to 4 middle pillars -->
+            <path d="M 150 52 L 150 74 L 78 74 L 78 96" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+            <path d="M 170 52 L 170 68 L 212 68 L 212 96" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+            <path d="M 190 52 L 190 64 L 352 64 L 352 96" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+            <path d="M 210 52 L 210 58 L 486 58 L 486 96" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+
+            <!-- 4 middle pillars to Local Discovery -->
+            <path d="M 78 146 L 78 232 L 220 232" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+            <line x1="212" y1="146" x2="245" y2="216" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+            <line x1="352" y1="146" x2="310" y2="216" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+            <path d="M 486 146 L 486 232 L 340 232" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowLocal)"/>
+
+            <rect x="85" y="10" width="180" height="42" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="175" y="35" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Local Search Visibility</text>
+
+            <rect x="12" y="100" width="132" height="46" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="78" y="120" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Google Business</text>
+            <text x="78" y="135" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Profile</text>
+
+            <rect x="152" y="100" width="120" height="46" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="212" y="120" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Website Local</text>
+            <text x="212" y="135" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Relevance</text>
+
+            <rect x="280" y="100" width="144" height="46" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="352" y="120" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Business Information</text>
+            <text x="352" y="135" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Consistency</text>
+
+            <rect x="432" y="100" width="116" height="46" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="490" y="127" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Customer Reviews</text>
+
+            <rect x="220" y="218" width="120" height="40" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="280" y="242" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Local Discovery</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: SEO Performance Measurement -->
+    <section id="sec-measurement" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">8. SEO Performance Measurement</h2>
+          <p class="section-sub">SEO performance should be measured through a combination of visibility, traffic, engagement and business outcomes.</p>
+        </div>
+        <span class="pill pill-dark">SEO Metrics</span>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Metric</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Organic Clicks</strong></td>
+              <td>Visits generated through organic search results</td>
+            </tr>
+            <tr>
+              <td><strong>Organic Impressions</strong></td>
+              <td>Times pages appeared in search results</td>
+            </tr>
+            <tr>
+              <td><strong>Average CTR</strong></td>
+              <td><span class="formula-code">(Clicks &divide; Impressions) &times; 100</span></td>
+            </tr>
+            <tr>
+              <td><strong>Average Position</strong></td>
+              <td>Average ranking position reported by Search Console</td>
+            </tr>
+            <tr>
+              <td><strong>Organic Sessions</strong></td>
+              <td>Sessions attributed to organic search</td>
+            </tr>
+            <tr>
+              <td><strong>Indexed Pages</strong></td>
+              <td>Pages included in a search engine's index</td>
+            </tr>
+            <tr>
+              <td><strong>Referring Domains</strong></td>
+              <td>Unique websites linking to a domain</td>
+            </tr>
+            <tr>
+              <td><strong>Conversions</strong></td>
+              <td>Desired actions attributed to organic traffic</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-stage">
+        <div class="diagram-caption">
+          <span>SEO Measurement Framework</span>
+        </div>
+        <svg viewBox="0 0 420 530" role="img" aria-label="SEO Measurement Framework Diagram" style="width:100%; max-width:390px; margin:0 auto;">
+          <defs>
+            <marker id="arrowMeas" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+          </defs>
+
+          <line x1="210" y1="50" x2="210" y2="74" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowMeas)"/>
+          <line x1="210" y1="114" x2="210" y2="138" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowMeas)"/>
+          <line x1="210" y1="178" x2="210" y2="202" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowMeas)"/>
+          <line x1="210" y1="242" x2="210" y2="266" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowMeas)"/>
+          <line x1="210" y1="306" x2="210" y2="330" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowMeas)"/>
+          <line x1="210" y1="370" x2="210" y2="394" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowMeas)"/>
+
+          <rect x="115" y="10" width="190" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="210" y="34" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">SEO Activities</text>
+
+          <rect x="115" y="74" width="190" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="210" y="98" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Search Visibility</text>
+
+          <rect x="115" y="138" width="190" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="210" y="162" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Organic Clicks</text>
+
+          <rect x="115" y="202" width="190" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="210" y="226" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Website Sessions</text>
+
+          <rect x="115" y="266" width="190" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="210" y="290" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">User Engagement</text>
+
+          <rect x="115" y="330" width="190" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="210" y="354" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Inter, sans-serif">Leads / Sales</text>
+
+          <rect x="110" y="394" width="200" height="42" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+          <text x="210" y="419" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Business Outcomes</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 9: SEO Audit Framework & Strategic Takeaway -->
+    <section id="sec-audit" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">9. SEO Audit Framework &amp; Strategic Takeaway</h2>
+          <p class="section-sub">A structured SEO audit can be organised into five major areas and executed through a repeatable review workflow.</p>
+        </div>
+        <span class="pill">Audit &amp; Takeaway</span>
+      </div>
+
+      <h3 class="sub-heading">Audit Categories</h3>
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%;">Audit Category</th>
+              <th>Review Areas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Technical SEO</strong></td>
+              <td>Crawling, indexing, sitemap, robots.txt, redirects</td>
+            </tr>
+            <tr>
+              <td><strong>On-Page SEO</strong></td>
+              <td>Titles, headings, content and internal links</td>
+            </tr>
+            <tr>
+              <td><strong>Content SEO</strong></td>
+              <td>Relevance, search intent, topical coverage</td>
+            </tr>
+            <tr>
+              <td><strong>Off-Page SEO</strong></td>
+              <td>Backlinks, referring domains and brand mentions</td>
+            </tr>
+            <tr>
+              <td><strong>Performance</strong></td>
+              <td>Core Web Vitals, mobile usability and organic search metrics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch; margin-bottom:18px;">
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>SEO Audit Process Flow</span>
+          </div>
+          <svg viewBox="0 0 420 570" role="img" aria-label="SEO Audit Execution Workflow Diagram" style="width:100%; max-width:390px; margin:0 auto;">
+            <defs>
+              <marker id="arrowAudit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <line x1="210" y1="48" x2="210" y2="70" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+            <line x1="210" y1="108" x2="210" y2="130" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+            <line x1="210" y1="168" x2="210" y2="190" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+            <line x1="210" y1="228" x2="210" y2="250" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+            <line x1="210" y1="288" x2="210" y2="310" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+            <line x1="210" y1="348" x2="210" y2="370" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+            <line x1="210" y1="408" x2="210" y2="430" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowAudit)"/>
+
+            <rect x="115" y="10" width="190" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="33" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Website Review</text>
+
+            <rect x="105" y="70" width="210" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="93" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Technical Evaluation</text>
+
+            <rect x="85" y="130" width="250" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="153" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Keyword &amp; Competitor Research</text>
+
+            <rect x="92" y="190" width="236" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="213" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">On-Page Content Review</text>
+
+            <rect x="110" y="250" width="200" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="273" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Identify Opportunities</text>
+
+            <rect x="95" y="310" width="230" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="333" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Prioritise Recommendations</text>
+
+            <rect x="120" y="370" width="180" height="38" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="210" y="393" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Implementation</text>
+
+            <rect x="95" y="430" width="230" height="40" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="210" y="454" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Monitor Search Performance</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3>Audit Execution Summary</h3>
+          <ul class="clean-list">
+            <li><strong>Website Review &amp; Technical Evaluation:</strong> Assess site crawlability, indexation status, canonicals, sitemaps, and technical health.</li>
+            <li><strong>Keyword, Competitor &amp; On-Page Review:</strong> Audit target keywords, search intent alignment, headings, metadata, and internal links.</li>
+            <li><strong>Prioritise, Implement &amp; Monitor:</strong> Rank fixes by impact, deploy updates, and track organic search performance over time.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="takeaway-box">
+        <div class="takeaway-title">Strategic Takeaway</div>
+        <p class="takeaway-text">
+          SEO is a long-term acquisition strategy that combines technical accessibility, content relevance, search intent and authority. Sustainable organic growth requires continuous evaluation and improvement.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 10: Cross-Platform Marketing Measurement Framework -->
+    <section id="sec-cross-platform" class="section-box">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">10. Cross-Platform Marketing Measurement Framework</h2>
+          <p class="section-sub">Connecting customer discovery, Google Ads / Organic SEO, website landing pages, GA4 behaviour measurement, performance analysis, and marketing optimisation across platforms.</p>
+        </div>
+        <span class="pill pill-blue">Cross-Platform &amp; KPI Hierarchy</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch; margin-bottom:22px;">
+        <div class="diagram-stage">
+          <div class="diagram-caption">
+            <span>Cross-Platform Measurement Loop</span>
+          </div>
+          <svg viewBox="0 0 540 530" role="img" aria-label="Cross-Platform Marketing Measurement Framework Diagram" style="width:100%; max-width:520px; margin:0 auto;">
+            <defs>
+              <marker id="arrowCross" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <!-- Feedback loop from GA4 User Behaviour Measurement back to Engagement & Conversion Events -->
+            <path d="M 320 492 L 36 492 L 36 30 L 245 30" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+
+            <!-- Downward arrows on right stack -->
+            <line x1="365" y1="50" x2="365" y2="76" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+            <line x1="365" y1="120" x2="365" y2="146" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+            <line x1="365" y1="190" x2="365" y2="216" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+            <line x1="365" y1="260" x2="365" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+            <line x1="365" y1="330" x2="365" y2="356" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+            <line x1="365" y1="400" x2="365" y2="426" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+
+            <!-- Connector from Customer Search & Discovery -> Google Ads / Organic SEO -->
+            <path d="M 165 190 L 165 206 L 315 206 L 315 216" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowCross)"/>
+
+            <rect x="245" y="10" width="240" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="29" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="Inter, sans-serif">Engagement &amp; Conversion</text>
+            <text x="365" y="43" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="Inter, sans-serif">Events</text>
+
+            <rect x="262" y="80" width="206" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="104" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Performance Analysis</text>
+
+            <rect x="52" y="150" width="226" height="40" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.3"/>
+            <text x="165" y="174" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Customer Search &amp; Discovery</text>
+
+            <rect x="268" y="150" width="194" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="174" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Marketing Optimisation</text>
+
+            <rect x="262" y="220" width="206" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="244" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Google Ads / Organic SEO</text>
+
+            <rect x="268" y="290" width="194" height="40" rx="10" fill="#0b395c" stroke="#1e40af" stroke-width="1.2"/>
+            <text x="365" y="314" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Website Landing Page</text>
+
+            <rect x="255" y="360" width="220" height="42" rx="10" fill="#0b395c" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="365" y="379" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter, sans-serif">GA4 User Behaviour</text>
+            <text x="365" y="394" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter, sans-serif">Measurement</text>
+          </svg>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+          <h3 class="sub-heading">Platform Comparison</h3>
+          <div class="table-wrap" style="flex:1;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Measurement Area</th>
+                  <th>Google Ads</th>
+                  <th>GA4</th>
+                  <th>SEO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Visibility</strong></td>
+                  <td>Ad Impressions</td>
+                  <td>Traffic acquisition</td>
+                  <td>Organic impressions</td>
+                </tr>
+                <tr>
+                  <td><strong>Traffic</strong></td>
+                  <td>Ad Clicks</td>
+                  <td>Sessions</td>
+                  <td>Organic clicks</td>
+                </tr>
+                <tr>
+                  <td><strong>Engagement</strong></td>
+                  <td>Ad CTR</td>
+                  <td>Engagement rate</td>
+                  <td>Organic CTR</td>
+                </tr>
+                <tr>
+                  <td><strong>Conversion</strong></td>
+                  <td>Ads conversions</td>
+                  <td>Key events</td>
+                  <td>Organic conversions measured through analytics</td>
+                </tr>
+                <tr>
+                  <td><strong>Cost</strong></td>
+                  <td>CPC, CPA</td>
+                  <td>Acquisition cost when integrated</td>
+                  <td>SEO investment</td>
+                </tr>
+                <tr>
+                  <td><strong>Return</strong></td>
+                  <td>ROAS</td>
+                  <td>Revenue and conversion analysis</td>
+                  <td>Organic business outcomes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Marketing KPI Hierarchy</h3>
+      <div class="hierarchy-grid">
+        <div class="hierarchy-card">
+          <div class="hierarchy-level">Level 1 — Visibility</div>
+          <div class="hierarchy-metrics">Impressions &bull; Search visibility &bull; Reach</div>
+        </div>
+        <div class="hierarchy-card">
+          <div class="hierarchy-level">Level 2 — Traffic</div>
+          <div class="hierarchy-metrics">Clicks &bull; CTR &bull; Sessions &bull; CPC</div>
+        </div>
+        <div class="hierarchy-card">
+          <div class="hierarchy-level">Level 3 — Engagement</div>
+          <div class="hierarchy-metrics">Engagement rate &bull; Event count &bull; Landing page interaction</div>
+        </div>
+        <div class="hierarchy-card">
+          <div class="hierarchy-level">Level 4 — Conversion</div>
+          <div class="hierarchy-metrics">Leads &bull; Purchases &bull; Conversion rate &bull; CPA</div>
+        </div>
+        <div class="hierarchy-card">
+          <div class="hierarchy-level">Level 5 — Business Outcomes</div>
+          <div class="hierarchy-metrics">Revenue &bull; ROAS &bull; Customer acquisition &bull; Growth</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page End Navigation Bar -->
+    <div class="page-next-bar">
+      <div>
+        <div style="font-weight:700; color:var(--ink); font-size:14px;">All Three Technical Frameworks Completed — Return to Portfolio</div>
+      </div>
+      <a class="next-btn" href="index.html#knowledge-frameworks">Back to Frameworks &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Digital Marketing Knowledge &amp; Technical Frameworks</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

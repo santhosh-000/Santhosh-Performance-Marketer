@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Lijoosh — Town of Memories — Case Study | Santhosh Kumar</title>
+  <meta name="description" content="Lijoosh — Town of Memories Surprise Party Venue Performance Marketing Case Study by Santhosh Kumar — Research, Strategy, Meta Ads Execution, Performance Results, Impact & Recommendations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#18181b;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button,select{font-family:inherit;}
+    img{max-width:100%; height:auto; display:block;}
+
+    /* Scroll Reveal Animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger > *{
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal-stagger.is-visible > *{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.04s;}
+    .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.10s;}
+    .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.16s;}
+    .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.22s;}
+    .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.28s;}
+    .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.34s;}
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal-stagger > *{
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* Header */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+    nav.desktop-nav a{
+      color:#e2e8f0; font-size:12px; font-weight:600;
+      padding:6px 8px; border-radius:8px; transition:0.2s ease; white-space:nowrap;
+    }
+    nav.desktop-nav a:hover{color:#fff; background:rgba(255,255,255,0.12);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:10px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 20px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(18px, 3.2vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .top-breadcrumb{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    .minimal-back{
+      font-size:12.5px; font-weight:600; color:var(--subtle);
+      padding:4px 2px; transition:color 0.18s ease;
+    }
+    .minimal-back:hover{color:var(--ink);}
+
+    /* In-Page Dropdown Menu */
+    .page-dropdown-wrap{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      padding:10px 14px; margin-bottom:18px;
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md);
+    }
+    .page-dropdown-label{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.6px; color:var(--ink);
+    }
+    .page-dropdown-select{
+      padding:7px 12px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:#fff;
+      color:var(--ink); font-size:12.5px; font-weight:600; cursor:pointer;
+      min-width:220px;
+    }
+
+    /* Inside-Section Quick Jump */
+    .inside-section-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .inside-section-select{
+      padding:6px 10px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:var(--surface-soft);
+      color:var(--ink); font-size:12px; font-weight:600; cursor:pointer;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 11px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:9px 14px; border-radius:var(--radius-sm);
+      font-size:12.5px; font-weight:600; cursor:pointer;
+      border:1px solid transparent; transition:0.2s ease; text-align:center;
+    }
+    .btn-primary{background:var(--accent); color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--line-strong);}
+    .btn-secondary:hover{background:var(--surface-soft);}
+    .btn-sm{padding:7px 12px; font-size:12px;}
+
+    /* Hero Banner */
+    .cs-hero{
+      display:grid;
+      grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap:22px; align-items:center;
+    }
+    .eyebrow{
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; color:var(--subtle); margin-bottom:6px;
+    }
+    .cs-h1{
+      margin:0 0 8px; font-size:clamp(24px, 3.2vw, 32px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.4px;
+    }
+    .cs-lead{margin:0 0 16px; font-size:14.5px; color:var(--muted);}
+    .meta-grid{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .meta-item{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px;
+    }
+    .meta-item strong{display:block; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;}
+
+    .cs-hero-media{
+      border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid var(--line); background:var(--surface-soft);
+      display:flex; flex-direction:column;
+    }
+    .cs-hero-media img{width:100%; height:210px; object-fit:cover;}
+    .cs-hero-caption{padding:12px 14px; font-size:12.5px; color:var(--muted);}
+    .cs-hero-caption strong{display:block; color:var(--ink); margin-bottom:2px;}
+
+    /* KPI Strip */
+    .kpi-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px; margin-top:18px;
+    }
+    .kpi-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:14px 16px;
+    }
+    .kpi-card strong{display:block; font-size:clamp(16px, 2vw, 20px); font-weight:800; color:var(--ink);}
+    .kpi-card span{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+
+    /* Flow Index Pills */
+    .flow-nav{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .flow-chip{
+      font-size:12px; font-weight:600; color:var(--ink);
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      padding:6px 11px; border-radius:999px; transition:0.18s ease;
+    }
+    .flow-chip:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    /* Section Headings */
+    .sec-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:18px; padding-bottom:12px;
+      border-bottom:1px solid var(--line);
+    }
+    .sec-title{margin:0; font-size:clamp(18px, 2.2vw, 22px); font-weight:800; color:var(--ink);}
+    .sec-sub{margin:4px 0 0; font-size:13px; color:var(--muted);}
+
+    /* Content Grids & Cards */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .sub-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:18px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .sub-card h3{margin:0; font-size:15px; font-weight:700; color:var(--ink);}
+    .sub-card p{margin:0; font-size:13.5px; color:var(--muted);}
+    .sub-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .sub-card li{margin-bottom:5px;}
+    .sub-card li:last-child{margin-bottom:0;}
+
+    .creative-badge{
+      display:inline-flex; align-items:center; align-self:flex-start;
+      font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;
+      padding:4px 9px; border-radius:999px; background:#fff; color:var(--ink);
+      border:1px solid var(--line-strong);
+    }
+
+    /* Compact Creative Placeholders (9:16 Reel & 4:5 Insta) */
+    .slot-row{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-top:4px;
+    }
+    .slot-item{
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .slot-reel{
+      width:96px; aspect-ratio:9 / 16;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-insta{
+      width:128px; aspect-ratio:4 / 5;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-caption{
+      font-size:11px; font-weight:600; color:var(--subtle); max-width:128px;
+    }
+
+    .callout{
+      margin-top:14px; padding:14px 16px; border-radius:var(--radius-md);
+      background:#f8fafc; border-left:4px solid var(--accent); border-top:1px solid var(--line);
+      border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+      font-size:13.5px; color:var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto; border:1px solid var(--line);
+      border-radius:var(--radius-md); background:#fff;
+    }
+    table{width:100%; border-collapse:collapse; font-size:13px; text-align:left;}
+    th, td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+    th{background:var(--surface-soft); color:var(--ink); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.4px;}
+    tr:last-child td{border-bottom:none;}
+    tr.total-row td{background:var(--surface-soft); font-weight:800; color:var(--ink);}
+
+    /* PDF Assets */
+    .pdf-box{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .pdf-box h3{margin:0; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .pdf-path{
+      font-size:12px; color:var(--subtle); background:#fff;
+      border:1px solid var(--line); padding:7px 10px; border-radius:7px; word-break:break-all;
+    }
+    .btn-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;}
+
+    /* Footer */
+    footer{text-align:center; padding:12px 16px 36px; color:var(--subtle); font-size:13px;}
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    /* Modal */
+    .modal-backdrop{
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78);
+      z-index:220; justify-content:center; align-items:center; padding:clamp(8px, 3vw, 20px);
+    }
+    .modal-box{
+      background:#fff; width:100%; max-width:960px; height:min(88dvh, 820px);
+      border-radius:14px; overflow:hidden; display:flex; flex-direction:column;
+      box-shadow:0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-head{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 16px; background:#000000; color:#fff; font-size:13.5px; font-weight:700;
+    }
+
+    @media (max-width:1024px){
+      nav.desktop-nav a{padding:6px 6px; font-size:11.5px;}
+      .kpi-grid, .grid-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .cs-hero, .grid-2, .grid-3, .kpi-grid, .meta-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="/index.html#home">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/index.html#home">Home</a>
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#competencies">Competencies</a>
+        <a href="/index.html#case-studies">Case Studies</a>
+        <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+        <a href="/index.html#performance-analytics">Analytics</a>
+        <a href="/index.html#practice-projects">Practice</a>
+        <a href="/index.html#tools">Tools</a>
+        <a href="/index.html#resume-contact">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/index.html#home">Home / Hero</a>
+    <a href="/index.html#about">About</a>
+    <a href="/index.html#competencies">Core Competencies</a>
+    <a href="/index.html#case-studies">Featured Case Studies</a>
+    <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="/index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="/index.html#practice-projects">Practice Projects</a>
+    <a href="/index.html#tools">Tools &amp; Technologies</a>
+    <a href="/index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero & Overview -->
+    <section id="overview" class="section-box reveal">
+      <div class="top-breadcrumb">
+        <a class="minimal-back" href="/index.html#case-studies">&larr; Portfolio</a>
+        <span class="pill pill-dark">Event Marketing &amp; Lead Generation</span>
+      </div>
+
+      <div class="page-dropdown-wrap" aria-label="Page section dropdown menu">
+        <label for="pageSectionDropdown" class="page-dropdown-label">Case Study Flow:</label>
+        <select id="pageSectionDropdown" class="page-dropdown-select" onchange="if(this.value){ location.hash = this.value; }">
+          <option value="">Browse project flow...</option>
+          <option value="#overview">Overview</option>
+          <option value="#market-research">Market Research</option>
+          <option value="#competitor-analysis">Competitor Analysis</option>
+          <option value="#business-challenge">Business Challenge</option>
+          <option value="#objectives-strategy">Objectives &amp; Marketing Strategy</option>
+          <option value="#execution-creatives">Campaign Execution &amp; Creatives</option>
+          <option value="#performance-results">Performance Results</option>
+          <option value="#business-impact">Business Impact</option>
+          <option value="#insights">Insights &amp; Recommendations</option>
+        </select>
+      </div>
+
+      <div class="cs-hero">
+        <div>
+          <div class="eyebrow">Featured Case Study &bull; Complete Project Flow</div>
+          <h1 class="cs-h1">Lijoosh — Town of Memories</h1>
+          <p class="cs-lead">
+            End-to-end Meta Ads campaign management for a surprise party and celebration venue in Salem, focusing on occasion-based positioning, coupon offers, Pairo visibility ads, and booking lead/messaging funnels across 12 documented campaign records[cite: 3, 17, 18, 22, 25].
+          </p>
+
+          <div class="meta-grid reveal-stagger">
+            <div class="meta-item">
+              <strong>Brand &amp; Industry</strong>
+              Lijoosh — Town of Memories &bull; Surprise Party &amp; Celebration Spaces[cite: 3, 17]
+            </div>
+            <div class="meta-item">
+              <strong>Business Model &amp; Location</strong>
+              Private Venue Booking (3 Celebration Halls) &bull; Salem, Tamil Nadu[cite: 3, 17]
+            </div>
+            <div class="meta-item">
+              <strong>Campaign Records</strong>
+              Dec 2025 – Nov 2026 (12 documented campaign records)[cite: 22, 23]
+            </div>
+            <div class="meta-item">
+              <strong>Channels &amp; Role</strong>
+              Instagram &amp; Facebook (Meta Ads) &bull; Performance Marketing — End-to-End Campaign Management[cite: 17]
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-hero-media">
+          <img src="/stocks/p3.jpg" alt="Lijoosh — Town of Memories Case Study Preview">
+          <div class="cs-hero-caption">
+            <strong>Key Proof &amp; Documentation</strong>
+            Campaign planning, promotional creatives, Meta Ads charts, 12-campaign investment breakdown, and enquiry metrics[cite: 17, 22, 23].
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal-stagger">
+        <div class="kpi-card">
+          <strong>₹18,998.11</strong>
+          <span>Total Meta Ads Investment (12 Records)[cite: 22, 28]</span>
+        </div>
+        <div class="kpi-card">
+          <strong>859 Chats</strong>
+          <span>Messaging Conversations Across 7 Campaigns[cite: 22, 25, 28]</span>
+        </div>
+        <div class="kpi-card">
+          <strong>77 + 36 Clicks</strong>
+          <span>Booking (77) &amp; Coupon (36) Link Clicks[cite: 22, 25, 28]</span>
+        </div>
+        <div class="kpi-card">
+          <strong>₹9.97 / Lead</strong>
+          <span>Booking Leads (17 Leads) &amp; ₹9.22 (30/10)[cite: 23, 28]</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>My Role — Performance Marketing: End-to-End Campaign Management</h3>
+        <ul>
+          <li>Planned campaign strategy and audience segmentation around celebration occasions</li>
+          <li>Planned and executed lead generation campaigns for venue booking enquiries</li>
+          <li>Developed ad creative strategy and promotional messaging</li>
+          <li>Handled Meta Ads setup, targeting, and budget allocation</li>
+          <li>Monitored campaign performance and optimised targeting and creatives</li>
+          <li>Analysed lead performance and maintained campaign reports to assess booking opportunities[cite: 17, 21]</li>
+        </ul>
+      </div>
+
+      <div class="flow-nav" aria-label="Jump to project flow sections">
+        <a class="flow-chip" href="#market-research">Market Research</a>
+        <a class="flow-chip" href="#competitor-analysis">Competitor Analysis</a>
+        <a class="flow-chip" href="#business-challenge">Business Challenge</a>
+        <a class="flow-chip" href="#objectives-strategy">Campaign Objectives</a>
+        <a class="flow-chip" href="#objectives-strategy">Marketing Strategy</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Execution</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Creatives (Static &amp; Dynamic)</a>
+        <a class="flow-chip" href="#performance-results">Performance Results</a>
+        <a class="flow-chip" href="#business-impact">Business Impact</a>
+        <a class="flow-chip" href="#insights">Insights &amp; Recommendations</a>
+      </div>
+    </section>
+
+    <!-- Market Research -->
+    <section id="market-research" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 02 &bull; Market Research</div>
+          <h2 class="sec-title">Celebration &amp; Private Event-Space Market in Salem</h2>
+          <p class="sec-sub">Industry context, customer booking factors, local audience segments, and market opportunities[cite: 17, 18].</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Industry Landscape</h3>
+          <ul>
+            <li>Celebration and event spaces serve customers seeking private venues for birthdays, proposals, anniversaries, and personalised celebrations[cite: 17]</li>
+            <li>Demand is driven by occasion-based milestones and personalised experiences[cite: 17]</li>
+            <li>Venue ambience, decoration quality, and package inclusions play a key role in selection[cite: 17]</li>
+            <li>Social media serves as a core discovery channel for visually appealing celebration spaces[cite: 17, 18]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Customer Demand &amp; Booking Behaviour</h3>
+          <ul>
+            <li><strong>Occasion:</strong> Birthdays, marriage proposals, anniversaries, and surprise celebrations[cite: 18]</li>
+            <li><strong>Visual Appeal &amp; Customisation:</strong> Venue ambience, decoration quality, and personalised setups[cite: 18]</li>
+            <li><strong>Pricing &amp; Convenience:</strong> Package affordability, inclusions, location, booking process, and availability[cite: 18]</li>
+            <li>Promotional messaging should highlight experience, package value, and easy booking enquiries[cite: 18]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Local Audience Opportunities</h3>
+          <ul>
+            <li><strong>Young Couples:</strong> Planning proposals, anniversaries, and romantic surprises[cite: 18]</li>
+            <li><strong>Friends &amp; Groups:</strong> Organising birthday parties and group celebrations[cite: 18]</li>
+            <li><strong>Families &amp; Occasion Planners:</strong> Seeking private spaces or personalised celebration setups in Salem[cite: 18]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Competitive Environment &amp; Market Opportunities</h3>
+          <ul>
+            <li>Competition centres on ambience, decor quality, package pricing, customisation, social presence, and customer experience[cite: 18]</li>
+            <li><strong>Occasion-Based Targeting:</strong> Reach audiences with specific celebration interests[cite: 18]</li>
+            <li><strong>Visual Experience &amp; Offers:</strong> Showcase ambience via short-form videos, communicate package inclusions, and drive lead-to-booking conversion[cite: 18]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Analysis -->
+    <section id="competitor-analysis" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 03 &bull; Competitor Analysis</div>
+          <h2 class="sec-title">Local Celebration Venue Positioning &amp; Differentiation</h2>
+          <p class="sec-sub">Positioning, package pricing/offers, creative themes, and booking experience across celebration spaces[cite: 19].</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Competitor Positioning</h3>
+          <ul>
+            <li><strong>Private Party Spaces:</strong> Focus on exclusive rooms for birthdays and group gatherings[cite: 19]</li>
+            <li><strong>Surprise Setup Providers:</strong> Specialise in personalised decorations and romantic surprises[cite: 19]</li>
+            <li><strong>Event &amp; Celebration Venues:</strong> Offer occasion-based packages across milestones[cite: 19]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Pricing &amp; Offers</h3>
+          <p>Venues differ by package pricing, decoration inclusions, customisation options, and add-ons. Clear package communication and promotional incentives (such as discount coupons, complimentary fog entry, and cake setups) strengthen Lijoosh's booking appeal[cite: 19, 25].</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Content Themes &amp; Ad Messaging</h3>
+          <p>Venue walkthroughs, decoration showcases, birthday setups, proposal experiences, and package offers resonate strongly when paired with occasion-specific messaging[cite: 19].</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Customer Experience</h3>
+          <p>Ambience, decor quality, personalisation, service, booking convenience, and package value shape customer decisions and booking satisfaction[cite: 19].</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Challenge -->
+    <section id="business-challenge" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 04 &bull; Business Challenge</div>
+          <h2 class="sec-title">Core Challenges &amp; Marketing Opportunity</h2>
+        </div>
+      </div>
+
+      <div class="grid-3 reveal-stagger">
+        <div class="sub-card">
+          <h3>Market Visibility</h3>
+          <p>Building strong awareness across Salem among customers actively looking for private celebration spaces[cite: 19].</p>
+        </div>
+        <div class="sub-card">
+          <h3>Experience Communication</h3>
+          <p>Conveying venue ambience, hall setups, and celebration mood effectively through digital visuals[cite: 19].</p>
+        </div>
+        <div class="sub-card">
+          <h3>Customer Acquisition &amp; Conversion</h3>
+          <p>Reaching occasion planners and moving viewers from content interest to direct booking enquiries[cite: 19].</p>
+        </div>
+      </div>
+
+      <div class="callout reveal">
+        <strong>Marketing Opportunity:</strong> Use experience-led creatives and targeted Meta campaigns to reach occasion-based audiences, generate qualified enquiries, and increase venue bookings[cite: 19].
+      </div>
+    </section>
+
+    <!-- Objectives & Marketing Strategy -->
+    <section id="objectives-strategy" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 05 &amp; 06 &bull; Campaign Objectives &amp; Marketing Strategy</div>
+          <h2 class="sec-title">Objectives, Multi-Hall Strategy &amp; Campaign Plan</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Campaign Objectives</h3>
+          <ul>
+            <li><strong>Local Brand Awareness:</strong> Build visibility among Salem audiences seeking private celebration spaces[cite: 20]</li>
+            <li><strong>Lead Generation:</strong> Capture relevant enquiries through Meta Lead Forms and messaging flows[cite: 20, 27]</li>
+            <li><strong>Booking Acquisition &amp; Package Promotion:</strong> Drive enquiries to reserve the venue and highlight available celebration packages[cite: 20]</li>
+            <li><strong>Lead Quality:</strong> Attract audiences with genuine celebration and booking intent[cite: 20]</li>
+          </ul>
+          <p><strong>Primary Focus:</strong> Generate relevant booking enquiries and convert customer interest into confirmed venue reservations[cite: 20].</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>Marketing Strategy Pillars</h3>
+          <ul>
+            <li><strong>Audience Approach:</strong> Focused on Salem audiences planning birthdays, marriage proposals, anniversaries, and private celebrations[cite: 20]</li>
+            <li><strong>Creative Direction:</strong> Combined dynamic venue/celebration videos with static package, coupon, and showcase visuals[cite: 20, 25]</li>
+            <li><strong>Messaging Strategy:</strong> Tailored occasion-based messages across celebration halls, packages, and booking offers[cite: 20, 25]</li>
+            <li><strong>Channel Strategy:</strong> Used Instagram and Facebook via Meta Ads with WhatsApp and lead funnels[cite: 20, 27]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>Campaign Plan &amp; Key Strategic Focus</h3>
+        <ul>
+          <li><strong>Venue Awareness &amp; Package Promotion:</strong> Introduced the celebration space, packages, and experiences[cite: 20]</li>
+          <li><strong>Lead Generation &amp; Offer Hooks:</strong> Ran targeted Meta campaigns, coupon incentives, and retargeting for interested prospects[cite: 20, 25, 27]</li>
+          <li><strong>Performance Review:</strong> Monitored lead results and cost efficiency to guide ongoing optimisation[cite: 20]</li>
+          <li><strong>Key Strategic Focus:</strong> Turn visual interest in celebration experiences into actionable booking enquiries through audience-focused creatives and lead campaigns[cite: 21]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Execution & Creatives (Static & Dynamic Video Creatives) -->
+    <section id="execution-creatives" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 07 &amp; 08 &bull; Campaign Execution &amp; Campaign Creatives</div>
+          <h2 class="sec-title">Hands-On Campaign Execution, Static Creatives &amp; Dynamic (Video) Creatives</h2>
+          <p class="sec-sub">Campaign setup alongside static offer/venue creatives and dynamic celebration videos built for Meta placements[cite: 21, 25].</p>
+        </div>
+
+        <div class="inside-section-menu">
+          <select id="creativesSubMenu" class="inside-section-select" aria-label="Creative and execution sub-parts" onchange="if(this.value){ location.hash = this.value; }">
+            <option value="">Sub-parts...</option>
+            <option value="#ltm-execution-tasks">Campaign Execution Tasks</option>
+            <option value="#ltm-static-creatives">Static Creatives</option>
+            <option value="#ltm-dynamic-creatives">Dynamic (Video) Creatives</option>
+            <option value="#ltm-creative-pdfs">Campaign PDFs</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ltm-execution-tasks" class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Campaign Execution Tasks Handled</h3>
+        <ul>
+          <li><strong>Content Production:</strong> Planned and developed promotional content showcasing venue ambience, decoration setups, and celebration packages[cite: 21]</li>
+          <li><strong>Ad Setup:</strong> Created and launched lead generation, messaging, offer, visibility, and engagement campaigns in Meta Ads Manager[cite: 21, 22, 23]</li>
+          <li><strong>Audience Targeting:</strong> Configured local Salem targeting and occasion/celebration interests across multiple campaign waves[cite: 21, 26]</li>
+          <li><strong>Budget &amp; Performance Monitoring:</strong> Allocated budgets across 12 documented records and tracked reach, impressions, leads, ThruPlays, spend, and cost per result[cite: 21, 22, 23]</li>
+          <li><strong>Optimisation &amp; Lead Reporting:</strong> Refined targeting and creatives, retargeted engaged audiences, and reviewed enquiry reports for booking opportunities[cite: 21, 27]</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <!-- Static Creatives -->
+        <div id="ltm-static-creatives" class="sub-card">
+          <span class="creative-badge">Static Creatives</span>
+          <h3>Coupon Cards, Package Visuals &amp; Ad Previews</h3>
+          <p>Static promotional creatives and ad previews designed to highlight celebration offers, package inclusions, and booking prompts across feed and story placements[cite: 21, 25].</p>
+          <ul>
+            <li><strong>Coupon &amp; Offer Visuals:</strong> Highlighted discount coupons, complimentary fog entry, cake setups, and limited-time celebration deals[cite: 25]</li>
+            <li><strong>Occasion &amp; Hall Cards:</strong> Static previews for birthday, anniversary, proposal, and venue package promotions[cite: 19, 20]</li>
+            <li><strong>Direct Enquiry CTAs:</strong> Clear prompts driving link clicks or WhatsApp chat enquiries for slot availability[cite: 25, 27]</li>
+          </ul>
+          <div class="slot-row" aria-label="Static creative placeholders">
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 1</div>
+              <span class="slot-caption">Coupon Offer (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 2</div>
+              <span class="slot-caption">Hall Setup (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Story/Reel Static</div>
+              <span class="slot-caption">Promo Card (9:16)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic (Video) Creatives -->
+        <div id="ltm-dynamic-creatives" class="sub-card">
+          <span class="creative-badge">Dynamic (Video) Creatives</span>
+          <h3>Venue Walkthroughs, Celebration Reels &amp; Motion Hooks</h3>
+          <p>Dynamic video creatives capturing celebration mood, lighting, and surprise setups to build emotional appeal and engagement across Meta placements[cite: 20, 21, 23].</p>
+          <ul>
+            <li><strong>Ambience &amp; Decor Videos:</strong> Dynamic visuals showcasing surprise setups, celebration moods, and multi-hall experiences[cite: 20, 21]</li>
+            <li><strong>Occasion-Led Reels:</strong> Motion hooks tailored to birthdays, proposals, anniversaries, and engagement campaigns[cite: 20, 23]</li>
+            <li><strong>Retargeting &amp; Vibe Hooks:</strong> Follow-up video angles paired with urgency-based offer messaging[cite: 27]</li>
+          </ul>
+          <div class="slot-row" aria-label="Dynamic video creative placeholders">
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 1</div>
+              <span class="slot-caption">Celebration Reel (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 2</div>
+              <span class="slot-caption">Proposal / Vibe (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Video Ad Slot</div>
+              <span class="slot-caption">Venue Video (4:5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ltm-creative-pdfs" class="grid-2 reveal-stagger">
+        <div class="pdf-box">
+          <h3>LTM Overall Campaigns Chart.pdf</h3>
+          <p style="margin:0; font-size:12.5px;">12-campaign investment chart, cost-per-result metrics, and audience/placement breakdowns[cite: 22, 23, 24].</p>
+          <div class="pdf-path">/stocks/LTM Overall Campaigns Chart.pdf</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdf('LTM Overall Campaigns Chart.pdf', '/stocks/LTM Overall Campaigns Chart.pdf')">Preview PDF</button>
+            <a class="btn btn-secondary btn-sm" href="/stocks/LTM Overall Campaigns Chart.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-box">
+          <h3>Lijoos.pdf</h3>
+          <p style="margin:0; font-size:12.5px;">Campaign creative previews, offer angles, and supporting documentation[cite: 21, 23].</p>
+          <div class="pdf-path">/stocks/Lijoos.pdf</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdf('Lijoos.pdf', '/stocks/Lijoos.pdf')">Preview PDF</button>
+            <a class="btn btn-secondary btn-sm" href="/stocks/Lijoos.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Results -->
+    <section id="performance-results" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 09 &bull; Performance Results</div>
+          <h2 class="sec-title">12-Campaign Investment, Results &amp; Cost per Result</h2>
+          <p class="sec-sub">Total investment of Rs. 18,998.11 across 12 documented campaign records[cite: 22, 23].</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Campaign</th>
+              <th>Amount Spent</th>
+              <th>Results</th>
+              <th>Cost per Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Lijoos SR - December 2025</strong></td>
+              <td>Rs. 4,237.29</td>
+              <td>192 conversations</td>
+              <td>Rs. 22.07</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Lijoos SR - January-February 2026</strong></td>
+              <td>Rs. 4,237.30</td>
+              <td>78 conversations</td>
+              <td>Rs. 54.32</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Lijoos SR - April 2026</strong></td>
+              <td>Rs. 4,237.28</td>
+              <td>178 conversations</td>
+              <td>Rs. 23.80</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Local Salem</strong></td>
+              <td>Rs. 4,237.56</td>
+              <td>287 conversations</td>
+              <td>Rs. 14.77</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Coupon Campaign</strong></td>
+              <td>Rs. 169.49</td>
+              <td>36 link clicks (2,087 impressions; Rs. 52.54 CPM)</td>
+              <td>Rs. 8.47 CPC</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>Booking Leads</strong></td>
+              <td>Rs. 169.49</td>
+              <td>17 leads (4,383 impressions; 77 link clicks)</td>
+              <td>Rs. 9.97</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>Vibe Leads</strong></td>
+              <td>Rs. 123.58</td>
+              <td>11 conversations</td>
+              <td>Rs. 11.23</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>Pairo Campaign</strong></td>
+              <td>Rs. 109.92</td>
+              <td>4,018 impressions; 2,824 reach (Rs. 38.92 CPM)</td>
+              <td>Rs. 27.36</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><strong>Kids Campaign</strong></td>
+              <td>Rs. 204.05</td>
+              <td>Readable result count not available in chart</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><strong>30/10 Campaign</strong></td>
+              <td>Rs. 884.66</td>
+              <td>96 conversations</td>
+              <td>Rs. 9.22</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><strong>November Campaign</strong></td>
+              <td>Rs. 189.29</td>
+              <td>1 Meta lead</td>
+              <td>Rs. 189.29</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td><strong>Engagement - 5 November</strong></td>
+              <td>Rs. 198.20</td>
+              <td>1,950 ThruPlays</td>
+              <td>Rs. 0.10</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">Total Investment (12 Campaign Records)</td>
+              <td>Rs. 18,998.11</td>
+              <td>859 Chats (7 campaigns) &bull; 77 Booking Clicks &bull; 36 Coupon Clicks &bull; 1,950 ThruPlays</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-top:16px;">
+        <div class="sub-card">
+          <h3>Key Performance Observations</h3>
+          <ul>
+            <li><strong>Highest Messaging Volume:</strong> Local Salem generated 287 conversations (Rs. 14.77 each), followed by December (192) and April (178)[cite: 23]</li>
+            <li><strong>Lowest Cost per Conversation:</strong> 30/10 campaign achieved Rs. 9.22 per conversation (96 chats)[cite: 23]</li>
+            <li><strong>Leads &amp; Offers:</strong> Booking Leads generated 17 leads at Rs. 9.97/lead; Coupon Campaign generated 36 link clicks at Rs. 8.47 CPC[cite: 23]</li>
+            <li><strong>Objective Separation:</strong> Conversations, leads, clicks, and ThruPlays are evaluated by campaign objective (Kids Campaign spend of Rs. 204.05 excluded from result totals due to unreadable result count)[cite: 23]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Audience &amp; Placement Insights</h3>
+          <ul>
+            <li><strong>Age Activity:</strong> 18–34 age groups showed strong activity, with 25–34 prominent in the December campaign[cite: 24]</li>
+            <li><strong>Gender &amp; Placements:</strong> April campaign saw a higher share of messaging results among women and strong Instagram reach[cite: 24]</li>
+            <li><strong>Channel Mix:</strong> Both Facebook and Instagram placements contributed across campaign delivery[cite: 24]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Impact -->
+    <section id="business-impact" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 10 &bull; Business Impact</div>
+          <h2 class="sec-title">Customer Enquiry Generation &amp; Verified Outcomes</h2>
+          <p class="sec-sub">Enquiry volume, coupon offer strategy, and verified evidence boundaries[cite: 24, 25, 26].</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Messaging Breakdown (859 Total Conversations)</h3>
+          <ul>
+            <li><strong>Local Salem:</strong> 287 &bull; <strong>December:</strong> 192 &bull; <strong>April:</strong> 178[cite: 25]</li>
+            <li><strong>30/10:</strong> 96 &bull; <strong>January–February:</strong> 78[cite: 25]</li>
+            <li><strong>Booking Leads:</strong> 17 &bull; <strong>Vibe Leads:</strong> 11[cite: 25]</li>
+            <li><strong>Additional Clicks &amp; Leads:</strong> 36 coupon link clicks (Rs. 169.49 spend), 77 Booking Leads link clicks, and 1 Meta lead in November[cite: 25, 26]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Offer Strategy &amp; Business Impact Assessment</h3>
+          <p><strong>Coupon &amp; Offer Hooks:</strong> Exclusive discount coupons, complimentary fog entry, complimentary cake setups, and limited-time celebration offers aimed to reduce hesitation and prompt booking enquiries[cite: 25].</p>
+          <p><strong>Verification Boundary:</strong> While 859 messaging conversations and clicks show strong prospect interest, supplied documents do not include confirmed booking records, payment logs, or revenue reports—so direct bookings and revenue cannot be claimed as verified[cite: 26].</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Recommendations -->
+    <section id="insights" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 11 &bull; Insights &amp; Recommendations</div>
+          <h2 class="sec-title">What Worked, Areas to Improve &amp; Next Steps</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>What Worked</h3>
+          <ul>
+            <li><strong>Hyper-Local Targeting:</strong> Focusing on Salem and surrounding radiuses kept reach within practical travel distance[cite: 26]</li>
+            <li><strong>Occasion-Based Marketing:</strong> Tailoring birthday, anniversary, and proposal angles to specific celebration needs[cite: 26]</li>
+            <li><strong>Coupon &amp; WhatsApp Funnels:</strong> Coupon incentives (36 link clicks) and Booking Leads (17 leads @ Rs. 9.97) plus 30/10 messaging efficiency (Rs. 9.22)[cite: 26, 27]</li>
+            <li><strong>Retargeting:</strong> Re-engaging Vibe and Booking Leads interactions with urgency-led coupon offers[cite: 27]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>What Could Improve &amp; Final Conclusion</h3>
+          <ul>
+            <li><strong>Lead Quality &amp; Follow-Up:</strong> Separate serious booking enquiries from general questions and build a structured WhatsApp follow-up flow[cite: 27]</li>
+            <li><strong>Attribution &amp; Revenue Tracking:</strong> Track unique coupon redemptions, campaign-to-booking attribution, advance payments, and completed booking revenue[cite: 27]</li>
+            <li><strong>Creative Testing:</strong> Compare birthday, anniversary, proposal, and customer-experience videos[cite: 27]</li>
+          </ul>
+          <p><strong>Final Conclusion:</strong> Across Rs. 18,998.11 in documented ad spend and 859 messaging conversations, the Lijoosh project shows structured local lead generation for an experience venue; converting enquiries into confirmed bookings and tracking revenue is the key next phase[cite: 28].</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Lijoosh — Town of Memories Case Study</div>
+  </footer>
+
+  <!-- PDF Preview Modal -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="pdfModalTitle">Document Preview</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="closePdfModal">Close</button>
+      </div>
+      <iframe id="pdfFrame" src="" title="PDF Preview" style="flex:1; width:100%; border:0;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+
+    function openPdf(title, url) {
+      pdfModalTitle.textContent = title;
+      pdfFrame.src = url;
+      pdfModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closePdf() {
+      pdfModal.style.display = 'none';
+      pdfFrame.src = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closePdfModal').addEventListener('click', closePdf);
+    pdfModal.addEventListener('click', e => { if (e.target === pdfModal) closePdf(); });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePdf();
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

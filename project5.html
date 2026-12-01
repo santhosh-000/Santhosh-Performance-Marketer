@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Poster Paradise — Case Study | Santhosh Kumar</title>
+  <meta name="description" content="Poster Paradise Wall Posters & Home Decor Performance Marketing and Brand Development Case Study by Santhosh Kumar — Research, Strategy, Meta Ads Execution, Results & Recommendations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#18181b;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button,select{font-family:inherit;}
+    img{max-width:100%; height:auto; display:block;}
+
+    /* Scroll Reveal Animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger > *{
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal-stagger.is-visible > *{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.04s;}
+    .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.10s;}
+    .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.16s;}
+    .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.22s;}
+    .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.28s;}
+    .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.34s;}
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal-stagger > *{
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* Header */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+    nav.desktop-nav a{
+      color:#e2e8f0; font-size:12px; font-weight:600;
+      padding:6px 8px; border-radius:8px; transition:0.2s ease; white-space:nowrap;
+    }
+    nav.desktop-nav a:hover{color:#fff; background:rgba(255,255,255,0.12);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:10px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 20px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(18px, 3.2vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .top-breadcrumb{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    .minimal-back{
+      font-size:12.5px; font-weight:600; color:var(--subtle);
+      padding:4px 2px; transition:color 0.18s ease;
+    }
+    .minimal-back:hover{color:var(--ink);}
+
+    /* In-Page Dropdown Menu */
+    .page-dropdown-wrap{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      padding:10px 14px; margin-bottom:18px;
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md);
+    }
+    .page-dropdown-label{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.6px; color:var(--ink);
+    }
+    .page-dropdown-select{
+      padding:7px 12px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:#fff;
+      color:var(--ink); font-size:12.5px; font-weight:600; cursor:pointer;
+      min-width:220px;
+    }
+
+    /* Inside-Section Quick Jump */
+    .inside-section-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .inside-section-select{
+      padding:6px 10px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:var(--surface-soft);
+      color:var(--ink); font-size:12px; font-weight:600; cursor:pointer;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 11px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:9px 14px; border-radius:var(--radius-sm);
+      font-size:12.5px; font-weight:600; cursor:pointer;
+      border:1px solid transparent; transition:0.2s ease; text-align:center;
+    }
+    .btn-primary{background:var(--accent); color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--line-strong);}
+    .btn-secondary:hover{background:var(--surface-soft);}
+    .btn-sm{padding:7px 12px; font-size:12px;}
+
+    /* Hero Banner */
+    .cs-hero{
+      display:grid;
+      grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap:22px; align-items:center;
+    }
+    .eyebrow{
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; color:var(--subtle); margin-bottom:6px;
+    }
+    .cs-h1{
+      margin:0 0 8px; font-size:clamp(24px, 3.2vw, 32px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.4px;
+    }
+    .cs-lead{margin:0 0 16px; font-size:14.5px; color:var(--muted);}
+    .meta-grid{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .meta-item{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px;
+    }
+    .meta-item strong{display:block; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;}
+
+    .cs-hero-media{
+      border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid var(--line); background:var(--surface-soft);
+      display:flex; flex-direction:column;
+    }
+    .cs-hero-caption{padding:16px 14px; font-size:12.5px; color:var(--muted);}
+    .cs-hero-caption strong{display:block; color:var(--ink); margin-bottom:4px; font-size:14px;}
+
+    /* KPI Strip */
+    .kpi-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px; margin-top:18px;
+    }
+    .kpi-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:14px 16px;
+    }
+    .kpi-card strong{display:block; font-size:clamp(16px, 2vw, 20px); font-weight:800; color:var(--ink);}
+    .kpi-card span{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+
+    /* Flow Index Pills */
+    .flow-nav{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .flow-chip{
+      font-size:12px; font-weight:600; color:var(--ink);
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      padding:6px 11px; border-radius:999px; transition:0.18s ease;
+    }
+    .flow-chip:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    /* Section Headings */
+    .sec-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:18px; padding-bottom:12px;
+      border-bottom:1px solid var(--line);
+    }
+    .sec-title{margin:0; font-size:clamp(18px, 2.2vw, 22px); font-weight:800; color:var(--ink);}
+    .sec-sub{margin:4px 0 0; font-size:13px; color:var(--muted);}
+
+    /* Content Grids & Cards */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .sub-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:18px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .sub-card h3{margin:0; font-size:15px; font-weight:700; color:var(--ink);}
+    .sub-card p{margin:0; font-size:13.5px; color:var(--muted);}
+    .sub-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .sub-card li{margin-bottom:5px;}
+    .sub-card li:last-child{margin-bottom:0;}
+
+    .creative-badge{
+      display:inline-flex; align-items:center; align-self:flex-start;
+      font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;
+      padding:4px 9px; border-radius:999px; background:#fff; color:var(--ink);
+      border:1px solid var(--line-strong);
+    }
+
+    /* Compact Creative Placeholders (9:16 Reel & 4:5 Insta) */
+    .slot-row{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-top:4px;
+    }
+    .slot-item{
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .slot-reel{
+      width:96px; aspect-ratio:9 / 16;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-insta{
+      width:128px; aspect-ratio:4 / 5;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-caption{
+      font-size:11px; font-weight:600; color:var(--subtle); max-width:128px;
+    }
+
+    .callout{
+      margin-top:14px; padding:14px 16px; border-radius:var(--radius-md);
+      background:#f8fafc; border-left:4px solid var(--accent); border-top:1px solid var(--line);
+      border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+      font-size:13.5px; color:var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto; border:1px solid var(--line);
+      border-radius:var(--radius-md); background:#fff;
+    }
+    table{width:100%; border-collapse:collapse; font-size:13px; text-align:left;}
+    th, td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+    th{background:var(--surface-soft); color:var(--ink); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.4px;}
+    tr:last-child td{border-bottom:none;}
+    tr.total-row td{background:var(--surface-soft); font-weight:800; color:var(--ink);}
+
+    /* Funnel Steps */
+    .funnel-list{
+      display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px;
+    }
+    .funnel-step{
+      background:#fff; border:1px solid var(--line-strong); color:var(--ink);
+      border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700;
+    }
+    .funnel-arrow{font-size:13px; font-weight:800; color:var(--subtle);}
+
+    /* Footer */
+    footer{text-align:center; padding:12px 16px 36px; color:var(--subtle); font-size:13px;}
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    @media (max-width:1024px){
+      nav.desktop-nav a{padding:6px 6px; font-size:11.5px;}
+      .kpi-grid, .grid-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .cs-hero, .grid-2, .grid-3, .kpi-grid, .meta-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#overview">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/index.html#home">Home</a>
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#competencies">Competencies</a>
+        <a href="/index.html#case-studies">Case Studies</a>
+        <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+        <a href="/index.html#performance-analytics">Analytics</a>
+        <a href="/index.html#practice-projects">Practice</a>
+        <a href="/index.html#tools">Tools</a>
+        <a href="/index.html#resume-contact">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/index.html#home">Home / Hero</a>
+    <a href="/index.html#about">About</a>
+    <a href="/index.html#competencies">Core Competencies</a>
+    <a href="/index.html#case-studies">Featured Case Studies</a>
+    <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="/index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="/index.html#practice-projects">Practice Projects</a>
+    <a href="/index.html#tools">Tools &amp; Technologies</a>
+    <a href="/index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero & Overview -->
+    <section id="overview" class="section-box reveal">
+      <div class="top-breadcrumb">
+        <a class="minimal-back" href="/index.html#case-studies">&larr; Portfolio</a>
+        <span class="pill pill-dark">Brand Development &amp; Performance Marketing</span>
+      </div>
+
+      <div class="page-dropdown-wrap" aria-label="Page section dropdown menu">
+        <label for="pageSectionDropdown" class="page-dropdown-label">Case Study Flow:</label>
+        <select id="pageSectionDropdown" class="page-dropdown-select" onchange="if(this.value){ location.hash = this.value; }">
+          <option value="">Browse project flow...</option>
+          <option value="#overview">Overview</option>
+          <option value="#market-research">Market Research</option>
+          <option value="#competitor-analysis">Competitor Analysis</option>
+          <option value="#business-challenge">Business Challenge</option>
+          <option value="#objectives-strategy">Objectives &amp; Marketing Strategy</option>
+          <option value="#execution-creatives">Campaign Execution &amp; Creatives</option>
+          <option value="#performance-results">Performance Results</option>
+          <option value="#business-impact">Business Impact</option>
+          <option value="#insights">Insights &amp; Recommendations</option>
+        </select>
+      </div>
+
+      <div class="cs-hero">
+        <div>
+          <div class="eyebrow">Featured Case Study &bull; Complete Project Flow</div>
+          <h1 class="cs-h1">Poster Paradise</h1>
+          <p class="cs-lead">
+            Brand positioning, category-based creative direction, and initial Meta Ads customer acquisition for a newly onboarded wall posters and home decor brand in Salem[cite: 3, 60, 63, 65, 69].
+          </p>
+
+          <div class="meta-grid reveal-stagger">
+            <div class="meta-item">
+              <strong>Brand &amp; Industry</strong>
+              Poster Paradise &bull; Retail — Wall Posters &amp; Home Decor
+            </div>
+            <div class="meta-item">
+              <strong>Business Model &amp; Location</strong>
+              Online Wall Poster Retail / Direct-to-Customer &bull; Salem, Tamil Nadu
+            </div>
+            <div class="meta-item">
+              <strong>Campaign Period</strong>
+              November 2026 onwards
+            </div>
+            <div class="meta-item">
+              <strong>Channels &amp; Role</strong>
+              Instagram, Facebook &amp; Meta Ads &bull; Performance Marketing &amp; Brand Growth Strategist
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-hero-media">
+          <div class="cs-hero-caption">
+            <strong>Key Proof &amp; Scope</strong>
+            Website, brand positioning, content strategy, campaign planning, completed creative work, and first-week acquisition report (separating completed, ongoing, and planned work)[cite: 60, 69, 71].
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal-stagger">
+        <div class="kpi-card">
+          <strong>106 Customers</strong>
+          <span>Reported First-Week New Customers</span>
+        </div>
+        <div class="kpi-card">
+          <strong>Rs. 423.73</strong>
+          <span>First-Week Advertising Spend</span>
+        </div>
+        <div class="kpi-card">
+          <strong>Rs. 4.00</strong>
+          <span>Calculated Cost per Reported New Customer</span>
+        </div>
+        <div class="kpi-card">
+          <strong>Multiple</strong>
+          <span>Product Categories &amp; Sizes</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>My Role — Performance Marketing &amp; Brand Growth Strategist</h3>
+        <ul>
+          <li>Developed digital marketing and promotional strategies</li>
+          <li>Worked on brand positioning and communication</li>
+          <li>Planned product-focused promotional content</li>
+          <li>Developed advertising creatives and campaign concepts</li>
+          <li>Set up and managed Meta Ads campaigns</li>
+          <li>Monitored advertising expenditure and customer acquisition</li>
+          <li>Analysed campaign performance and customer response</li>
+          <li>Identified opportunities to improve product discovery and purchase conversion</li>
+        </ul>
+      </div>
+
+      <div class="flow-nav" aria-label="Jump to project flow sections">
+        <a class="flow-chip" href="#market-research">Market Research</a>
+        <a class="flow-chip" href="#competitor-analysis">Competitor Analysis</a>
+        <a class="flow-chip" href="#business-challenge">Business Challenge</a>
+        <a class="flow-chip" href="#objectives-strategy">Campaign Objectives</a>
+        <a class="flow-chip" href="#objectives-strategy">Marketing Strategy</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Execution</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Creatives (Static &amp; Dynamic)</a>
+        <a class="flow-chip" href="#performance-results">Performance Results</a>
+        <a class="flow-chip" href="#business-impact">Business Impact</a>
+        <a class="flow-chip" href="#insights">Insights &amp; Recommendations</a>
+      </div>
+    </section>
+
+    <!-- Market Research -->
+    <section id="market-research" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 02 &bull; Market Research</div>
+          <h2 class="sec-title">Wall Poster Market Context, Audience Segments &amp; Buying Journey</h2>
+          <p class="sec-sub">Accessible personalisation across living spaces, customer segments, buying steps, and category opportunities[cite: 60, 61, 62].</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Industry Context &amp; Use Cases</h3>
+          <p>The wall poster market blends home decor, personal expression, entertainment, and lifestyle at accessible price points[cite: 60]. Customers buy posters for bedrooms, study rooms/workspaces, gaming setups, living rooms, personal collections, and gifts for friends or loved ones[cite: 61].</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Target Audience Segments</h3>
+          <ul>
+            <li>Students (16–25): Anime, Marvel, and gaming posters</li>
+            <li>Young adults (18–30): Aesthetic and minimal wall decor</li>
+            <li>Automobile enthusiasts: Bikes and cars posters</li>
+            <li>Movie &amp; superhero fans: Marvel and entertainment posters</li>
+            <li>Couples, spiritual audiences &amp; home decor enthusiasts: Romantic/couple themes, spiritual/god posters, and multi-poster combinations[cite: 61]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Customer Buying Behaviour</h3>
+          <p>Shoppers typically discover poster designs on Instagram, explore categories and collections, compare sizes, ratios, and prices, check print quality and appearance, select a design and size, and place an order[cite: 61].</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Market Opportunities</h3>
+          <p>Opportunities include category-based promotion, interest targeting (anime, Marvel, automobiles), highlighting sizes and prices, room-decoration inspiration, bundle/multi-poster offers, repeat purchases from new collections, and paid plus organic discovery[cite: 62].</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Analysis -->
+    <section id="competitor-analysis" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 03 &bull; Competitor Analysis</div>
+          <h2 class="sec-title">Typical Poster Sellers vs. Poster Paradise Positioning</h2>
+          <p class="sec-sub">Positioning opportunities (note: available project information does not include verified competitor names, pricing, or advertising reports)[cite: 62].</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison Area</th>
+              <th>Typical Poster Sellers</th>
+              <th>Poster Paradise Opportunity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Product categories</td>
+              <td>Limited or specialised collections</td>
+              <td>Multiple categories</td>
+            </tr>
+            <tr>
+              <td>Designs</td>
+              <td>General decorative artwork</td>
+              <td>Anime, Marvel, bikes, cars and more</td>
+            </tr>
+            <tr>
+              <td>Pricing</td>
+              <td>Product-dependent</td>
+              <td>Different price points and sizes</td>
+            </tr>
+            <tr>
+              <td>Content</td>
+              <td>Product images</td>
+              <td>Room-display and product-quality creatives</td>
+            </tr>
+            <tr>
+              <td>Positioning</td>
+              <td>General poster selling</td>
+              <td>Personal expression through wall decor</td>
+            </tr>
+            <tr>
+              <td>Customer experience</td>
+              <td>Individual product discovery</td>
+              <td>Category-based product discovery[cite: 62]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout reveal">
+        Competitive Positioning: Position Poster Paradise where customers find posters matched to their interests, personality, and room aesthetics[cite: 63].
+      </div>
+    </section>
+
+    <!-- Business Challenge -->
+    <section id="business-challenge" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 04 &bull; Business Challenge</div>
+          <h2 class="sec-title">Onboarding Foundation Across Multiple Categories, Sizes &amp; Prices</h2>
+        </div>
+      </div>
+
+      <div class="sub-card reveal">
+        <h3>Key Challenges Identified</h3>
+        <p>As a newly onboarded brand with varied product categories, poster ratios, and price structures, Poster Paradise needed a clear digital foundation so buyers understand available collections, size choices, and value[cite: 63].</p>
+        <ul>
+          <li>Product discovery and category positioning across relevant audiences</li>
+          <li>Product presentation (print quality, colours, and visual appeal) and clear size/price communication</li>
+          <li>Customer acquisition, purchase conversion, and a consistent online brand identity[cite: 63]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Objectives & Marketing Strategy -->
+    <section id="objectives-strategy" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 05 &amp; 06 &bull; Campaign Objectives &amp; Marketing Strategy</div>
+          <h2 class="sec-title">Objectives, Category Focus, Channels &amp; Brand Messaging</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Primary &amp; Secondary Objectives</h3>
+          <ul>
+            <li>Primary: Build awareness in Salem and surrounding areas, acquire new customers via Meta Ads, promote poster categories, drive traffic to the catalogue/ordering destination, improve acquisition efficiency, and generate sales and repeat purchases</li>
+            <li>Secondary: Identify top-performing poster categories and creatives, test sizes and price points, build retargeting pools, and maintain a consistent content/ad strategy[cite: 64]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Category, Product &amp; Channel Strategy</h3>
+          <ul>
+            <li>Categories: Anime Collection, Marvel Collection, Bikes &amp; Cars, and Aesthetic Collection</li>
+            <li>Product &amp; Creative Direction: Communicate dimensions, aspect ratios, pricing, print quality, variations, and multi-poster combinations through room transformations, quality demos, close-ups, wall inspiration, and size/price comparisons</li>
+            <li>Channels: Instagram (discovery/awareness), Facebook (local acquisition), Meta Ads (paid acquisition), Website/Ordering platform (exploration/purchases), and WhatsApp (enquiries/communication)[cite: 65, 66]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout reveal">
+        Brand Communication Directions: &ldquo;Your Walls. Your Story.&rdquo; &bull; &ldquo;One Poster. One Feeling.&rdquo; &bull; &ldquo;Small Size. Big Smiles.&rdquo; &bull; &ldquo;Make Your Walls Speak.&rdquo; &bull; &ldquo;Turn Empty Walls Into Stories.&rdquo;[cite: 66]
+      </div>
+    </section>
+
+    <!-- Execution & Creatives (Static & Dynamic Video Creatives) -->
+    <section id="execution-creatives" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 07 &amp; 08 &bull; Campaign Execution &amp; Campaign Creatives</div>
+          <h2 class="sec-title">Onboarding, Ad Execution, Static Creatives &amp; Dynamic (Video) Creatives</h2>
+          <p class="sec-sub">Structured client onboarding, Meta acquisition campaigns, weekly reporting, and static &amp; dynamic creative formats[cite: 66, 67].</p>
+        </div>
+
+        <div class="inside-section-menu">
+          <select id="creativesSubMenu" class="inside-section-select" aria-label="Creative and execution sub-parts" onchange="if(this.value){ location.hash = this.value; }">
+            <option value="">Sub-parts...</option>
+            <option value="#pp-execution-steps">Onboarding, Ads &amp; Weekly Reporting</option>
+            <option value="#pp-static-creatives">Static Creatives</option>
+            <option value="#pp-dynamic-creatives">Dynamic (Video) Creatives</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="pp-execution-steps" class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Client Onboarding, Meta Campaign &amp; Weekly Reporting</h3>
+        <ul>
+          <li>Onboarding: Mapped product categories, pricing structure, target segments, creative formats, and brand voice[cite: 66]</li>
+          <li>Meta Advertising: Defined local audience, set up Meta Ads, and tracked spend, new customers, campaign results, and cost per acquisition[cite: 67]</li>
+          <li>Weekly Reporting: Compared weekly spend, new customers, results, and CPA to guide subsequent campaigns[cite: 67]</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <!-- Static Creatives -->
+        <div id="pp-static-creatives" class="sub-card">
+          <span class="creative-badge">Static Creatives</span>
+          <h3>Collection Cards, Size/Price Visuals &amp; Room Displays</h3>
+          <p>Static visuals highlighting designs, poster sizes, print quality, and wall-decor concepts for feed and story placements[cite: 65, 67].</p>
+          <ul>
+            <li>Anime, Marvel, bike/car, and spiritual poster showcases across varied sizes and colours[cite: 61, 67]</li>
+            <li>Wall-decoration concepts and size/price comparison layouts[cite: 65, 67]</li>
+          </ul>
+          <div class="slot-row" aria-label="Static creative placeholders">
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 1</div>
+              <span class="slot-caption">Anime / Marvel (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 2</div>
+              <span class="slot-caption">Size &amp; Price (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Story/Reel Static</div>
+              <span class="slot-caption">Wall Concept (9:16)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic (Video) Creatives -->
+        <div id="pp-dynamic-creatives" class="sub-card">
+          <span class="creative-badge">Dynamic (Video) Creatives</span>
+          <h3>Room Transformations, Print Demos &amp; Close-Up Reels</h3>
+          <p>Dynamic video creatives showing room transformations, print finish/quality, and product close-ups to spark discovery[cite: 65, 71].</p>
+          <ul>
+            <li>Room transformation and wall-decor inspiration clips[cite: 65]</li>
+            <li>Close-up videos demonstrating print quality, colours, and finishes[cite: 65, 71]</li>
+          </ul>
+          <div class="slot-row" aria-label="Dynamic video creative placeholders">
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 1</div>
+              <span class="slot-caption">Room Makeover (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 2</div>
+              <span class="slot-caption">Print Demo (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Video Ad Slot</div>
+              <span class="slot-caption">Collection Clip (4:5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Results -->
+    <section id="performance-results" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 09 &bull; Performance Results</div>
+          <h2 class="sec-title">First-Week Acquisition &amp; Testing Benchmark</h2>
+          <p class="sec-sub">Evaluated as an initial customer acquisition and testing phase for a newly onboarded brand[cite: 69].</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (Poster Paradise — First Week)</th>
+              <th>Recorded / Calculated Figure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>New Customers</td>
+              <td>106</td>
+            </tr>
+            <tr>
+              <td>Advertising Spend</td>
+              <td>Rs. 423.73</td>
+            </tr>
+            <tr class="total-row">
+              <td>Reported Customer Acquisition Cost</td>
+              <td>Rs. 4.00 (Rs. 423.73 &divide; 106 &asymp; Rs. 4.00 per reported new customer)[cite: 69]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Business Impact -->
+    <section id="business-impact" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 10 &bull; Business Impact</div>
+          <h2 class="sec-title">Initial Acquisition, Business Opportunities &amp; Key Metrics</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <h3>Initial Customer Acquisition &amp; Opportunities</h3>
+          <p>The first-week report recorded 106 new customers on Rs. 423.73 spend, providing an early benchmark of customer acquisition activity[cite: 69]. Growth opportunities include expanding across Salem, spotting top categories, sizes, and price points, lifting AOV via multi-poster bundles, building repeat orders, and strengthening online brand presence[cite: 70].</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>Business Metrics to Monitor</h3>
+          <ul>
+            <li>Total orders — measures completed purchases</li>
+            <li>Average order value — measures average customer spend</li>
+            <li>Revenue &amp; gross profit — measure actual sales and profitability</li>
+            <li>Repeat customers, category-wise sales &amp; ROAS — track retention, top categories, and ad revenue efficiency[cite: 70]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Recommendations -->
+    <section id="insights" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 11 &bull; Insights &amp; Recommendations</div>
+          <h2 class="sec-title">What Is Working, Improvements, Growth Funnel &amp; Conclusion</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <h3>What Is Working</h3>
+          <ul>
+            <li>Category diversity reaching multiple customer segments</li>
+            <li>Visual product appeal through room displays and demos</li>
+            <li>Multiple poster sizes and prices across budgets, plus the early 106-customer / Rs. 423.73 benchmark[cite: 70, 71]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>What Could Improve</h3>
+          <ul>
+            <li>Purchase tracking by category, poster size/ratio, and print/finish presentation</li>
+            <li>Straightforward website product selection and checkout, retargeting non-buyers, repeat collection promos, and full cost/profitability tracking (product cost, price, delivery, and ad spend)[cite: 71]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Growth Funnel</h3>
+        <div class="funnel-list">
+          <span class="funnel-step">1. Brand Awareness (Instagram Reels, Facebook &amp; Meta Ads)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">2. Category Discovery (Anime, Marvel, Bikes, Cars &amp; More)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">3. Product Consideration (Size, Ratio, Pricing &amp; Print Quality)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">4. Purchase (Product Selection &amp; Order Completion)</span>
+          <span class="funnel-arrow">&rarr;</span>
+          <span class="funnel-step">5. Repeat Purchase (New Designs, Bundles &amp; Retention)[cite: 71]</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal">
+        <h3>Skills Demonstrated &amp; Final Conclusion</h3>
+        <p>Skills demonstrated: Brand Positioning, Performance Marketing, Meta Ads Management, Customer Acquisition, Product Marketing, Creative Strategy, Audience Targeting, Campaign Reporting, and E-Commerce Growth Strategy[cite: 72].</p>
+        <p>Final conclusion: Poster Paradise establishes a digital customer acquisition foundation in Salem (106 reported first-week new customers on Rs. 423.73 spend, Rs. 4.00 calculated per reported customer), progressing toward identifying top categories, improving purchase conversion, raising AOV, and scaling a repeatable growth system[cite: 69, 72].</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Poster Paradise Case Study</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

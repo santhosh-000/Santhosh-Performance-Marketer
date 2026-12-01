@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Santhosh Kumar — Performance Marketer</title>
+  <meta name="description" content="Santhosh Kumar — Performance Marketer with 1.5 years of hands-on experience in Meta Ads, campaign execution, creative strategy, and performance analysis." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#111111;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 16px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.55;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button,input,textarea{font-family:inherit;}
+    img{max-width:100%; height:auto; display:block;}
+
+    /* Scroll Reveal Animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger > *{
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal-stagger.is-visible > *{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.04s;}
+    .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.10s;}
+    .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.16s;}
+    .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.22s;}
+    .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.28s;}
+    .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.34s;}
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal-stagger > *{
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* Header */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+    nav.desktop-nav a{
+      color:#e2e8f0; font-size:12.5px; font-weight:600;
+      padding:6px 9px; border-radius:8px; transition:0.2s ease; white-space:nowrap;
+    }
+    nav.desktop-nav a:hover{color:#fff; background:rgba(255,255,255,0.1);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Main Layout */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 20px) clamp(14px, 3vw, 24px) 48px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.5vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(18px, 3.2vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+      margin-bottom:20px; padding-bottom:14px;
+      border-bottom:1px solid var(--line);
+    }
+    .section-eyebrow{
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; color:var(--subtle); margin-bottom:4px;
+    }
+    .section-title{
+      margin:0; font-size:clamp(18px, 2.2vw, 22px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.2px;
+    }
+    .section-sub{margin:4px 0 0; font-size:clamp(13px, 1.4vw, 13.5px); color:var(--muted);}
+
+    /* Buttons & Pills */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:10px 15px; border-radius:var(--radius-sm);
+      font-size:13px; font-weight:600; cursor:pointer;
+      border:1px solid transparent; transition:0.2s ease; text-align:center;
+    }
+    .btn-primary{background:var(--accent); color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--line-strong);}
+    .btn-secondary:hover{background:var(--surface-soft);}
+    .btn-sm{padding:7px 12px; font-size:12px;}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 11px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(140px, 180px) minmax(0, 1fr);
+      gap:clamp(18px, 3.5vw, 32px);
+      align-items:center;
+    }
+    .avatar-wrap{display:flex; flex-direction:column; align-items:center; gap:10px;}
+    .avatar{
+      width:clamp(120px, 18vw, 156px); height:clamp(120px, 18vw, 156px);
+      border-radius:50%; overflow:hidden;
+      display:grid; place-items:center;
+      background:linear-gradient(145deg,#ffffff,#e2e8f0);
+      border:3px solid #fff;
+      box-shadow:0 10px 26px rgba(18,24,38,0.12);
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover;}
+    .avatar-fallback{font-size:42px; font-weight:800; color:var(--ink);}
+    .status-tag{
+      font-size:11.5px; font-weight:700; color:#0f766e;
+      background:#f0fdfa; border:1px solid #99f6e4;
+      padding:4px 10px; border-radius:999px; white-space:nowrap;
+    }
+
+    .hero-name{margin:0; font-size:clamp(22px, 3vw, 29px); font-weight:800; color:var(--ink); letter-spacing:-0.4px;}
+    .hero-role{margin:4px 0 10px; font-size:13.5px; font-weight:700; color:var(--subtle);}
+    .hero-headline{margin:0 0 10px; font-size:clamp(15.5px, 2vw, 18.5px); font-weight:700; color:var(--ink);}
+    .hero-intro{margin:0 0 18px; font-size:14px; color:var(--muted); max-width:74ch;}
+    .hero-metrics{
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:10px; margin-bottom:20px; max-width:640px;
+    }
+    .stat-mini{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-sm); padding:10px 12px;
+    }
+    .stat-mini strong{display:block; font-size:clamp(14px, 1.7vw, 16px); font-weight:800; color:var(--ink);}
+    .stat-mini span{display:block; font-size:11.5px; color:var(--subtle);}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:10px;}
+
+    /* Grids */
+    .about-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .panel{background:var(--surface-soft); border:1px solid var(--line); border-radius:var(--radius-md); padding:18px;}
+    .panel h3{margin:0 0 8px; font-size:15px; font-weight:700; color:var(--ink);}
+    .panel p{margin:0 0 10px; font-size:13.5px;}
+    .panel p:last-child{margin-bottom:0;}
+    .tag-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+
+    .comp-grid{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px;}
+    .comp-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .comp-card h3{margin:0; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .comp-card ul{margin:0; padding-left:16px; font-size:13px; color:var(--muted);}
+    .comp-card li{margin-bottom:5px;}
+    .comp-card li:last-child{margin-bottom:0;}
+
+    /* Filter & Search */
+    .filter-bar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+    .filter-btn{
+      padding:6px 13px; border-radius:999px; font-size:12px; font-weight:600;
+      background:var(--surface-soft); color:var(--muted); border:1px solid var(--line-strong);
+      cursor:pointer; transition:0.18s ease;
+    }
+    .filter-btn.active, .filter-btn:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    .search-input{
+      width:100%; max-width:300px; padding:9px 13px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:#fff; color:var(--ink); font-size:13px;
+    }
+
+    /* Case Studies */
+    .cs-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .cs-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); overflow:hidden;
+      display:flex; flex-direction:column;
+      transition:transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cs-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+    .cs-media{
+      height:142px; background-size:cover; background-position:center; background-color:#e2e8f0;
+      display:grid; place-items:center;
+    }
+    .cs-media-placeholder{
+      width:100%; height:100%;
+      display:grid; place-items:center; text-align:center; padding:12px;
+      border-bottom:1px dashed var(--line-strong);
+      background:linear-gradient(135deg,#eef2f6,#e2e8f0);
+      color:var(--subtle); font-size:11.5px; font-weight:700; letter-spacing:0.4px;
+    }
+    .cs-body{padding:16px; display:flex; flex-direction:column; gap:10px; flex:1;}
+    .cs-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+    .cs-title{margin:0; font-size:15px; font-weight:700; color:var(--ink);}
+    .cs-cat{font-size:11.5px; font-weight:600; color:var(--subtle); margin-top:2px;}
+    .cs-kpi{
+      background:#fff; border:1px solid var(--line); border-radius:8px;
+      padding:8px 10px; font-size:12px; color:var(--ink); font-weight:600;
+    }
+    .cs-desc{
+      margin:0; font-size:13px; color:var(--muted);
+      max-height:0; overflow:hidden; transition:max-height 0.25s ease;
+    }
+    .cs-desc.open{max-height:320px;}
+    .cs-toggle{
+      display:inline-flex; align-items:center; gap:4px;
+      background:transparent; border:1px solid var(--line); border-radius:7px;
+      padding:5px 9px; font-size:11.5px; font-weight:600; color:var(--ink);
+      cursor:pointer; flex-shrink:0;
+    }
+    .cs-toggle .arrow{
+      display:inline-flex; align-items:center;
+      transition:transform 0.2s ease;
+    }
+    .cs-toggle.is-open .arrow{
+      transform:rotate(180deg);
+    }
+    .cs-footer{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:6px;}
+
+    /* PDFs */
+    .pdf-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .pdf-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .pdf-title{margin:0; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .pdf-desc{margin:0; font-size:13px; color:var(--muted);}
+    .pdf-path{
+      font-size:12px; font-weight:500; color:var(--subtle);
+      background:#fff; border:1px solid var(--line); padding:7px 10px;
+      border-radius:7px; word-break:break-all;
+    }
+    .pdf-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:4px;}
+
+    /* Digital Marketing Knowledge & Technical Frameworks */
+    .practice-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .practice-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .practice-card h3{margin:0; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .practice-card p{margin:0; font-size:13px; color:var(--muted);}
+
+    /* Tools */
+    .tools-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .tool-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; align-items:flex-start; gap:12px;
+    }
+    .tool-badge{
+      width:44px; height:44px; border-radius:11px; flex-shrink:0;
+      background:var(--accent); color:#fff; font-weight:800; font-size:10.5px;
+      display:grid; place-items:center; letter-spacing:0.3px;
+    }
+    .tool-info h3{margin:0 0 5px; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .tool-info p{margin:7px 0 0; font-size:12.5px; color:var(--muted);}
+
+    /* Contact & Resume */
+    .contact-grid{display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 0.95fr); gap:20px; align-items:start;}
+    .form-stack{display:flex; flex-direction:column; gap:12px;}
+    .form-row{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;}
+    .input-dark{
+      width:100%; padding:12px 14px; border-radius:var(--radius-sm);
+      border:1px solid #1e293b; background:#000000; color:#fff; font-size:13.5px;
+    }
+    .input-dark::placeholder{color:#94a3b8;}
+    .contact-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:18px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .contact-card h3{margin:0; font-size:15.5px; font-weight:700; color:var(--ink);}
+    .contact-row-item{
+      font-size:13px; display:flex; justify-content:space-between; align-items:center;
+      gap:10px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px solid var(--line);
+    }
+    .copy-btn{
+      padding:5px 10px; font-size:11.5px; font-weight:600; border-radius:6px;
+      border:1px solid var(--line-strong); background:#fff; color:var(--ink); cursor:pointer; flex-shrink:0;
+    }
+
+    /* Footer */
+    footer{text-align:center; padding:12px 16px 32px; color:var(--subtle); font-size:13px;}
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    /* Modals */
+    .modal-backdrop{
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78);
+      z-index:220; justify-content:center; align-items:center; padding:clamp(8px, 3vw, 20px);
+      overflow:hidden; overscroll-behavior:contain;
+    }
+    .modal-box{
+      background:#fff; width:100%; max-width:940px; height:min(88dvh, 820px);
+      max-height:88dvh; min-height:0;
+      border-radius:14px; overflow:hidden; display:flex; flex-direction:column;
+      box-shadow:0 24px 60px rgba(0,0,0,0.35);
+      overscroll-behavior:contain;
+    }
+    .modal-head{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 16px; background:#000000; color:#fff; font-size:13.5px; font-weight:700;
+      flex-shrink:0;
+    }
+    .pdf-scroll-container{
+      flex:1 1 auto; min-height:0; width:100%;
+      overflow:auto; overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch; touch-action:pan-y pinch-zoom;
+      background:#525659;
+    }
+
+    /* Ad Creatives Scroll Viewer & One-by-One 9:16 Video Scroller */
+    .creatives-scroll-body{
+      flex:1 1 auto; min-height:0; width:100%; overflow-y:auto;
+      overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+      background:#f5f6f8; padding:18px;
+      display:flex; flex-direction:column; gap:20px;
+    }
+    .creatives-subhead{
+      margin:0 0 10px; font-size:14px; font-weight:800; color:var(--ink);
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .reels-one-by-one{
+      display:flex; flex-direction:row; gap:16px;
+      overflow-x:auto; scroll-snap-type:x mandatory;
+      overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+      padding:6px 4px 12px;
+    }
+    .reel-slide{
+      flex:0 0 min(260px, 76vw);
+      scroll-snap-align:center;
+      background:#fff; border:1px solid var(--line-strong);
+      border-radius:14px; padding:12px;
+      display:flex; flex-direction:column; gap:8px;
+      box-shadow:var(--shadow-sm);
+    }
+    .reel-frame-916{
+      width:100%; aspect-ratio:9 / 16;
+      border-radius:10px; overflow:hidden;
+      background:#0f172a; color:#f8fafc;
+      display:grid; place-items:center; text-align:center;
+      border:1.5px dashed rgba(255,255,255,0.28);
+      position:relative;
+    }
+    .reel-frame-916 video{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+    .reel-meta{
+      font-size:12px; font-weight:700; color:var(--ink);
+    }
+    .reel-note{
+      font-size:11.5px; color:var(--subtle);
+    }
+    .static-creatives-list{
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+      gap:14px;
+    }
+    .static-creative-card{
+      background:#fff; border:1px solid var(--line-strong);
+      border-radius:12px; padding:12px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .static-preview-box{
+      width:100%; aspect-ratio:4 / 5;
+      border-radius:8px; border:1.5px dashed var(--line-strong);
+      background:var(--surface-soft); color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:10px;
+      font-size:12px; font-weight:700; overflow:hidden;
+    }
+    .static-preview-box img, .static-preview-box video{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:11px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    @media (max-width:1100px){
+      nav.desktop-nav a{padding:6px 7px; font-size:12px;}
+      .comp-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
+      .cs-grid, .practice-grid, .tools-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+
+    @media (max-width:768px){
+      .hero{grid-template-columns:1fr; text-align:center; gap:18px;}
+      .hero-metrics, .hero-actions{justify-content:center;}
+      .hero-intro{margin-left:auto; margin-right:auto;}
+      .about-grid, .comp-grid, .cs-grid, .pdf-grid, .practice-grid, .tools-grid, .contact-grid, .form-row{
+        grid-template-columns:1fr;
+      }
+      .btn{width:auto;}
+      .hero-actions .btn{flex:1 1 140px;}
+    }
+
+    @media (max-width:420px){
+      .hero-metrics{grid-template-columns:1fr;}
+      .cs-footer .btn, .pdf-actions .btn{flex:1 1 110px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#competencies">Competencies</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#campaign-gallery">Gallery</a>
+        <a href="#performance-analytics">Analytics</a>
+        <a href="#knowledge-frameworks">Frameworks</a>
+        <a href="#tools">Tools</a>
+        <a href="#resume-contact">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#home">Home / Hero</a>
+    <a href="#about">About</a>
+    <a href="#competencies">Core Competencies</a>
+    <a href="#case-studies">Featured Case Studies</a>
+    <a href="#campaign-gallery">Campaign Gallery</a>
+    <a href="#performance-analytics">Performance &amp; Analytics</a>
+    <a href="#knowledge-frameworks">Digital Marketing Knowledge &amp; Technical Frameworks</a>
+    <a href="#tools">Tools &amp; Technologies</a>
+    <a href="#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Home / Hero -->
+    <section id="home" class="section-box hero reveal">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <img id="avatarImg" src="/frontend/stocks/01352616-c10a-41bd-98b1-f72168f2a174.png" alt="Santhosh Kumar">
+          <span class="avatar-fallback" id="avatarFallback">S</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="hero-name">Santhosh Kumar</h1>
+        <div class="hero-role">Performance Marketer</div>
+        <h2 class="hero-headline">Turning Marketing Campaigns into Measurable Business Outcomes</h2>
+        <p class="hero-intro">
+          Performance-focused digital marketer with 1.5 years of hands-on experience in Meta Ads, campaign execution, creative strategy, and performance analysis across restaurant, retail, events, and service-based businesses.
+        </p>
+
+        <div class="hero-metrics reveal-stagger">
+          <div class="stat-mini">
+            <strong>1.5 Years</strong>
+            <span>Hands-on Meta Ads</span>
+          </div>
+          <div class="stat-mini">
+            <strong>5 Brands</strong>
+            <span>Food, Events, Venue &amp; Retail</span>
+          </div>
+          <div class="stat-mini">
+            <strong>Full Funnel</strong>
+            <span>Awareness, Leads &amp; Chat</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#case-studies">Explore Case Studies</a>
+          <a class="btn btn-secondary" href="#resume-contact">Resume &amp; Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">About</div>
+          <h2 class="section-title">Professional Summary &amp; Career Focus</h2>
+          <p class="section-sub">Structured campaign execution, metric analysis, and continuous optimisation tied to business goals.</p>
+        </div>
+        <span class="pill">BCA, 2025</span>
+      </div>
+
+      <div class="about-grid reveal-stagger">
+        <div class="panel">
+          <h3>Experience &amp; Education</h3>
+          <p><strong>Education:</strong> BCA, 2025.</p>
+          <p>Skilled in planning and executing digital marketing campaigns, developing creative approaches, monitoring campaign performance, and analysing key metrics to identify improvement opportunities.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Career Focus &amp; Industry Exposure</h3>
+          <p><strong>Career Focus:</strong> Performance Marketing, Paid Media Strategy, Campaign Optimisation, and Data-Driven Growth.</p>
+          <div class="tag-list">
+            <span class="pill">Retail &amp; Fashion</span>
+            <span class="pill">E-commerce</span>
+            <span class="pill">Food &amp; Beverage</span>
+            <span class="pill">Events &amp; Hospitality</span>
+            <span class="pill">Local Consumer Businesses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section id="competencies" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Core Competencies</div>
+          <h2 class="section-title">Paid Media, Strategy, Research, Analytics &amp; Digital Skills</h2>
+          <p class="section-sub">End-to-end campaign operations from audience research and creative testing to reporting and web integrations.</p>
+        </div>
+      </div>
+
+      <div class="comp-grid reveal-stagger">
+        <div class="comp-card">
+          <h3>Paid Advertising</h3>
+          <ul>
+            <li>Meta Ads campaign setup and execution</li>
+            <li>Campaign objectives and audience targeting</li>
+            <li>Budget allocation and monitoring</li>
+            <li>Campaign optimisation</li>
+          </ul>
+        </div>
+
+        <div class="comp-card">
+          <h3>Strategy &amp; Research</h3>
+          <ul>
+            <li>Digital campaign planning</li>
+            <li>Audience and market research</li>
+            <li>Competitor analysis</li>
+            <li>Creative strategy and ad copywriting</li>
+          </ul>
+        </div>
+
+        <div class="comp-card">
+          <h3>Performance Analysis</h3>
+          <ul>
+            <li>Reach, impressions and engagement analysis</li>
+            <li>Ad spend and cost-per-result tracking</li>
+            <li>Lead generation performance</li>
+            <li>Campaign reporting and insights</li>
+          </ul>
+        </div>
+
+        <div class="comp-card">
+          <h3>Digital &amp; Web</h3>
+          <ul>
+            <li>Website development exposure</li>
+            <li>SEO fundamentals</li>
+            <li>Meta Pixel and marketing integrations</li>
+            <li>Landing page and website optimisation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Case Studies -->
+    <section id="case-studies" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Featured Case Studies</div>
+          <h2 class="section-title">Detailed Projects — Research, Execution &amp; Outcomes</h2>
+          <p class="section-sub">Filter by vertical or expand any card for campaign highlights.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="csFilters">
+        <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+        <button type="button" class="filter-btn" data-filter="food">Food &amp; Beverage</button>
+        <button type="button" class="filter-btn" data-filter="events">Events &amp; Venue</button>
+        <button type="button" class="filter-btn" data-filter="retail">Retail &amp; Decor</button>
+      </div>
+
+      <div class="cs-grid reveal-stagger">
+        <article class="cs-card" data-category="food">
+          <div class="cs-media" style="background-image:url(/frontend/stocks/Banners/MV.jpg);"></div>
+          <div class="cs-body">
+            <div class="cs-top">
+              <div>
+                <h3 class="cs-title">Manjal Virundhu</h3>
+                <div class="cs-cat">Non-Veg Restaurant &bull; Salem</div>
+              </div>
+              <button type="button" class="cs-toggle" data-target="cs1Body" aria-expanded="false">
+                <span>Details</span>
+                <span class="arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="cs-kpi">Spend: ₹4,582.52 &bull; 93,134 ThruPlays &bull; 94 Chats</div>
+            <p class="cs-desc" id="cs1Body">
+              Food videos, local/college targeting, and offer campaigns (₹99, ₹399, Meals, 1+1). POS report (8–13 Oct 2026) logged ₹1,19,240 sales across 253 bills and 465 visits (without order-level ad attribution).
+            </p>
+            <div class="cs-footer">
+              <a class="btn btn-secondary btn-sm" href="/frontend/project1.html">Open Case Study</a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCreativesModal('manjal-virundhu')">Ad Creatives</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-card" data-category="events">
+          <div class="cs-media" style="background-image:url(/frontend/stocks/Banners/Lijoos.jpg);"></div>
+          <div class="cs-body">
+            <div class="cs-top">
+              <div>
+                <h3 class="cs-title">Lijoosh — Town of Memories</h3>
+                <div class="cs-cat">Surprise Party Venue &bull; Salem</div>
+              </div>
+              <button type="button" class="cs-toggle" data-target="cs2Body" aria-expanded="false">
+                <span>Details</span>
+                <span class="arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="cs-kpi">Spend: ₹18,998.11 &bull; 859 Chats &bull; ₹9.97/Booking Lead</div>
+            <p class="cs-desc" id="cs2Body">
+              3-hall surprise celebration space (birthdays, anniversaries, proposals) with coupon offers, Pairo visibility ads, and WhatsApp/lead funnels across 12 documented campaign records.
+            </p>
+            <div class="cs-footer">
+              <a class="btn btn-secondary btn-sm" href="/frontend/project2.html">Open Case Study</a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCreativesModal('lijoosh')">Ad Creatives</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-card" data-category="events">
+          <div class="cs-media" style="background-image:url(/frontend/stocks/Banners/TK.jpg);"></div>
+          <div class="cs-body">
+            <div class="cs-top">
+              <div>
+                <h3 class="cs-title">Thalapathy Kacheri</h3>
+                <div class="cs-cat">Live Sing-Along Event</div>
+              </div>
+              <button type="button" class="cs-toggle" data-target="cs3Body" aria-expanded="false">
+                <span>Details</span>
+                <span class="arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="cs-kpi">₹6,481.65 (5 Records) &bull; 14,007 ThruPlays &bull; ₹0.43 CPC</div>
+            <p class="cs-desc" id="cs3Body">
+              Full-funnel event promotion using video awareness (₹0.07/ThruPlay), traffic to ticketing (427 clicks, 198 LPVs), and local/fan messaging campaigns across Instagram, Facebook, and WhatsApp.
+            </p>
+            <div class="cs-footer">
+              <a class="btn btn-secondary btn-sm" href="/frontend/project3.html">Open Case Study</a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCreativesModal('thalapathy-kacheri')">Ad Creatives</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-card" data-category="retail">
+          <div class="cs-media" style="background-image:url(/frontend/stocks/Banners/Bcode.jpg);"></div>
+          <div class="cs-body">
+            <div class="cs-top">
+              <div>
+                <h3 class="cs-title">Brothers Code Menswear</h3>
+                <div class="cs-cat">Men's Fashion Retail &bull; Salem</div>
+              </div>
+              <button type="button" class="cs-toggle" data-target="cs4Body" aria-expanded="false">
+                <span>Details</span>
+                <span class="arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="cs-kpi">6 Category Campaigns &bull; ₹100–₹200/day Budgets</div>
+            <p class="cs-desc" id="cs4Body">
+              Product-led campaigns across baggy pants, football jerseys, track pants, linen shirts, and Diwali offers with local radius &amp; college targeting and WhatsApp enquiry flows.
+            </p>
+            <div class="cs-footer">
+              <a class="btn btn-secondary btn-sm" href="/frontend/project4.html">Open Case Study</a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCreativesModal('brothers-code')">Ad Creatives</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-card" data-category="retail">
+          <div class="cs-media" style="background-image:url(/frontend/stocks/Banners/PP.jpg);"></div>
+          <div class="cs-body">
+            <div class="cs-top">
+              <div>
+                <h3 class="cs-title">Poster Paradise</h3>
+                <div class="cs-cat">Wall Posters &amp; Decor &bull; Salem</div>
+              </div>
+              <button type="button" class="cs-toggle" data-target="cs5Body" aria-expanded="false">
+                <span>Details</span>
+                <span class="arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="cs-kpi">Week 1: 106 Customers &bull; ₹423.73 Spend (₹4.00 Calc.)</div>
+            <p class="cs-desc" id="cs5Body">
+              Category positioning for Anime, Marvel, Bikes &amp; Cars, and Aesthetic room decor with weekly reporting and conversion tracking milestones.
+            </p>
+            <div class="cs-footer">
+              <a class="btn btn-secondary btn-sm" href="/frontend/project5.html">Open Case Study</a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCreativesModal('poster-paradise')">Ad Creatives</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <!-- Performance & Analytics -->
+    <section id="performance-analytics" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Performance &amp; Analytics</div>
+          <h2 class="section-title">Campaign Charts, Reports, Interpretation &amp;</h2>
+          <p class="section-sub">Project-wise campaign charts, spend/cost metrics, and optimisation notes.</p>
+        </div>
+      </div>
+
+      <div class="pdf-grid reveal-stagger" id="analyticsGrid">
+        <div class="pdf-card" data-search="manjal virundhu analytics chart pos">
+          <h3 class="pdf-title">Manjal Virundhu — Performance &amp; Analytics</h3>
+          <p class="pdf-desc">Campaign charts, spend/ThruPlay/messaging breakdown.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Manjal Virundhu — Performance & Analytics', '/frontend/stocks/pdfs/analytics Charts/MV.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/analytics Charts/MV.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-card" data-search="lijoosh town of memories analytics chart">
+          <h3 class="pdf-title">Lijoosh Town of Memories — Performance &amp; Analytics</h3>
+          <p class="pdf-desc">12-campaign investment chart, lead/coupon metrics.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Lijoosh Town of Memories — Performance & Analytics', '/frontend/stocks/pdfs/analytics Charts/LTM.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/analytics Charts/LTM.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-card" data-search="thalapathy kacheri analytics placement chart">
+          <h3 class="pdf-title">Thalapathy Kacheri — Performance &amp; Analytics</h3>
+          <p class="pdf-desc">ThruPlay,Charts , and placement-wise conversation metrics.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Thalapathy Kacheri — Performance & Analytics', '/frontend/stocks/pdfs/analytics Charts/TK.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/analytics Charts/TK.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-card" data-search="brothers code poster paradise analytics">
+          <h3 class="pdf-title">Brothers Code &amp; Poster Paradise — Analytics</h3>
+          <p class="pdf-desc">Charts, early acquisition benchmarks.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Brothers Code & Poster Paradise — Analytics', '/frontend/stocks/pdfs/analytics Charts/BCodePP.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/analytics Charts/BCodePP.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaign Gallery -->
+    <section id="campaign-gallery" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Campaign Gallery</div>
+          <h2 class="section-title">Project Campaign Creatives &amp; Ad Decks (PDFs)</h2>
+          <p class="section-sub">Each project's campaign creatives and ad previews stored as PDFs.</p>
+        </div>
+      </div>
+
+      <div class="pdf-grid reveal-stagger" id="galleryGrid">
+        <div class="pdf-card" data-search="manjal virundhu restaurant food">
+          <h3 class="pdf-title">Manjal Virundhu — Campaign Gallery</h3>
+          <p class="pdf-desc">Ad set previews, food video angles, and offer creatives.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Manjal Virundhu — Campaign Gallery', '/frontend/stocks/pdfs/gallery/Mv.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/gallery/Mv.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-card" data-search="lijoosh town of memories surprise hall coupon pairo">
+          <h3 class="pdf-title">Lijoosh Town of Memories — Campaign Gallery</h3>
+          <p class="pdf-desc">Celebration hall creatives, coupon campaigns, and Pairo visibility ads.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Lijoosh Town of Memories — Campaign Gallery', '/frontend/stocks/pdfs/gallery/LTM.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/gallery/LTM.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-card" data-search="thalapathy kacheri event concert">
+          <h3 class="pdf-title">Thalapathy Kacheri — Campaign Gallery</h3>
+          <p class="pdf-desc">Event promo creatives, sing-along hooks, and campaign previews.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Thalapathy Kacheri — Campaign Gallery', '/frontend/stocks/pdfs/gallery/TK.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/gallery/TK.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+
+        <div class="pdf-card" data-search="brothers code poster paradise retail fashion decor">
+          <h3 class="pdf-title">Brothers Code &amp; Poster Paradise — Campaign PDFs</h3>
+          <p class="pdf-desc">Menswear product ads and wall poster collection creatives.</p>
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('Brothers Code & Poster Paradise — Campaign Gallery', '/frontend/stocks/pdfs/gallery/Bcode.pdf')">Preview</button>
+            <a class="btn btn-secondary btn-sm" href="/frontend/stocks/pdfs/gallery/Bcode.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Digital Marketing Knowledge & Technical Frameworks -->
+    <section id="knowledge-frameworks" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Digital Marketing Knowledge &amp; Technical Frameworks</div>
+          <h2 class="section-title">Digital Marketing Knowledge &amp; Technical Frameworks</h2>
+          <p class="section-sub">Core frameworks for paid search, analytics measurement, and organic growth strategy.</p>
+        </div>
+      </div>
+
+      <div class="practice-grid reveal-stagger">
+        <div class="practice-card">
+          <div class="cs-top">
+            <div>
+              <h3>Google Ads: Paid Search Advertising &amp; Campaign Management</h3>
+            </div>
+            <button type="button" class="cs-toggle" data-target="fw1Body" aria-expanded="false">
+              <span>Details</span>
+              <span class="arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+          <p class="cs-desc" id="fw1Body">
+            Covers campaign objectives, account structure, keyword intent &amp; match types, bidding strategies, Responsive Search Ads, key metrics (CTR, CPC, CPA, ROAS), and continuous optimisation.
+          </p>
+          <div class="cs-footer">
+            <a class="btn btn-primary btn-sm" href="/frontend/Googleads.html">Explore</a>
+          </div>
+        </div>
+
+        <div class="practice-card">
+          <div class="cs-top">
+            <div>
+              <h3>Google Analytics 4: Data Analytics &amp; Measurement</h3>
+            </div>
+            <button type="button" class="cs-toggle" data-target="fw2Body" aria-expanded="false">
+              <span>Details</span>
+              <span class="arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+          <p class="cs-desc" id="fw2Body">
+            Covers GA4 event-based architecture, acquisition channels, engagement &amp; bounce metrics, event &amp; funnel tracking, UTM parameters, and analytical reporting.
+          </p>
+          <div class="cs-footer">
+            <a class="btn btn-primary btn-sm" href="/frontend/Googleanalytics.html">Explore</a>
+          </div>
+        </div>
+
+        <div class="practice-card">
+          <div class="cs-top">
+            <div>
+              <h3>SEO: Search Engine Optimisation &amp; Organic Growth Strategy</h3>
+            </div>
+            <button type="button" class="cs-toggle" data-target="fw3Body" aria-expanded="false">
+              <span>Details</span>
+              <span class="arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+          <p class="cs-desc" id="fw3Body">
+            Covers crawling, indexing &amp; ranking, keyword mapping, on-page &amp; technical SEO (Core Web Vitals), off-page &amp; local SEO, structured audits, and cross-platform measurement.
+          </p>
+          <div class="cs-footer">
+            <a class="btn btn-primary btn-sm" href="/frontend/seo.html">Explore</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools & Technologies -->
+    <section id="tools" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Tools &amp; Technologies</div>
+          <h2 class="section-title">Platforms &amp; Software with Honest Proficiency Labels</h2>
+          <p class="section-sub">Clear distinction between hands-on daily tools and foundational/practice areas.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid reveal-stagger">
+        <div class="tool-card">
+          <div class="tool-badge">META</div>
+          <div class="tool-info">
+            <h3>Meta Ads Manager</h3>
+            <span class="pill">Hands-on</span>
+            <p>Campaign setup, budgets, targeting, placements, and cost tracking.</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-badge">PIXEL</div>
+          <div class="tool-info">
+            <h3>Meta Pixel &amp; Lead Forms</h3>
+            <span class="pill">Hands-on</span>
+            <p>Lead forms, conversion tracking setup, and audience retargeting.</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-badge">WA</div>
+          <div class="tool-info">
+            <h3>WhatsApp Messaging Flows</h3>
+            <span class="pill">Hands-on</span>
+            <p>Click-to-chat enquiry flows for bookings, offers, and product queries.</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-badge">GA4</div>
+          <div class="tool-info">
+            <h3>Google Analytics (GA4)</h3>
+            <span class="pill">Foundational</span>
+            <p>Website traffic and event measurement practice for upcoming demos.</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-badge">GADS</div>
+          <div class="tool-info">
+            <h3>Google Ads &amp; SEO</h3>
+            <span class="pill">Fundamentals / Planned</span>
+            <p>Core concepts and future growth channel planned alongside Meta Ads.</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-badge">WEB</div>
+          <div class="tool-info">
+            <h3>Web &amp; Video Editing</h3>
+            <span class="pill">Intermediate</span>
+            <p>Landing pages, web fundamentals, and short-form promotional video edits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume & Contact -->
+    <section id="resume-contact" class="section-box reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Resume &amp; Contact</div>
+          <h2 class="section-title">CV, LinkedIn, Email &amp; Phone</h2>
+          <p class="section-sub">Reach out directly on WhatsApp or email, and preview or download the CV.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <form class="form-stack" id="contactForm">
+          <div class="form-row">
+            <input type="text" id="senderName" class="input-dark" placeholder="Your Name" required>
+            <input type="email" id="senderEmail" class="input-dark" placeholder="Your Email" required>
+          </div>
+          <input type="text" id="senderSubject" class="input-dark" placeholder="Subject (e.g., Performance Marketing Role)" required>
+          <textarea id="senderMessage" class="input-dark" rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message via WhatsApp</button>
+        </form>
+
+        <div class="contact-card">
+          <h3>Direct Details &amp; Resume</h3>
+
+          <div class="contact-row-item">
+            <span><strong>Email:</strong> <a href="mailto:santhoshkumarat2004@example.com">santhoshkumarat2004@example.com</a></span>
+            <button type="button" class="copy-btn" onclick="copyValue('santhoshkumarat2004@example.com', this)">Copy</button>
+          </div>
+
+          <div class="contact-row-item">
+            <span><strong>Phone:</strong> <a href="tel:+919080275121">+91 90802 75121</a></span>
+            <button type="button" class="copy-btn" onclick="copyValue('+919080275121', this)">Copy</button>
+          </div>
+
+          <div class="contact-row-item">
+            <span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/santhosh-kumar-50a680312/" target="_blank" rel="noopener noreferrer">linkedin.com/in/santhosh-kumar-50a680312</a></span>
+          </div>
+
+          <div class="hero-actions" style="margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="openResumeBtn">View Resume</button>
+            <a class="btn btn-secondary btn-sm" href="/stocks/SANTHOSH KUMAR'S Resume.pdf" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Performance Marketing Portfolio</div>
+  </footer>
+
+  <!-- Ad Creatives Viewer Modal -->
+  <div class="modal-backdrop" id="creativesModal" role="dialog" aria-modal="true" aria-labelledby="creativesModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="creativesModalTitle">Project Ad Creatives</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeCreativesModal">Close</button>
+      </div>
+      <div class="creatives-scroll-body" id="creativesScrollBody"></div>
+    </div>
+  </div>
+
+  <!-- PDF Modal -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="pdfModalTitle">Document Preview</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="pdfDirectLink" href="" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open PDF</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="closePdfModal">Close</button>
+        </div>
+      </div>
+      <div class="pdf-scroll-container" id="pdfScrollContainer">
+        <iframe id="pdfFrame" src="" title="PDF Preview" style="width:100%; height:100%; min-height:75dvh; border:0; display:block;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="resumeModalTitle">Santhosh Kumar — Resume</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a href="/stocks/SANTHOSH KUMAR'S Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open PDF</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="closeResumeModal">Close</button>
+        </div>
+      </div>
+      <div class="pdf-scroll-container" id="resumeScrollContainer">
+        <iframe src="/stocks/SANTHOSH KUMAR'S Resume.pdf" title="Resume Preview" style="width:100%; height:100%; min-height:75dvh; border:0; display:block;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const avatarImg = document.getElementById('avatarImg');
+    const avatarFallback = document.getElementById('avatarFallback');
+    function syncAvatar() {
+      if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+        avatarImg.style.display = 'block';
+        avatarFallback.style.display = 'none';
+      } else {
+        avatarImg.style.display = 'none';
+        avatarFallback.style.display = 'block';
+      }
+    }
+    avatarImg.addEventListener('load', syncAvatar);
+    avatarImg.addEventListener('error', syncAvatar);
+    syncAvatar();
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const csGrid = document.querySelector('#case-studies .cs-grid');
+    const filterButtons = document.querySelectorAll('#csFilters .filter-btn');
+    const csCards = Array.from(document.querySelectorAll('.cs-card'));
+    csCards.forEach((card, idx) => {
+      card.setAttribute('data-default-order', String(idx));
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const category = btn.getAttribute('data-filter');
+
+        const sorted = [...csCards].sort((a, b) => {
+          const orderA = Number(a.getAttribute('data-default-order'));
+          const orderB = Number(b.getAttribute('data-default-order'));
+          if (category === 'all') return orderA - orderB;
+
+          const matchA = a.getAttribute('data-category') === category ? 0 : 1;
+          const matchB = b.getAttribute('data-category') === category ? 0 : 1;
+          if (matchA !== matchB) return matchA - matchB;
+          return orderA - orderB;
+        });
+
+        sorted.forEach(card => {
+          card.style.display = '';
+          csGrid.appendChild(card);
+        });
+      });
+    });
+
+    document.querySelectorAll('.cs-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        btn.classList.toggle('is-open', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    let scrollLockY = 0;
+    function lockPageScroll() {
+      scrollLockY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+    function unlockPageScroll() {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      window.scrollTo({ top: scrollLockY, left: 0, behavior: 'instant' });
+    }
+
+    const projectCreatives = {
+      'manjal-virundhu': {
+        title: 'Manjal Virundhu — Ad Creatives',
+        reels: [
+          { label: '1. MV Profile Campaign', src: '/frontend/stocks/creatives/MV/M1.mp4', note: '9:16 Video Creative' },
+          { label: '2. 99 Campaign', src: '/frontend/stocks/creatives/MV/M2.mp4', note: '9:16 Video Creative' },
+          { label: '3. 399 offer Campaign', src: '/frontend/stocks/creatives/MV/M3.mp4', note: '9:16 Video Creative' },
+          { label: '4. Meals Offer Campaiaign', src: '/frontend/stocks/creatives/MV/M4.mp4', note: '9:16 Video Creative' },
+          { label: '5. Biryani offfer 11 l 11', src: '/frontend/stocks/creatives/MV/M5.mp4', note: '9:16 Video Creative' }
+        ],
+        statics: [
+          { label: '6.1 + 1 Campaign', src: '/frontend/stocks/creatives/MV/M6.png', note: 'Static Creative' }
+        ]
+      },
+      'lijoosh': {
+        title: 'Lijoosh — Town of Memories — Ad Creatives',
+        reels: [
+          { label: '1. Lijoos SR Campaign', src: '/frontend/stocks/creatives/Lijoos/l1.mp4', note: '9:16 Video Creative' },
+          { label: '2. LIJOOS SR Campaign Copy', src: '/frontend/stocks/creatives/Lijoos/l2.mp4', note: '9:16 Video Creative' },
+          { label: '3. LIJOOS SR Campaign 08.04.2026 Campaign', src: '/frontend/stocks/creatives/Lijoos/l3.mp4', note: '9:16 Video Creative' },
+          { label: '4. Local Salem', src: '/frontend/stocks/creatives/Lijoos/l4.mp4', note: '9:16 Video Creative' },
+          { label: '5. Coupen Campaign', src: '/frontend/stocks/creatives/Lijoos/l5.mp4', note: '9:16 Video Creative' },
+          { label: '6. Booking Leads campaign', src: '/frontend/stocks/creatives/Lijoos/l6.mp4', note: '9:16 Video Creative' },
+          { label: '7. Vibe Leads campaign', src: '/frontend/stocks/creatives/Lijoos/l7.mp4', note: '9:16 Video Creative' },
+          { label: '8. Kids Campaign', src: '/frontend/stocks/creatives/Lijoos/l8.mp4', note: '9:16 Video Creative' },
+          { label: '9. 30 l 10  Campaign', src: '/frontend/stocks/creatives/Lijoos/l9.mp4', note: '9:16 Video Creative' },
+          { label: '10. November campaign', src: '/frontend/stocks/creatives/Lijoos/l10.mp4', note: '9:16 Video Creative' },
+          { label: '11. Eng 5 l 11 campaign', src: '/frontend/stocks/creatives/Lijoos/l11.mp4', note: '9:16 Video Creative' }
+        ],
+        statics: []
+      },
+      'thalapathy-kacheri': {
+        title: 'Thalapathy Kacheri — Ad Creatives',
+        reels: [
+          { label: '2. Thalapathy kacheri lead campaign', src: '/frontend/stocks/creatives/TK/t2.mp4', note: '9:16 Video Creative' },
+          { label: '3. Thalapathy kacheri Traffic campaign', src: '/frontend/stocks/creatives/TK/t3.mp4', note: '9:16 Video Creative' },
+          { label: '4. Thalapathy Campaign', src: '/frontend/stocks/creatives/TK/t4.mp4', note: '9:16 Video Creative' },
+          { label: '5. TK Engagment Campaign', src: '/frontend/stocks/creatives/TK/t5.mp4', note: '9:16 Video Creative' },
+          { label: '6, TK Jamming Engagement', src: '/frontend/stocks/creatives/TK/t6.mp4', note: '9:16 Video Creative' },
+          { label: '7. Tk x LTM Campaign', src: '/frontend/stocks/creatives/TK/t7.mp4', note: '9:16 Video Creative' },
+          { label: '8. Tk x Unherd  Campaign', src: '/frontend/stocks/creatives/TK/t8.mp4', note: '9:16 Video Creative' },
+          { label: '9. Tk Jamming 2 Camp.', src: '/frontend/stocks/creatives/TK/t9.mp4', note: '9:16 Video Creative' }
+        ],
+        statics: [
+          { label: '1. Tk Eng. Campaign', src: '/frontend/stocks/creatives/TK/t1.png', note: 'Static Creative' }
+        ]
+      },
+      'brothers-code': {
+        title: 'Brothers Code Menswear — Ad Creatives',
+        reels: [
+          { label: '1. Baggy Pant Tailored messages campaign 05072026 Campaign', src: '/frontend/stocks/creatives/Bcode/b1.mp4', note: '9:16 Video Creative' },
+          { label: '2. Messi Sales Campaign 12 Jul 2026', src: '/frontend/stocks/creatives/Bcode/b2.mp4', note: '9:16 Video Creative' },
+          { label: '3. Track Pant sales Campaign 2 Aug 2026', src: '/frontend/stocks/creatives/Bcode/b3.mp4', note: '9:16 Video Creative' },
+          { label: '4. Lenin Shirt Sales Campaign 20 sep', src: '/frontend/stocks/creatives/Bcode/b4.mp4', note: '9:16 Video Creative' },
+          { label: '5. Diwali 2026 campaign 5 Nov 2026', src: '/frontend/stocks/creatives/Bcode/b5.mp4', note: '9:16 Video Creative' },
+          { label: '6. Diwali 2 campaign 6 Nov 2026', src: '/frontend/stocks/creatives/Bcode/b6.mp4', note: '9:16 Video Creative' }
+        ],
+        statics: []
+      },
+      'poster-paradise': {
+        title: 'Poster Paradise — Ad Creatives',
+        reels: [
+          { label: 'C1', src: '/frontend/stocks/creatives/Poster Paradise/C1.mp4', note: '9:16 Video Creative' },
+          { label: 'C2', src: '/frontend/stocks/creatives/Poster Paradise/C2.mp4', note: '9:16 Video Creative' },
+          { label: 'C3', src: '/frontend/stocks/creatives/Poster Paradise/C3.mp4', note: '9:16 Video Creative' },
+          { label: 'C4', src: '/frontend/stocks/creatives/Poster Paradise/C4.mp4', note: '9:16 Video Creative' },
+          { label: 'C5', src: '/frontend/stocks/creatives/Poster Paradise/C5.mp4', note: '9:16 Video Creative' },
+          { label: 'C6', src: '/frontend/stocks/creatives/Poster Paradise/C6.mp4', note: '9:16 Video Creative' },
+          { label: 'T1', src: '/frontend/stocks/creatives/Poster Paradise/T1.mp4', note: '9:16 Video Creative' },
+          { label: 'Sak C1', src: '/frontend/stocks/creatives/Poster Paradise/Sak C1.mp4', note: '9:16 Video Creative' }
+        ],
+        statics: []
+      }
+    };
+
+    const creativesModal = document.getElementById('creativesModal');
+    const creativesModalTitle = document.getElementById('creativesModalTitle');
+    const creativesScrollBody = document.getElementById('creativesScrollBody');
+
+    function openCreativesModal(projectKey) {
+      const data = projectCreatives[projectKey];
+      if (!data) return;
+      creativesModalTitle.textContent = data.title;
+
+      const reelsHtml = data.reels.map((r, idx) => `
+        <div class="reel-slide">
+          <div class="reel-frame-916">
+            ${r.src
+              ? `<video src="${r.src}" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:cover; display:block;"></video>`
+              : `<div>
+                   <div>9:16 Video #${idx + 1}</div>
+                   <div style="font-size:10.5px; opacity:0.75; margin-top:4px;">${r.label}</div>
+                 </div>`
+            }
+          </div>
+          <div class="reel-meta">${r.label}</div>
+          <div class="reel-note">${r.note}</div>
+        </div>
+      `).join('');
+
+      const staticsHtml = data.statics.map(s => `
+        <div class="static-creative-card">
+          <div class="static-preview-box">
+            ${s.src
+              ? (s.src.match(/\.(mp4|webm|ogg)$/i)
+                  ? `<video src="${s.src}" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:cover; display:block;"></video>`
+                  : `<img src="${s.src}" alt="${s.label}" style="width:100%; height:100%; object-fit:cover; display:block;">`)
+              : s.label
+            }
+          </div>
+          <div class="reel-meta">${s.label}</div>
+          <div class="reel-note">${s.note}</div>
+        </div>
+      `).join('');
+
+      creativesScrollBody.innerHTML = `
+        <div>
+          <div class="creatives-subhead">
+            <span>9:16 Video Creatives (Scroll one by one &rarr;)</span>
+            <span class="pill">${data.reels.length} Videos</span>
+          </div>
+          <div class="reels-one-by-one" aria-label="9:16 video creatives carousel">
+            ${reelsHtml}
+          </div>
+        </div>
+
+        <div>
+          <div class="creatives-subhead">
+            <span>Static Ad Creatives</span>
+            <span class="pill">${data.statics.length} Creatives</span>
+          </div>
+          <div class="static-creatives-list">
+            ${staticsHtml}
+          </div>
+        </div>
+      `;
+
+      creativesScrollBody.scrollTop = 0;
+      creativesModal.style.display = 'flex';
+      lockPageScroll();
+    }
+
+    function closeCreatives() {
+      if (creativesModal.style.display !== 'flex') return;
+      creativesModal.style.display = 'none';
+      creativesScrollBody.innerHTML = '';
+      unlockPageScroll();
+    }
+
+    document.getElementById('closeCreativesModal').addEventListener('click', closeCreatives);
+    creativesModal.addEventListener('click', e => { if (e.target === creativesModal) closeCreatives(); });
+    creativesModal.addEventListener('wheel', e => { e.stopPropagation(); }, { passive: false });
+
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+    const pdfDirectLink = document.getElementById('pdfDirectLink');
+
+    function openPdfModal(title, url) {
+      pdfModalTitle.textContent = title;
+      pdfDirectLink.href = url;
+      pdfFrame.src = url;
+      pdfModal.style.display = 'flex';
+      lockPageScroll();
+    }
+    function closePdf() {
+      if (pdfModal.style.display !== 'flex') return;
+      pdfModal.style.display = 'none';
+      pdfFrame.src = '';
+      pdfDirectLink.href = '';
+      unlockPageScroll();
+    }
+    document.getElementById('closePdfModal').addEventListener('click', closePdf);
+    pdfModal.addEventListener('click', e => { if (e.target === pdfModal) closePdf(); });
+    pdfModal.addEventListener('wheel', e => { e.stopPropagation(); }, { passive: false });
+
+    const resumeModal = document.getElementById('resumeModal');
+    document.getElementById('openResumeBtn').addEventListener('click', () => {
+      resumeModal.style.display = 'flex';
+      lockPageScroll();
+    });
+    function closeResume() {
+      if (resumeModal.style.display !== 'flex') return;
+      resumeModal.style.display = 'none';
+      unlockPageScroll();
+    }
+    document.getElementById('closeResumeModal').addEventListener('click', closeResume);
+    resumeModal.addEventListener('click', e => { if (e.target === resumeModal) closeResume(); });
+    resumeModal.addEventListener('wheel', e => { e.stopPropagation(); }, { passive: false });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCreatives();
+        closePdf();
+        closeResume();
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function copyValue(text, btn) {
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('senderName').value.trim());
+      const email = encodeURIComponent(document.getElementById('senderEmail').value.trim());
+      const subject = encodeURIComponent(document.getElementById('senderSubject').value.trim());
+      const message = encodeURIComponent(document.getElementById('senderMessage').value.trim());
+      if (!name || !email || !subject || !message) return;
+
+      const text =
+        `Portfolio Inquiry:%0A%0A` +
+        `Name: ${name}%0A` +
+        `Email: ${email}%0A` +
+        `Subject: ${subject}%0A` +
+        `Message: ${message}`;
+      window.open(`https://wa.me/919080275121?text=${text}`, '_blank', 'noopener');
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Thalapathy Kacheri — Case Study | Santhosh Kumar</title>
+  <meta name="description" content="Thalapathy Kacheri Live Sing-Along Event Performance Marketing Case Study by Santhosh Kumar — Research, Strategy, Meta Ads Execution, Performance Results, Impact & Recommendations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --surface:#ffffff;
+      --surface-soft:#f9fafb;
+      --ink:#121826;
+      --muted:#475569;
+      --subtle:#64748b;
+      --line:rgba(18,24,38,0.08);
+      --line-strong:rgba(18,24,38,0.15);
+      --accent:#000000;
+      --accent-hover:#18181b;
+      --shadow-sm:0 4px 16px rgba(18,24,38,0.04);
+      --shadow-md:0 12px 32px rgba(18,24,38,0.07);
+      --radius-lg:18px;
+      --radius-md:12px;
+      --radius-sm:8px;
+      --max-width:1180px;
+      --header-h:68px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after{box-sizing:border-box; min-width:0;}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); overflow-x:clip;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      line-height:1.6;
+      overflow-x:clip;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none; overflow-wrap:anywhere;}
+    button,select{font-family:inherit;}
+    img{max-width:100%; height:auto; display:block;}
+
+    /* Scroll Reveal Animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger > *{
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
+    }
+    .reveal-stagger.is-visible > *{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.04s;}
+    .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.10s;}
+    .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.16s;}
+    .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.22s;}
+    .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.28s;}
+    .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.34s;}
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal-stagger > *{
+        opacity:1 !important;
+        transform:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* Header */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .nav-inner{
+      width:100%; max-width:var(--max-width);
+      padding:8px clamp(14px, 3vw, 24px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+    .brand-icon{
+      width:38px; height:38px; border-radius:10px; overflow:hidden;
+      background:#fff; display:grid; place-items:center; flex-shrink:0;
+    }
+    .brand-icon img{width:100%; height:100%; object-fit:cover;}
+    .brand-name{font-weight:800; font-size:15px; letter-spacing:0.4px; color:#fff; white-space:nowrap;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+    nav.desktop-nav a{
+      color:#e2e8f0; font-size:12px; font-weight:600;
+      padding:6px 8px; border-radius:8px; transition:0.2s ease; white-space:nowrap;
+    }
+    nav.desktop-nav a:hover{color:#fff; background:rgba(255,255,255,0.12);}
+
+    .menu-btn{
+      display:none; width:42px; height:42px; border-radius:9px; flex-shrink:0;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; place-items:center; cursor:pointer; font-size:18px; line-height:1;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer{
+      display:none; position:fixed; top:var(--header-h); left:0; right:0; z-index:170;
+      max-height:calc(100dvh - var(--header-h)); overflow-y:auto;
+      background:#000000; border-bottom:1px solid rgba(255,255,255,0.1);
+      padding:12px 16px 20px; flex-direction:column; gap:4px;
+    }
+    .mobile-drawer.open{display:flex;}
+    .mobile-drawer a{color:#f8fafc; padding:10px 12px; border-radius:8px; font-weight:600; font-size:14px;}
+    .mobile-drawer a:hover{background:rgba(255,255,255,0.08);}
+
+    /* Main Container */
+    .wrap{
+      width:100%; max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(var(--header-h) + 20px) clamp(14px, 3vw, 24px) 52px;
+      display:flex; flex-direction:column;
+      gap:clamp(18px, 2.4vw, 24px);
+    }
+
+    .section-box{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:clamp(18px, 3.2vw, 30px);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .top-breadcrumb{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    .minimal-back{
+      font-size:12.5px; font-weight:600; color:var(--subtle);
+      padding:4px 2px; transition:color 0.18s ease;
+    }
+    .minimal-back:hover{color:var(--ink);}
+
+    /* In-Page Dropdown Menu */
+    .page-dropdown-wrap{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      padding:10px 14px; margin-bottom:18px;
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md);
+    }
+    .page-dropdown-label{
+      font-size:11.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.6px; color:var(--ink);
+    }
+    .page-dropdown-select{
+      padding:7px 12px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:#fff;
+      color:var(--ink); font-size:12.5px; font-weight:600; cursor:pointer;
+      min-width:220px;
+    }
+
+    /* Inside-Section Quick Jump */
+    .inside-section-menu{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .inside-section-select{
+      padding:6px 10px; border-radius:var(--radius-sm);
+      border:1px solid var(--line-strong); background:var(--surface-soft);
+      color:var(--ink); font-size:12px; font-weight:600; cursor:pointer;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:5px 11px; border-radius:999px;
+      font-size:12px; font-weight:600;
+      background:#f1f5f9; color:var(--ink); border:1px solid var(--line);
+    }
+    .pill-dark{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:9px 14px; border-radius:var(--radius-sm);
+      font-size:12.5px; font-weight:600; cursor:pointer;
+      border:1px solid transparent; transition:0.2s ease; text-align:center;
+    }
+    .btn-primary{background:var(--accent); color:#fff;}
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--line-strong);}
+    .btn-secondary:hover{background:var(--surface-soft);}
+    .btn-sm{padding:7px 12px; font-size:12px;}
+
+    /* Hero Banner */
+    .cs-hero{
+      display:grid;
+      grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap:22px; align-items:center;
+    }
+    .eyebrow{
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; color:var(--subtle); margin-bottom:6px;
+    }
+    .cs-h1{
+      margin:0 0 8px; font-size:clamp(24px, 3.2vw, 32px);
+      font-weight:800; color:var(--ink); letter-spacing:-0.4px;
+    }
+    .cs-lead{margin:0 0 16px; font-size:14.5px; color:var(--muted);}
+    .meta-grid{
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .meta-item{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-sm); padding:10px 12px; font-size:12.5px;
+    }
+    .meta-item strong{display:block; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;}
+
+    .cs-hero-media{
+      border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid var(--line); background:var(--surface-soft);
+      display:flex; flex-direction:column;
+    }
+    .cs-hero-media img{width:100%; height:210px; object-fit:cover;}
+    .cs-hero-caption{padding:12px 14px; font-size:12.5px; color:var(--muted);}
+    .cs-hero-caption strong{display:block; color:var(--ink); margin-bottom:2px;}
+
+    /* KPI Strip */
+    .kpi-grid{
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:12px; margin-top:18px;
+    }
+    .kpi-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:14px 16px;
+    }
+    .kpi-card strong{display:block; font-size:clamp(16px, 2vw, 20px); font-weight:800; color:var(--ink);}
+    .kpi-card span{display:block; font-size:12px; color:var(--subtle); margin-top:2px;}
+
+    /* Flow Index Pills */
+    .flow-nav{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .flow-chip{
+      font-size:12px; font-weight:600; color:var(--ink);
+      background:var(--surface-soft); border:1px solid var(--line-strong);
+      padding:6px 11px; border-radius:999px; transition:0.18s ease;
+    }
+    .flow-chip:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+    /* Section Headings */
+    .sec-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:18px; padding-bottom:12px;
+      border-bottom:1px solid var(--line);
+    }
+    .sec-title{margin:0; font-size:clamp(18px, 2.2vw, 22px); font-weight:800; color:var(--ink);}
+    .sec-sub{margin:4px 0 0; font-size:13px; color:var(--muted);}
+
+    /* Content Grids & Cards */
+    .grid-2{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px;}
+    .sub-card{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:18px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .sub-card h3{margin:0; font-size:15px; font-weight:700; color:var(--ink);}
+    .sub-card p{margin:0; font-size:13.5px; color:var(--muted);}
+    .sub-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--muted);}
+    .sub-card li{margin-bottom:5px;}
+    .sub-card li:last-child{margin-bottom:0;}
+
+    .creative-badge{
+      display:inline-flex; align-items:center; align-self:flex-start;
+      font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;
+      padding:4px 9px; border-radius:999px; background:#fff; color:var(--ink);
+      border:1px solid var(--line-strong);
+    }
+
+    /* Compact Creative Placeholders (9:16 Reel & 4:5 Insta) */
+    .slot-row{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-top:4px;
+    }
+    .slot-item{
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .slot-reel{
+      width:96px; aspect-ratio:9 / 16;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-insta{
+      width:128px; aspect-ratio:4 / 5;
+      border-radius:10px; border:1.5px dashed var(--line-strong);
+      background:#ffffff; color:var(--subtle);
+      display:grid; place-items:center; text-align:center; padding:6px;
+      font-size:10.5px; font-weight:700; line-height:1.25;
+    }
+    .slot-caption{
+      font-size:11px; font-weight:600; color:var(--subtle); max-width:128px;
+    }
+
+    .callout{
+      margin-top:14px; padding:14px 16px; border-radius:var(--radius-md);
+      background:#f8fafc; border-left:4px solid var(--accent); border-top:1px solid var(--line);
+      border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+      font-size:13.5px; color:var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap{
+      width:100%; overflow-x:auto; border:1px solid var(--line);
+      border-radius:var(--radius-md); background:#fff;
+    }
+    table{width:100%; border-collapse:collapse; font-size:13px; text-align:left;}
+    th, td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+    th{background:var(--surface-soft); color:var(--ink); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.4px;}
+    tr:last-child td{border-bottom:none;}
+    tr.total-row td{background:var(--surface-soft); font-weight:800; color:var(--ink);}
+
+    /* PDF Assets */
+    .pdf-box{
+      background:var(--surface-soft); border:1px solid var(--line);
+      border-radius:var(--radius-md); padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .pdf-box h3{margin:0; font-size:14.5px; font-weight:700; color:var(--ink);}
+    .pdf-path{
+      font-size:12px; color:var(--subtle); background:#fff;
+      border:1px solid var(--line); padding:7px 10px; border-radius:7px; word-break:break-all;
+    }
+    .btn-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;}
+
+    /* Footer */
+    footer{text-align:center; padding:12px 16px 36px; color:var(--subtle); font-size:13px;}
+    .top-link{display:inline-block; margin-bottom:8px; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 8px;}
+
+    /* Modal */
+    .modal-backdrop{
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78);
+      z-index:220; justify-content:center; align-items:center; padding:clamp(8px, 3vw, 20px);
+    }
+    .modal-box{
+      background:#fff; width:100%; max-width:960px; height:min(88dvh, 820px);
+      border-radius:14px; overflow:hidden; display:flex; flex-direction:column;
+      box-shadow:0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-head{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 16px; background:#000000; color:#fff; font-size:13.5px; font-weight:700;
+    }
+
+    @media (max-width:1024px){
+      nav.desktop-nav a{padding:6px 6px; font-size:11.5px;}
+      .kpi-grid, .grid-3{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width:860px){
+      nav.desktop-nav{display:none;}
+      .menu-btn{display:grid;}
+    }
+    @media (max-width:768px){
+      .cs-hero, .grid-2, .grid-3, .kpi-grid, .meta-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#overview">
+        <div class="brand-icon">
+          <img src="/frontend/stocks/Untitled design (1).jpg" alt="SAN K Logo">
+        </div>
+        <span class="brand-name">SAN K</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/index.html#home">Home</a>
+        <a href="/index.html#about">About</a>
+        <a href="/index.html#competencies">Competencies</a>
+        <a href="/index.html#case-studies">Case Studies</a>
+        <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+        <a href="/index.html#performance-analytics">Analytics</a>
+        <a href="/index.html#practice-projects">Practice</a>
+        <a href="/index.html#tools">Tools</a>
+        <a href="/index.html#resume-contact">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/index.html#home">Home / Hero</a>
+    <a href="/index.html#about">About</a>
+    <a href="/index.html#competencies">Core Competencies</a>
+    <a href="/index.html#case-studies">Featured Case Studies</a>
+    <a href="/index.html#campaign-gallery">Campaign Gallery</a>
+    <a href="/index.html#performance-analytics">Performance &amp; Analytics</a>
+    <a href="/index.html#practice-projects">Practice Projects</a>
+    <a href="/index.html#tools">Tools &amp; Technologies</a>
+    <a href="/index.html#resume-contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero & Overview -->
+    <section id="overview" class="section-box reveal">
+      <div class="top-breadcrumb">
+        <a class="minimal-back" href="/index.html#case-studies">&larr; Portfolio</a>
+        <span class="pill pill-dark">Event Marketing &amp; Booking Generation</span>
+      </div>
+
+      <div class="page-dropdown-wrap" aria-label="Page section dropdown menu">
+        <label for="pageSectionDropdown" class="page-dropdown-label">Case Study Flow:</label>
+        <select id="pageSectionDropdown" class="page-dropdown-select" onchange="if(this.value){ location.hash = this.value; }">
+          <option value="">Browse project flow...</option>
+          <option value="#overview">Overview</option>
+          <option value="#market-research">Market Research</option>
+          <option value="#competitor-analysis">Competitor Analysis</option>
+          <option value="#business-challenge">Business Challenge</option>
+          <option value="#objectives-strategy">Objectives &amp; Marketing Strategy</option>
+          <option value="#execution-creatives">Campaign Execution &amp; Creatives</option>
+          <option value="#performance-results">Performance Results</option>
+          <option value="#business-impact">Business Impact</option>
+          <option value="#insights">Insights &amp; Recommendations</option>
+        </select>
+      </div>
+
+      <div class="cs-hero">
+        <div>
+          <div class="eyebrow">Featured Case Study &bull; Complete Project Flow</div>
+          <h1 class="cs-h1">Thalapathy Kacheri</h1>
+          <p class="cs-lead">
+            Full-funnel Meta Ads promotion for an audience-participation live sing-along music event, spanning video awareness, ticketing traffic, and Instagram/Facebook/WhatsApp lead &amp; messaging campaigns across Salem and surrounding areas[cite: 3, 29, 32, 33, 34].
+          </p>
+
+          <div class="meta-grid reveal-stagger">
+            <div class="meta-item">
+              <strong>Project &amp; Industry</strong>
+              Thalapathy Kacheri &bull; Entertainment — Live Music &amp; Events[cite: 29]
+            </div>
+            <div class="meta-item">
+              <strong>Business Model &amp; Event Type</strong>
+              Sing-Along Event &bull; Audience Participation Music Event[cite: 29]
+            </div>
+            <div class="meta-item">
+              <strong>Location &amp; Campaign Period</strong>
+              Salem, Tamil Nadu (10–17 Oct 2026 documented launches; event location/dates as per event schedule)[cite: 29, 33, 35]
+            </div>
+            <div class="meta-item">
+              <strong>Channels &amp; Role</strong>
+              Instagram, Facebook &amp; WhatsApp (Meta Ads) &bull; Performance Marketing &amp; Event Content Execution[cite: 29, 34]
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-hero-media">
+          <img src="/stocks/p2.jpg" alt="Thalapathy Kacheri Case Study Preview">
+          <div class="cs-hero-caption">
+            <strong>Key Proof &amp; Documentation</strong>
+            Promotional strategy, event video &amp; static creatives, full-funnel Meta Ads execution, and campaign result records[cite: 29, 34, 37, 43].
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal-stagger">
+        <div class="kpi-card">
+          <strong>₹6,481.65</strong>
+          <span>Spend Across 5 Documented Result Records[cite: 37, 39, 43]</span>
+        </div>
+        <div class="kpi-card">
+          <strong>14,007</strong>
+          <span>ThruPlays (@ ₹0.07 Cost per ThruPlay)[cite: 37, 39, 43]</span>
+        </div>
+        <div class="kpi-card">
+          <strong>427 / 198</strong>
+          <span>Link Clicks (@ ₹0.43 CPC) &amp; 198 Landing-Page Views[cite: 37, 39, 43]</span>
+        </div>
+        <div class="kpi-card">
+          <strong>194 Chats</strong>
+          <span>Messaging Conversations Across 3 Detailed Records[cite: 38, 40, 43]</span>
+        </div>
+      </div>
+
+      <div class="sub-card reveal" style="margin-top:16px;">
+        <h3>My Role — Performance Marketing &amp; Event Content Execution</h3>
+        <ul>
+          <li>Developed event promotional campaign strategies</li>
+          <li>Planned and produced event-focused promotional videos</li>
+          <li>Created engaging creatives to build excitement around the sing-along experience</li>
+          <li>Handled video shooting and editing</li>
+          <li>Set up and executed Meta Ads campaigns</li>
+          <li>Monitored campaign performance and analysed advertising metrics</li>
+          <li>Promoted the event to relevant music-loving audiences and evaluated results for optimisation[cite: 29]</li>
+        </ul>
+      </div>
+
+      <div class="flow-nav" aria-label="Jump to project flow sections">
+        <a class="flow-chip" href="#market-research">Market Research</a>
+        <a class="flow-chip" href="#competitor-analysis">Competitor Analysis</a>
+        <a class="flow-chip" href="#business-challenge">Business Challenge</a>
+        <a class="flow-chip" href="#objectives-strategy">Campaign Objectives</a>
+        <a class="flow-chip" href="#objectives-strategy">Marketing Strategy</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Execution</a>
+        <a class="flow-chip" href="#execution-creatives">Campaign Creatives (Static &amp; Dynamic)</a>
+        <a class="flow-chip" href="#performance-results">Performance Results</a>
+        <a class="flow-chip" href="#business-impact">Business Impact</a>
+        <a class="flow-chip" href="#insights">Insights &amp; Recommendations</a>
+      </div>
+    </section>
+
+    <!-- Market Research -->
+    <section id="market-research" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 02 &bull; Market Research</div>
+          <h2 class="sec-title">Live Music &amp; Sing-Along Event Context, Audiences &amp; Opportunities</h2>
+          <p class="sec-sub">Event dynamics, relevant audience segments, platform observations, and growth opportunities[cite: 29, 30].</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>1. Industry Context</h3>
+          <ul>
+            <li>Live music and fan-based entertainment events depend on artist/music interest, emotional atmosphere, and shared social participation[cite: 29]</li>
+            <li>A sing-along event adds participatory energy where audiences actively join the experience rather than only watching from the sidelines[cite: 29]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>2. Target Audience Segments</h3>
+          <ul>
+            <li><strong>Thalapathy Fans:</strong> Artist-related music and fan experiences[cite: 30]</li>
+            <li><strong>Tamil Music Lovers:</strong> Popular Tamil songs and live music[cite: 30]</li>
+            <li><strong>College Students &amp; Young Adults:</strong> Group entertainment, affordable tickets, and social outings[cite: 30]</li>
+            <li><strong>Local Families &amp; Friends:</strong> Shared entertainment experiences[cite: 30]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>3. Audience &amp; Placement Behaviour (Platform Data)</h3>
+          <ul>
+            <li>18–34 age groups showed meaningful activity in the early messaging campaign, with 25–34 contributing strongly to the 14 October messaging campaign[cite: 30]</li>
+            <li>Instagram drove significant delivery and engagement, while Facebook and WhatsApp placements also contributed to interactions[cite: 30]</li>
+            <li>Platform delivery observations reflect ad performance rather than an independent market survey[cite: 30]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>4. Market Opportunities</h3>
+          <ul>
+            <li>Build a local fan community around the event using short-form music videos[cite: 30]</li>
+            <li>Use affordable student ticket offers and encourage group bookings[cite: 30]</li>
+            <li>Retarget video viewers and ticketing-page visitors[cite: 30]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitor Analysis -->
+    <section id="competitor-analysis" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 03 &bull; Competitor Analysis</div>
+          <h2 class="sec-title">Conventional Live Concert vs. Sing-Along Positioning Framework</h2>
+          <p class="sec-sub">Strategic positioning comparison (note: supplied documents do not include verified competitor ad accounts, pricing audits, or competitor names)[cite: 31].</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison Area</th>
+              <th>Conventional Live Concert</th>
+              <th>Thalapathy Kacheri Opportunity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Positioning</strong></td>
+              <td>Live music performance</td>
+              <td>Audience-participation sing-along</td>
+            </tr>
+            <tr>
+              <td><strong>Pricing</strong></td>
+              <td>Event-specific ticket pricing</td>
+              <td>Student and group offers</td>
+            </tr>
+            <tr>
+              <td><strong>Content Themes</strong></td>
+              <td>Artist performances and stage visuals</td>
+              <td>Fan energy, music, and crowd participation</td>
+            </tr>
+            <tr>
+              <td><strong>Ad Messaging</strong></td>
+              <td>Book your concert tickets</td>
+              <td>Be part of the music experience</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Experience</strong></td>
+              <td>Watch and enjoy performances</td>
+              <td>Sing along and participate[cite: 31]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout reveal">
+        <strong>Competitive Positioning Statement:</strong> &ldquo;Not just a Sing Along. A place where fans become part of the music.&rdquo;[cite: 31]
+      </div>
+    </section>
+
+    <!-- Business Challenge -->
+    <section id="business-challenge" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 04 &bull; Business Challenge</div>
+          <h2 class="sec-title">Turning Fan Interest into Measurable Booking Intent</h2>
+        </div>
+      </div>
+
+      <div class="grid-3 reveal-stagger">
+        <div class="sub-card">
+          <h3>Awareness (TOFU)</h3>
+          <p>Make the sing-along event visible to relevant local music and fan audiences[cite: 31, 32].</p>
+        </div>
+        <div class="sub-card">
+          <h3>Consideration (MOFU)</h3>
+          <p>Spark excitement through videos, creatives, and event details so viewers don&rsquo;t drop off before exploring tickets[cite: 31, 32].</p>
+        </div>
+        <div class="sub-card">
+          <h3>Conversion (BOFU)</h3>
+          <p>Move interested audiences from watching or enquiring toward booking-page visits, WhatsApp enquiries, and ticket purchases[cite: 31, 32].</p>
+        </div>
+      </div>
+
+      <div class="callout reveal">
+        <strong>Core Challenge &amp; Opportunity:</strong> Convert local fan interest into actual ticket bookings by establishing a clear, measurable path from initial awareness to booking intent[cite: 31].
+      </div>
+    </section>
+
+    <!-- Objectives & Marketing Strategy -->
+    <section id="objectives-strategy" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 05 &amp; 06 &bull; Campaign Objectives &amp; Marketing Strategy</div>
+          <h2 class="sec-title">Funnel Objectives, Targeting, Creative Direction &amp; Channel Plan</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Full-Funnel Campaign Objectives</h3>
+          <ul>
+            <li><strong>TOFU — Video Views &amp; Engagement:</strong> Build event awareness, drive video views, and build custom audiences of engaged viewers[cite: 32]</li>
+            <li><strong>MOFU — Traffic &amp; Landing Page Views:</strong> Drive ticketing-website traffic, share event details, and identify booking interest[cite: 32]</li>
+            <li><strong>BOFU — Leads &amp; Messaging:</strong> Generate direct WhatsApp enquiries, promote ticket offers, and encourage purchases/registrations[cite: 32]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Audience &amp; Targeting Strategy</h3>
+          <ul>
+            <li><strong>Primary Location &amp; Radius:</strong> Salem, Tamil Nadu across 15–25 km depending on campaign (e.g., 20 km on 10 Oct; ~17 km on 13 &amp; 17 Oct; Salem local areas on 14 Oct)[cite: 33]</li>
+            <li><strong>Demographics &amp; Interests:</strong> Primarily ages 18–55 (all genders), targeting Tamil cinema, regional fan bases, and artist communities with Meta Advantage audience expansion[cite: 33]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Creative &amp; Messaging Direction</h3>
+          <ul>
+            <li>High-energy promotional videos, sing-along and crowd-experience footage, and event posters/graphics[cite: 33]</li>
+            <li>Ticket-price, student-offer (including ₹99 student offer previews), and group-ticket creatives with clear date, venue, and booking info[cite: 33, 40]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Channel &amp; Full-Funnel Architecture</h3>
+          <ul>
+            <li><strong>Channels:</strong> Instagram Reels (discovery/engagement), Instagram &amp; Facebook Feeds (offers/reach/enquiries), WhatsApp (direct enquiries), and Ticketing Website (booking journey)[cite: 34]</li>
+            <li><strong>4-Stage Funnel:</strong> Stage 1 Video Awareness (ThruPlays &rarr; Custom Audiences) &rarr; Stage 2 Traffic (Ticketing Page &rarr; LPVs) &rarr; Stage 3 Lead Gen (WhatsApp Enquiries &rarr; Booking Intent) &rarr; Stage 4 Retargeting &amp; Conversion[cite: 34]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Execution & Creatives (Static & Dynamic Video Creatives) -->
+    <section id="execution-creatives" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Steps 07 &amp; 08 &bull; Campaign Execution &amp; Campaign Creatives</div>
+          <h2 class="sec-title">Campaign Rollout, Budgets, Static Creatives &amp; Dynamic (Video) Creatives</h2>
+          <p class="sec-sub">Campaign launches between 10 and 17 October 2026 alongside static event/offer visuals and dynamic sing-along video creatives[cite: 35, 36].</p>
+        </div>
+
+        <div class="inside-section-menu">
+          <select id="creativesSubMenu" class="inside-section-select" aria-label="Creative and execution sub-parts" onchange="if(this.value){ location.hash = this.value; }">
+            <option value="">Sub-parts...</option>
+            <option value="#tk-execution-log">Campaign Timeline &amp; Budgets</option>
+            <option value="#tk-static-creatives">Static Creatives</option>
+            <option value="#tk-dynamic-creatives">Dynamic (Video) Creatives</option>
+            <option value="#tk-tracking-note">Tracking &amp; Optimisation</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tk-execution-log" class="sub-card reveal" style="margin-bottom:16px;">
+        <h3>Documented Campaign Launches &amp; Configured Daily Budgets (10–17 Oct 2026)</h3>
+        <ul>
+          <li><strong>10 Oct 2026:</strong> TK Engagement (Engagement / Messaging)[cite: 35]</li>
+          <li><strong>13 Oct 2026:</strong> Thalapathy Kacheri Lead (Leads) &amp; Thalapathy Kacheri Traffic (Traffic)[cite: 35]</li>
+          <li><strong>14 Oct 2026:</strong> Thalapathy Campaign (Engagement / Messaging), TK Engagement (ThruPlay views), &amp; TK Jamming Engagement (ThruPlay views)[cite: 35]</li>
+          <li><strong>16 Oct 2026:</strong> TK x LTM (Leads) &amp; TK x Unherd (Leads)[cite: 35]</li>
+          <li><strong>17 Oct 2026:</strong> TK Jamming 2 (Leads)[cite: 35]</li>
+          <li><strong>Configured Daily Budgets:</strong> ₹400/day for initial engagement &amp; traffic campaigns, ₹800/day for lead campaigns, and ₹1,000/day for TK Jamming 2 lead campaign (configured daily budgets, distinct from actual spend)[cite: 35, 36]</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <!-- Static Creatives -->
+        <div id="tk-static-creatives" class="sub-card">
+          <span class="creative-badge">Static Creatives</span>
+          <h3>Event Posters, Offer Cards &amp; Ticket Creatives</h3>
+          <p>Static promotional graphics designed to communicate event details, ticket/student/group offers, and direct booking/enquiry prompts across feeds and stories[cite: 33, 34, 40].</p>
+          <ul>
+            <li><strong>Event &amp; Lineup Posters:</strong> Key sing-along event details, venue/date info, and fan-participation prompts[cite: 31, 33]</li>
+            <li><strong>Student &amp; Group Offer Cards:</strong> Visual promo cards highlighting student ticket pricing (including ₹99 student offer previews) and group offers[cite: 33, 40]</li>
+            <li><strong>Ticketing &amp; WhatsApp CTAs:</strong> Clear calls to action directing fans to the ticketing page or WhatsApp chat[cite: 31, 34]</li>
+          </ul>
+          <div class="slot-row" aria-label="Static creative placeholders">
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 1</div>
+              <span class="slot-caption">Event Poster (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Static Slot 2</div>
+              <span class="slot-caption">Student Offer (4:5)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Story/Reel Static</div>
+              <span class="slot-caption">Ticket Card (9:16)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic (Video) Creatives -->
+        <div id="tk-dynamic-creatives" class="sub-card">
+          <span class="creative-badge">Dynamic (Video) Creatives</span>
+          <h3>Sing-Along Promos, Crowd Energy Reels &amp; Motion Hooks</h3>
+          <p>Dynamic video assets shot and edited to capture sing-along energy, Tamil music appeal, and crowd participation for high ThruPlays and custom audience retargeting[cite: 29, 32, 33, 35].</p>
+          <ul>
+            <li><strong>High-Energy Sing-Along Videos:</strong> Dynamic music and crowd-participation clips building anticipation for the live experience[cite: 29, 33]</li>
+            <li><strong>Awareness &amp; Retargeting Hooks:</strong> Video-view creatives feeding custom retargeting audiences alongside urgency-led ticket promos[cite: 32, 34, 35]</li>
+            <li><strong>Cross-Placement Reels:</strong> Vertical motion edits tailored to Instagram Reels and social discovery[cite: 33, 34]</li>
+          </ul>
+          <div class="slot-row" aria-label="Dynamic video creative placeholders">
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 1</div>
+              <span class="slot-caption">Sing-Along Reel (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-reel">9:16<br>Reel Video 2</div>
+              <span class="slot-caption">Crowd Hook (9:16)</span>
+            </div>
+            <div class="slot-item">
+              <div class="slot-insta">4:5<br>Video Ad Slot</div>
+              <span class="slot-caption">Event Video (4:5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tk-tracking-note" class="sub-card reveal">
+        <h3>Monitoring, Retargeting &amp; Conversion Tracking</h3>
+        <ul>
+          <li><strong>Metrics Monitored:</strong> Cost per ThruPlay, cost per link click, cost per landing-page view, cost per messaging conversation, age/gender breakdowns, and platform/placement performance[cite: 35]</li>
+          <li><strong>Retargeting &amp; Pixel Note:</strong> Custom audiences built from video viewers and ticketing-page visitors for urgency retargeting; Meta Pixel Purchase / Complete Registration tracking on the ticketing backend was proposed to tie clicks and chats directly to completed ticket purchases[cite: 35, 36]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Performance Results -->
+    <section id="performance-results" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 09 &bull; Performance Results</div>
+          <h2 class="sec-title">Campaign Objective Results, Messaging Records &amp; Placement Breakdown</h2>
+          <p class="sec-sub">Combined spend of Rs. 6,481.65 across five individually documented result records (Rs. 4,224.56 initial testing summary + Rs. 2,257.09 additional detailed result charts; a subtotal of documented records, not a verified lifetime total across every previewed campaign)[cite: 37, 39].</p>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign / Record</th>
+              <th>Actual Spend</th>
+              <th>Results</th>
+              <th>Cost per Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Video Views (Initial Summary)</strong></td>
+              <td>Rs. 991.50</td>
+              <td>14,007 ThruPlays</td>
+              <td>Rs. 0.07</td>
+            </tr>
+            <tr>
+              <td><strong>Traffic (Initial Summary)</strong></td>
+              <td>Rs. 182.94</td>
+              <td>427 link clicks &bull; 198 landing-page views</td>
+              <td>Rs. 0.43 CPC &bull; Rs. 0.92 / LPV</td>
+            </tr>
+            <tr>
+              <td><strong>Lead Gen / Messaging (Initial Summary)</strong></td>
+              <td>Rs. 3,050.12</td>
+              <td>102 conversations (detailed chart primary record; summary PDF noted 103 @ Rs. 29.61)</td>
+              <td>Rs. 29.90</td>
+            </tr>
+            <tr>
+              <td><strong>10 October — TK Engagement</strong></td>
+              <td>Rs. 916.84</td>
+              <td>16 messaging conversations</td>
+              <td>Rs. 57.30</td>
+            </tr>
+            <tr>
+              <td><strong>14 October — Thalapathy Campaign</strong></td>
+              <td>Rs. 1,340.25</td>
+              <td>76 messaging conversations</td>
+              <td>Rs. 17.63</td>
+            </tr>
+            <tr class="total-row">
+              <td>Subtotal (5 Documented Result Records)</td>
+              <td>Rs. 6,481.65</td>
+              <td>14,007 ThruPlays &bull; 427 Clicks &bull; 198 LPVs &bull; 194 Chats (3 messaging records)</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Placement (13–17 Oct Lead Campaign)</th>
+              <th>Reach</th>
+              <th>Impressions</th>
+              <th>Conversations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Instagram</strong></td>
+              <td>27,717</td>
+              <td>48,717</td>
+              <td>78</td>
+            </tr>
+            <tr>
+              <td><strong>Facebook</strong></td>
+              <td>3,776</td>
+              <td>5,606</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp</strong></td>
+              <td>19,996</td>
+              <td>19,996</td>
+              <td>5</td>
+            </tr>
+            <tr class="total-row">
+              <td>Lead Campaign Breakdown Total</td>
+              <td>—</td>
+              <td>—</td>
+              <td>102</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Business Impact -->
+    <section id="business-impact" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 10 &bull; Business Impact</div>
+          <h2 class="sec-title">Customer Acquisition, Ticket Hooks &amp; Evidence Boundaries</h2>
+          <p class="sec-sub">Multi-channel interest signals, ticket acquisition hooks, and revenue verification boundaries[cite: 39, 40].</p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <div class="sub-card">
+          <h3>Recorded Customer Actions &amp; Ticket Hooks</h3>
+          <ul>
+            <li><strong>Messaging Conversations:</strong> 102 (13 Oct lead campaign), 16 (10 Oct campaign), and 76 (14 Oct campaign) — campaign-specific counts rather than unique individuals[cite: 40]</li>
+            <li><strong>Web &amp; Video Actions:</strong> 427 traffic link clicks, 198 landing-page views, and 14,007 video ThruPlays[cite: 40]</li>
+            <li><strong>Ticket Acquisition Approaches:</strong> Direct WhatsApp enquiries, ticketing website traffic, student ticket offers (₹99 preview), group ticket offers, event/booking reminders, and retargeting[cite: 40]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>Business Impact Assessment</h3>
+          <p>The campaigns generated measurable awareness, ticketing-site traffic, and direct customer enquiries across Instagram, Facebook, and WhatsApp[cite: 38, 40]. However, because the supplied reports do not include a final ticket-sales statement or event revenue report, confirmed ticket purchases and financial returns cannot be claimed[cite: 40].</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Recommendations -->
+    <section id="insights" class="section-box reveal">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 11 &bull; Insights &amp; Recommendations</div>
+          <h2 class="sec-title">What Worked, Areas to Improve, Experiments &amp; Conclusion</h2>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-stagger" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <h3>What Worked</h3>
+          <ul>
+            <li><strong>Low-Cost Video Views:</strong> 14,007 ThruPlays at Rs. 0.07 per ThruPlay for economical event awareness[cite: 41]</li>
+            <li><strong>Traffic &amp; Instagram Delivery:</strong> 427 link clicks (Rs. 0.43 CPC), 198 LPVs (Rs. 0.92/LPV), and 78 of 102 messaging conversations from Instagram in the 13 Oct lead campaign[cite: 41]</li>
+            <li><strong>Audience &amp; Offer Angles:</strong> Strong 18–34 engagement in early messaging plus student and group ticket offers[cite: 41]</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>What Could Improve</h3>
+          <ul>
+            <li><strong>Purchase Tracking &amp; Sales Reporting:</strong> Implement Meta Pixel Purchase events and maintain daily ticket sales &amp; revenue logs by campaign[cite: 42]</li>
+            <li><strong>Landing Page &amp; Lead Follow-Up:</strong> Clarify ticket info/pricing/checkout and track WhatsApp leads through to ticket purchase or drop-off[cite: 42]</li>
+            <li><strong>Creative, Budget &amp; Retargeting:</strong> Compare event teasers, artist videos, crowd clips, and offers; shift budget toward confirmed ticket buyers; segment video, site, and chat retargeting pools[cite: 42]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Proposed Approach</th>
+              <th>KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fan-Focused Reels</strong></td>
+              <td>Test music-led promotional videos</td>
+              <td>Cost per ThruPlay</td>
+            </tr>
+            <tr>
+              <td><strong>Student Offers</strong></td>
+              <td>Test student-specific ticket promotions</td>
+              <td>Cost per purchase</td>
+            </tr>
+            <tr>
+              <td><strong>Group Offers</strong></td>
+              <td>Promote group booking packages</td>
+              <td>Group ticket sales</td>
+            </tr>
+            <tr>
+              <td><strong>Urgency Creatives</strong></td>
+              <td>Test limited-ticket messaging</td>
+              <td>Purchase conversion rate</td>
+            </tr>
+            <tr>
+              <td><strong>Retargeting</strong></td>
+              <td>Target video viewers and site visitors</td>
+              <td>Cost per purchase</td>
+            </tr>
+            <tr>
+              <td><strong>Landing-Page Testing</strong></td>
+              <td>Test different booking page layouts</td>
+              <td>Landing-page conversion rate</td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp Follow-Up</strong></td>
+              <td>Follow up with interested enquiries</td>
+              <td>Enquiry-to-booking rate[cite: 42]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-card reveal">
+        <h3>Skills Demonstrated &amp; Final Conclusion</h3>
+        <p><strong>Skills Demonstrated:</strong> Meta Ads campaign management, full-funnel marketing, event marketing, audience research and targeting, lead generation, traffic campaigns, video-view optimisation, retargeting strategy, and campaign analysis and reporting[cite: 43].</p>
+        <p><strong>Final Conclusion:</strong> Across Rs. 6,481.65 in five documented result records (14,007 ThruPlays, 427 link clicks, 198 landing-page views, and 194 messaging conversations across three detailed records), Thalapathy Kacheri shows full-funnel campaign execution from awareness videos and ticketing traffic to local/fan messaging and retargeting[cite: 39, 40, 43].</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="top-link" id="scrollTopBtn">Back to Top</span>
+    <div>Santhosh Kumar &bull; Thalapathy Kacheri Case Study</div>
+  </footer>
+
+  <!-- PDF Preview Modal -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="pdfModalTitle">Document Preview</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="closePdfModal">Close</button>
+      </div>
+      <iframe id="pdfFrame" src="" title="PDF Preview" style="flex:1; width:100%; border:0;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+
+    function openPdf(title, url) {
+      pdfModalTitle.textContent = title;
+      pdfFrame.src = url;
+      pdfModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closePdf() {
+      pdfModal.style.display = 'none';
+      pdfFrame.src = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closePdfModal').addEventListener('click', closePdf);
+    pdfModal.addEventListener('click', e => { if (e.target === pdfModal) closePdf(); });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePdf();
+        mobileNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
